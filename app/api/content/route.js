@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { client, writeClient } from '@/lib/sanity'
 import {
   getLocalProperties,
+  getLocalPropertyBySlug,
   createLocalProperty,
   updateLocalProperty,
   deleteLocalProperty
@@ -323,6 +324,13 @@ export async function PUT(request) {
     const body = await request.json()
     const { type, id, data } = body
 
+    if (type === 'property' && String(id || '').startsWith('agent-') && data?.status && data.status !== 'draft') {
+      const current = await getLocalPropertyBySlug(id)
+      if (current?.status === 'draft') {
+        return NextResponse.json({ error: 'Review and publish this agent draft from /admin/property-agent' }, { status: 409 })
+      }
+    }
+
     if (!isSanityConfigured()) {
       if (type === 'property' && id) {
         const property = await updateLocalProperty(id, data)
@@ -349,7 +357,7 @@ export async function PUT(request) {
 
     if (type === 'property' && id) {
       // Local-store properties must never be sent to Sanity — their IDs don't exist there
-      const isLocalId = id.startsWith('local-')
+      const isLocalId = id.startsWith('local-') || id.startsWith('agent-')
 
       if (isLocalId || !process.env.SANITY_API_TOKEN) {
         try {
@@ -501,7 +509,7 @@ export async function DELETE(request) {
 
     if ((type === 'property' || type === 'region') && id) {
       // Fallback for property delete when SANITY_API_TOKEN is missing
-      if (type === 'property' && !process.env.SANITY_API_TOKEN) {
+      if (type === 'property' && (!process.env.SANITY_API_TOKEN || id.startsWith('agent-'))) {
         const deleted = await deleteLocalProperty(id)
         if (!deleted) {
           return NextResponse.json({ error: 'Property not found' }, { status: 404 })

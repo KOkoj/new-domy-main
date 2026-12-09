@@ -95,6 +95,12 @@ export default function AdminShell({ children, user, profile }) {
       icon: Settings
     },
     {
+      title: 'Agente DOMY · immobili',
+      desc: 'Ricerca e revisione delle bozze',
+      href: '/admin/property-agent',
+      icon: Home
+    },
+    {
       titleKey: 'admin.menu.clubContent',
       descKey: 'admin.menu.clubContentDesc',
       href: '/admin/club-content',
