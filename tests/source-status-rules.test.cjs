@@ -36,9 +36,9 @@ test('active listing and generic sold words do not trigger sold status', async (
   assert.equal(inferListingState({ httpStatus: 429, bodyText: page('annuncio non disponibile') }).sourceStatus, 'unknown')
 })
 
-test('the two confirmed user reports are marked sold in bundled inventory', () => {
+test('the three user-reported unavailable listings are marked sold in bundled inventory', () => {
   const properties = JSON.parse(fs.readFileSync('data/local-properties.json', 'utf8'))
-  for (const slug of ['calabria-villino-panoramico-badolato', 'campania-casa-indipendente-apice-tignano']) {
+  for (const slug of ['calabria-villino-panoramico-badolato', 'campania-casa-indipendente-apice-tignano', 'toscana-capriccio-celle-puccini-pescaglia-5119267']) {
     assert.equal(properties.find((item) => item.slug?.current === slug)?.status, 'sold')
   }
 })
