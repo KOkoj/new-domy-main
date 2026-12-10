@@ -6,8 +6,12 @@ create table if not exists public.domy_listing_agent_config (
   enabled boolean not null default true,
   regions text[] not null default array['Toscana', 'Lazio', 'Abruzzo', 'Campania', 'Puglia'],
   max_price_eur integer not null default 160000 check (max_price_eur between 10000 and 1000000),
+  region_preferences jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table public.domy_listing_agent_config
+  add column if not exists region_preferences jsonb not null default '{}'::jsonb;
 
 insert into public.domy_listing_agent_config (id)
 values (1)
@@ -41,8 +45,12 @@ create table if not exists public.domy_listing_agent_runs (
   searches integer not null default 0,
   direct_results integer not null default 0,
   candidates_created integer not null default 0,
+  region_results jsonb not null default '{}'::jsonb,
   errors jsonb not null default '[]'::jsonb
 );
+
+alter table public.domy_listing_agent_runs
+  add column if not exists region_results jsonb not null default '{}'::jsonb;
 
 create index if not exists domy_listing_agent_runs_started_idx
   on public.domy_listing_agent_runs (started_at desc);

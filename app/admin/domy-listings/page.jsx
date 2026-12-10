@@ -15,7 +15,7 @@ const REGIONS = [
 export default function DomyListingsPage() {
   const [dashboard, setDashboard] = useState(null)
   const [regions, setRegions] = useState(REGIONS)
-  const [maxPrice, setMaxPrice] = useState(160000)
+  const [preferences, setPreferences] = useState({})
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
 
@@ -25,7 +25,7 @@ export default function DomyListingsPage() {
     if (!response.ok) throw new Error(body.error || 'Impossibile caricare DOMY')
     setDashboard(body)
     setRegions(body.config.regions)
-    setMaxPrice(body.config.max_price_eur)
+    setPreferences(body.config.region_preferences || {})
   }
 
   useEffect(() => { load().catch((error) => setMessage(error.message)) }, [])
@@ -52,6 +52,11 @@ export default function DomyListingsPage() {
 
   const latest = dashboard?.runs?.[0]
   const pending = dashboard?.candidates?.filter((item) => item.review_status === 'pending') || []
+  const defaultPrice = dashboard?.config?.max_price_eur || 160000
+  const updatePreference = (region, field, value) => setPreferences((current) => ({
+    ...current,
+    [region]: { max_price_eur: defaultPrice, requirements_it: '', ...current[region], [field]: value }
+  }))
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-6">
@@ -71,17 +76,26 @@ export default function DomyListingsPage() {
         </div>
         {latest && <p className="mt-2 text-sm text-slate-600">{latest.searches} ricerche · {latest.direct_results} link diretti · {latest.candidates_created} nuovi candidati</p>}
         {latest?.errors?.length > 0 && <p className="mt-2 text-sm text-red-700">{latest.errors.join(' · ')}</p>}
+        <p className="mt-2 text-sm text-slate-600">Calendario fisso: ogni giorno alle 06:00 UTC (07:00 in inverno, 08:00 in estate in Italia). Obiettivo: un nuovo candidato per ogni regione selezionata.</p>
+        {latest?.region_results && <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(latest.region_results).map(([region, result]) => <p key={region} className="rounded-md border p-2 text-sm"><strong>{region}:</strong> {result.status === 'candidate' ? `1 candidato (${result.source_state === 'active' ? 'fonte raggiungibile' : 'fonte da verificare'})` : result.status === 'search_error' ? 'ricerca non riuscita' : 'nessun immobile idoneo trovato'}</p>)}</div>}
         <Button className="mt-4" disabled={busy || !dashboard?.configured} onClick={() => submit('POST', { action: 'search' })}>Cerca adesso</Button>
       </section>
 
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold">Criteri</h2>
+        <p className="mt-1 text-sm text-slate-600">Scegli le regioni e indica per ciascuna budget e caratteristiche. I risultati richiedono la verifica dell’amministratore.</p>
         <div className="mt-3 flex flex-wrap gap-4">
           {REGIONS.map((region) => <label key={region} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={regions.includes(region)} onChange={() => setRegions((current) => current.includes(region) ? current.filter((value) => value !== region) : [...current, region])} />{region}</label>)}
         </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {regions.map((region) => <div key={region} className="rounded-lg border p-3">
+            <h3 className="font-medium">{region}</h3>
+            <label className="mt-2 block text-sm">Budget massimo (€)<Input className="mt-1 w-44" type="number" min="10000" max="1000000" value={preferences[region]?.max_price_eur ?? defaultPrice} onChange={(event) => updatePreference(region, 'max_price_eur', event.target.value)} /></label>
+            <label className="mt-2 block text-sm">Caratteristiche richieste<textarea className="mt-1 min-h-20 w-full rounded-md border p-2 text-sm" maxLength={500} placeholder="Es. casa indipendente, 2 camere, giardino, da ristrutturare" value={preferences[region]?.requirements_it ?? ''} onChange={(event) => updatePreference(region, 'requirements_it', event.target.value)} /></label>
+          </div>)}
+        </div>
         <div className="mt-4 flex flex-wrap items-end gap-3">
-          <label className="text-sm">Prezzo massimo (€)<Input className="mt-1 w-40" type="number" min="10000" max="1000000" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} /></label>
-          <Button variant="outline" disabled={busy || !regions.length} onClick={() => submit('PATCH', { action: 'settings', regions, max_price_eur: Number(maxPrice) })}>Salva criteri</Button>
+          <Button variant="outline" disabled={busy || !regions.length} onClick={() => submit('PATCH', { action: 'settings', regions, region_preferences: Object.fromEntries([...new Set([...Object.keys(preferences), ...regions])].map((region) => [region, { max_price_eur: Number(preferences[region]?.max_price_eur ?? defaultPrice), requirements_it: preferences[region]?.requirements_it ?? '' }])) })}>Salva criteri</Button>
           <Button variant="outline" disabled={busy} onClick={() => submit('PATCH', { action: 'settings', enabled: !dashboard?.config.enabled })}>{dashboard?.config.enabled ? 'Sospendi ricerca' : 'Attiva ricerca'}</Button>
         </div>
       </section>
