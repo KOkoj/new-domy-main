@@ -9,6 +9,29 @@ import PageIntro from '@/components/PageIntro'
 
 const TESTIMONIALS = [
   {
+    name: 'Karolina Koprivova Brunnerova',
+    quote: {
+      cs: `S firmou Domy v Itálii máme naprosto skvělou zkušenost a můžeme je jedině doporučit! ❤️
+
+Obrovské poděkování patří Lucovi a Lucii, kteří nás celým procesem koupě našeho domu provedli od samého začátku až do konce. Objížděli s námi jednotlivé nemovitosti, pomáhali nám s výběrem, zařídili veškeré potřebné náležitosti a postarali se o celý proces od prohlídek až po vyřízení dokumentů a samotnou koupi domu.
+Co ale oceňujeme úplně nejvíc, je jejich přístup a ochota pomáhat i po dokončení koupě. Kdykoliv jsme něco potřebovali, byli nám k dispozici.😍
+Koupě nemovitosti v zahraničí může být poměrně náročná a bez jejich pomoci bychom si celý proces jen těžko dokázali představit. Jsme moc rádi, že jsme si vybrali právě je.
+Ještě jednou moc děkujeme za všechno! Pokud přemýšlíte o koupi nemovitosti v Itálii, Domy v Itálii můžeme z vlastní zkušenosti opravdu doporučit. 🇮🇹❤️`,
+      it: `Con Domy v Itálii abbiamo avuto un'esperienza davvero fantastica e non possiamo che consigliarli! ❤️
+
+Un enorme grazie a Luca e Lucie, che ci hanno accompagnato lungo tutto il percorso di acquisto della nostra casa, dall'inizio alla fine. Hanno visitato con noi i vari immobili, ci hanno aiutato a scegliere, hanno organizzato tutto il necessario e si sono occupati dell'intero processo, dalle visite alla gestione dei documenti fino all'acquisto della casa.
+Quello che apprezziamo di più, però, è il loro modo di lavorare e la disponibilità ad aiutarci anche dopo l'acquisto. Ogni volta che abbiamo avuto bisogno di qualcosa, sono stati a nostra disposizione. 😍
+Acquistare un immobile all'estero può essere piuttosto impegnativo e senza il loro aiuto facciamo fatica a immaginare come avremmo affrontato tutto il percorso. Siamo davvero felici di aver scelto proprio loro.
+Grazie ancora di tutto! Se state pensando di acquistare un immobile in Italia, possiamo davvero consigliare Domy v Itálii per esperienza personale. 🇮🇹❤️`,
+      en: `We had an absolutely wonderful experience with Domy v Itálii and can wholeheartedly recommend them! ❤️
+
+A huge thank you to Luca and Lucie, who guided us through the entire process of buying our house from start to finish. They visited properties with us, helped us choose, arranged everything necessary, and took care of the whole process, from viewings and paperwork to the purchase itself.
+What we appreciate most, though, is their approach and willingness to help even after the purchase was complete. Whenever we needed anything, they were there for us. 😍
+Buying a property abroad can be quite challenging, and it is hard to imagine going through the process without their help. We are so glad we chose them.
+Thank you again for everything! If you are thinking of buying a property in Italy, we can truly recommend Domy v Itálii from our own experience. 🇮🇹❤️`,
+    },
+  },
+  {
     name: 'Adéla Babišová',
     tag: 'Umbria',
     quote: {
@@ -116,7 +139,7 @@ export default function ReferencePage() {
               key={i}
               className="rounded-[1.75rem] bg-white p-8 shadow-[0_18px_50px_rgba(14,21,46,0.07)] md:p-10"
             >
-              <blockquote className="text-lg md:text-xl text-slate-600 leading-[1.85] italic mb-6">
+              <blockquote className="mb-6 whitespace-pre-line text-lg italic leading-[1.85] text-slate-600 md:text-xl">
                 &ldquo;{item.quote[language] ?? item.quote.cs}&rdquo;
               </blockquote>
               <footer className="flex items-center gap-3">
