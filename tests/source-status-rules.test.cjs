@@ -14,13 +14,22 @@ test('unsupported sources and network blocks never become sold', async () => {
   assert.equal(nextMonitoredStatus({ status: 'available' }, blocked).status, 'available')
 })
 
-test('confirmed removal requires checks separated by at least 24 hours', async () => {
+test('confirmed removal is recorded but never changes the property status', async () => {
   const { inferListingState, nextMonitoredStatus } = await load()
   const gone = inferListingState({ httpStatus: 404 })
   const first = nextMonitoredStatus({ status: 'available' }, gone, new Date('2026-12-10T03:00:00Z'))
-  assert.deepEqual(first, { status: 'available', sourceUnavailableCount: 1 })
+  assert.deepEqual(first, { status: 'available', sourceUnavailableCount: 1, sourceGoneConfirmed: false })
   const second = nextMonitoredStatus({ status: 'available', sourceStatus: 'unavailable', sourceUnavailableCount: 1, sourceCheckedAt: '2026-12-10T03:00:00Z' }, gone, new Date('2026-12-12T03:00:00Z'))
-  assert.deepEqual(second, { status: 'sold', sourceUnavailableCount: 2 })
+  assert.deepEqual(second, { status: 'available', sourceUnavailableCount: 2, sourceGoneConfirmed: true })
+  const soldNotice = nextMonitoredStatus({ status: 'available' }, { sourceStatus: 'sold' })
+  assert.equal(soldNotice.status, 'available')
+  assert.equal(soldNotice.sourceGoneConfirmed, true)
+})
+
+test('the source monitor and cron never write the property status', () => {
+  const monitor = fs.readFileSync('lib/sourceStatusMonitor.js', 'utf8')
+  const update = monitor.slice(monitor.indexOf('const update = {'), monitor.indexOf('}', monitor.indexOf('const update = {')))
+  assert.doesNotMatch(update, /\bstatus:/)
 })
 
 test('active listing and generic sold words do not trigger sold status', async () => {

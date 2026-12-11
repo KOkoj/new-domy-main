@@ -44,7 +44,7 @@ export default function SavedHousesPage() {
             <img src={house.image} alt="" loading="lazy" className="h-[180px] w-full object-cover" />
             <div className="p-4">
               <p className="text-[15px] font-medium leading-snug text-[#1b2333]">{house.title}</p>
-              {house.status === 'reserved' || house.status === 'sold' ? (
+              {house.status === 'reserved' || house.status === 'sold' || house.status === 'withdrawn' ? (
                 <div className="mt-1.5">
                   <StatusBadge status={house.status} />
                 </div>

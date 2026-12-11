@@ -20,10 +20,10 @@ export default function ZoneShell({ data, children }) {
 }
 
 export function StatusBadge({ status }) {
-  if (status !== 'reserved' && status !== 'sold') return null
+  if (status !== 'reserved' && status !== 'sold' && status !== 'withdrawn') return null
   return (
     <span className="inline-block rounded-full border border-[#ecd3bd] bg-[#fdf6ef] px-2.5 py-0.5 text-[12px] text-[#a8642f]">
-      {status === 'sold' ? 'Prodáno' : 'Rezervováno'}
+      {status === 'sold' ? 'Prodáno' : status === 'withdrawn' ? 'Není v nabídce' : 'Rezervováno'}
     </span>
   )
 }

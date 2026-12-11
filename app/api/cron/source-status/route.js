@@ -43,9 +43,10 @@ async function runSourceStatusCron() {
       if (result.sourceStatus === 'unknown') summary.unknown += 1
       if (result.reason?.startsWith('blocked_or_')) summary.blocked += 1
       const saved = await updatePropertySourceStatus(property, result)
-      const statusChanged = property.status !== saved.status || property.sourceStatus !== saved.sourceStatus
+      // The cron records source* fields only; it never changes `status`.
+      const sourceChanged = property.sourceStatus !== saved.sourceStatus
 
-      if (statusChanged) {
+      if (sourceChanged) {
         summary.updated += 1
       } else {
         summary.unchanged += 1

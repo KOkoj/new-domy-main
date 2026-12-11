@@ -3,6 +3,9 @@ import { createRouteSupabaseClient, getAuthenticatedUser } from '@/lib/serverAut
 import { trackServerEvent } from '@/lib/trackServerEvent'
 import { attributionColumns } from '@/lib/attribution'
 import { insertInquiryWithFallback } from '@/lib/insertInquiry'
+import { checkRateLimit } from '@/lib/rateLimit'
+import { preferredCallColumns } from '@/lib/inquiryStatus.mjs'
+import { getPublicSiteUrl } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -54,6 +57,24 @@ async function logEmailAttempt(supabaseAdmin, { userId, emailType, recipientEmai
 // never whether it is sent (transactional emails fire regardless of auth
 // state or marketing preferences).
 export async function POST(request) {
+  // Per-IP limit against form spam: 5 inquiries per 10 minutes.
+  const rateLimit = checkRateLimit({
+    request,
+    bucket: 'inquiries',
+    limit: 5,
+    windowMs: 10 * 60 * 1000
+  })
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: 'Příliš mnoho odeslaných dotazů. Zkuste to prosím za chvíli znovu.' },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(rateLimit.retryAfterSeconds) }
+      }
+    )
+  }
+
   const { supabase, applyCookies } = await createRouteSupabaseClient()
 
   if (!supabase) {
@@ -105,6 +126,8 @@ export async function POST(request) {
     type,
     inquiryType: inquiryType || null,
     propertyTitle: propertyTitle || null,
+    // Requested call time (db/setup-inquiry-inbox.sql); dropped on fallback.
+    ...preferredCallColumns({ preferredDate, preferredTime, timezone }),
     // UTM + gclid first/last touch (db/add-inquiry-attribution-columns.sql).
     ...attributionColumns(attribution)
   }
@@ -130,6 +153,30 @@ export async function POST(request) {
     console.error('[INQUIRIES] Admin client unavailable for email logging:', adminError.message)
   }
 
+  // First entry of the admin thread history. Optional until
+  // db/setup-inquiry-inbox.sql runs; the admin falls back to inquiries.message.
+  if (supabaseAdmin && data?.id) {
+    try {
+      const { error: threadError } = await supabaseAdmin.from('inquiry_messages').insert({
+        inquiry_id: data.id,
+        direction: 'in',
+        channel: 'web',
+        from_email: email,
+        body_text: message
+      })
+      if (threadError) {
+        console.warn('[INQUIRIES] Thread message not stored (run db/setup-inquiry-inbox.sql?):', threadError.message)
+      }
+    } catch (threadError) {
+      console.warn('[INQUIRIES] Thread message not stored:', threadError.message)
+    }
+  }
+
+  const siteUrl = getPublicSiteUrl()
+  const propertyUrl = type === 'property' && listingId && siteUrl
+    ? `${siteUrl}/properties/${encodeURIComponent(listingId)}`
+    : null
+
   try {
     const { default: emailService } = await import('@/lib/emailService')
 
@@ -141,7 +188,12 @@ export async function POST(request) {
       message,
       // Only real property inquiries carry a meaningful title; other types
       // send a placeholder title just for the admin list view.
-      propertyTitle: type === 'property' ? propertyTitle : null
+      propertyTitle: type === 'property' ? propertyTitle : null,
+      propertyUrl,
+      preferredDate,
+      preferredTime,
+      timezone,
+      inquiryId: data?.id
     })
 
     await logEmailAttempt(supabaseAdmin, {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -18,7 +19,8 @@ import {
   Video,
   Mail,
   Send,
-  Search
+  Search,
+  Radar
 } from 'lucide-react'
 import { t } from '@/lib/translations'
 import { getProfileDisplayName } from '@/lib/profileName'
@@ -26,6 +28,8 @@ import { getProfileDisplayName } from '@/lib/profileName'
 export default function AdminShell({ children, user, profile }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [language, setLanguage] = useState('cs')
+  const [newInquiries, setNewInquiries] = useState(null)
+  const pathname = usePathname()
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') || 'cs'
@@ -45,24 +49,52 @@ export default function AdminShell({ children, user, profile }) {
     }
   }, [])
 
+  // Number of new inquiries for the menu badge. Refreshed on navigation.
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/admin/overview')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (!cancelled && payload) setNewInquiries(payload.newInquiries ?? null)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [pathname])
+
+  const isActive = (href) => (href === '/admin' ? pathname === '/admin' : pathname?.startsWith(href))
+
+  // Daily work first (Czech only), then the rest as before.
   const adminMenuItems = [
     {
-      titleKey: 'admin.menu.dashboard',
-      descKey: 'admin.menu.dashboardDesc',
+      title: 'Přehled',
+      desc: 'Co je potřeba udělat',
       href: '/admin',
       icon: BarChart3
+    },
+    {
+      title: 'Dotazy',
+      desc: 'Dotazy z webu a odpovědi',
+      href: '/admin/inquiries',
+      icon: MessageSquare,
+      count: newInquiries
+    },
+    {
+      title: 'Domy',
+      desc: 'Seznam a hromadné stavy',
+      href: '/admin/domy',
+      icon: Home
+    },
+    {
+      title: 'Kontrola dostupnosti',
+      desc: 'Zmizelé inzeráty z Immobiliare',
+      href: '/admin/kontrola',
+      icon: Radar
     },
     {
       titleKey: 'admin.menu.userManagement',
       descKey: 'admin.menu.userManagementDesc',
       href: '/admin/users',
       icon: Users
-    },
-    {
-      titleKey: 'admin.menu.inquiries',
-      descKey: 'admin.menu.inquiriesDesc',
-      href: '/admin/inquiries',
-      icon: MessageSquare
     },
     {
       // Internal page for Lucie and Luca; Czech only.
@@ -154,8 +186,8 @@ export default function AdminShell({ children, user, profile }) {
 
           <div className="flex-shrink-0 p-2 mx-4 mb-2 bg-green-50 border border-green-200 rounded">
             <div className="flex items-center space-x-1">
-              <Shield className="h-3 w-3 text-green-700" />
-              <span className="text-xs font-medium text-green-800">Admin access enforced</span>
+              <Shield className="h-4 w-4 text-green-700" />
+              <span className="text-sm font-medium text-green-800">Přístup jen pro admina</span>
             </div>
           </div>
 
@@ -187,14 +219,24 @@ export default function AdminShell({ children, user, profile }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center space-x-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={`flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors ${
+                    isActive(item.href)
+                      ? 'bg-gray-100 text-gray-900'
+                      : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
+                  }`}
                   onClick={() => setSidebarOpen(false)}
                 >
-                  <Icon className="h-5 w-5" />
-                  <div>
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <div className="min-w-0 flex-1">
                     <div className="font-medium">{item.title || t(item.titleKey, language)}</div>
-                    <div className="text-xs text-gray-500">{item.desc || t(item.descKey, language)}</div>
+                    <div className="text-sm text-gray-500">{item.desc || t(item.descKey, language)}</div>
                   </div>
+                  {item.count > 0 && (
+                    <span className="ml-auto rounded-full bg-[#C7895B] px-2 py-0.5 text-sm font-semibold text-white" aria-label={`${item.count} nových`}>
+                      {item.count}
+                    </span>
+                  )}
                 </Link>
               )
             })}
@@ -209,7 +251,7 @@ export default function AdminShell({ children, user, profile }) {
                 <p className="text-sm font-medium text-gray-900 truncate">
                   {getProfileDisplayName(profile, user?.user_metadata?.name || user?.email)}
                 </p>
-                <Badge variant="secondary" className="text-xs">
+                <Badge variant="secondary" className="text-sm">
                   {t('admin.layout.admin', language)}
                 </Badge>
               </div>

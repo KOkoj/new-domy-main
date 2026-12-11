@@ -37,7 +37,7 @@ function SavedStrip({ houses }) {
               {house.price ? (
                 <p className="mt-1 text-[12px] text-gray-600">{Number(house.price).toLocaleString('cs-CZ')} €</p>
               ) : null}
-              {house.status === 'reserved' || house.status === 'sold' ? (
+              {house.status === 'reserved' || house.status === 'sold' || house.status === 'withdrawn' ? (
                 <div className="mt-1.5">
                   <StatusBadge status={house.status} />
                 </div>
@@ -130,7 +130,7 @@ export default function DashboardThread() {
     </div>
   ) : null
   const unavailable = data.savedHouses
-    .filter((house) => house.status === 'reserved' || house.status === 'sold')
+    .filter((house) => house.status === 'reserved' || house.status === 'sold' || house.status === 'withdrawn')
     .sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')))
 
   return (
