@@ -126,6 +126,8 @@ export default function ContentManagement() {
   const [isRegionModalOpen, setIsRegionModalOpen] = useState(false)
   const [syncingProperties, setSyncingProperties] = useState(false)
   const [autoSyncAttempted, setAutoSyncAttempted] = useState(false)
+  const [domyCandidate, setDomyCandidate] = useState(null)
+  const [domySourceVerified, setDomySourceVerified] = useState(false)
 
   const syncLabel = language === 'cs' ? 'Synchronizovat' : language === 'it' ? 'Sincronizza' : 'Sync'
   const syncDoneMessage = (count) => {
@@ -162,8 +164,44 @@ export default function ContentManagement() {
   }, [activeTab])
 
   useEffect(() => {
+    const candidateId = new URLSearchParams(window.location.search).get('domyCandidate')
+    if (!candidateId) return
+    fetch('/api/admin/domy-listings', { cache: 'no-store' })
+      .then(async (response) => {
+        const body = await response.json()
+        if (!response.ok) throw new Error(body.error || 'Impossibile caricare il candidato DOMY')
+        return body.candidates.find((item) => item.id === candidateId && item.review_status === 'pending')
+      })
+      .then((candidate) => {
+        if (!candidate) throw new Error('Candidato DOMY non trovato o già esaminato')
+        const draft = JSON.parse(JSON.stringify(DEFAULT_MILAN_PROPERTY))
+        draft.title = { it: candidate.title_it, en: '', cs: '' }
+        draft.description = { it: '', en: '', cs: '' }
+        draft.seoTitle = { it: '', en: '', cs: '' }
+        draft.seoDescription = { it: '', en: '', cs: '' }
+        draft.price = { amount: candidate.price_eur || 0, currency: 'EUR' }
+        draft.specifications = { rooms: 0, bedrooms: 0, bathrooms: 0, squareFootage: 0 }
+        draft.images = []
+        draft.mainImage = null
+        draft.amenities = []
+        draft.keywords = []
+        draft.sourceUrl = candidate.source_url
+        draft.location = {
+          city: { name: { it: '', en: '', cs: '' }, slug: { current: '' }, region: { name: { it: candidate.region, en: '', cs: '' }, country: { it: 'Italia', en: 'Italy', cs: 'Itálie' } } },
+          address: { it: '', en: '', cs: '' }
+        }
+        draft.domyCandidateId = candidate.id
+        setDomyCandidate(candidate)
+        setDomySourceVerified(false)
+        setEditingItem(draft)
+        setIsModalOpen(true)
+      })
+      .catch((error) => setError(error.message))
+  }, [])
+
+  useEffect(() => {
     // Safety net: if "new property" modal opens with an empty draft, prefill Milan template
-    if (isModalOpen && editingItem?._id === 'new' && !editingItem?.title?.en) {
+    if (isModalOpen && editingItem?._id === 'new' && !editingItem?.title?.en && !editingItem?.domyCandidateId) {
       setEditingItem(JSON.parse(JSON.stringify(DEFAULT_MILAN_PROPERTY)))
     }
   }, [isModalOpen, editingItem?._id, editingItem?.title?.en])
@@ -541,6 +579,17 @@ export default function ContentManagement() {
     setSuccess(null)
 
     try {
+    if (editingItem?.domyCandidateId) {
+      if (!domySourceVerified) throw new Error('Conferma di aver verificato che l’annuncio originale sia ancora attivo.')
+      if (!editingItem.price?.amount || editingItem.price.amount <= 0) throw new Error('Inserisci il prezzo verificato.')
+      if (['it', 'en', 'cs'].some((lang) => !editingItem.title?.[lang]?.trim() || !editingItem.description?.[lang]?.trim())) {
+        throw new Error('Completa titolo e descrizione in italiano, inglese e ceco prima della pubblicazione.')
+      }
+      if (!editingItem.location?.city?.name?.it?.trim() || !editingItem.location?.address?.it?.trim()) {
+        throw new Error('Completa città e indirizzo verificati.')
+      }
+      if (!editingItem.images?.length) throw new Error('Carica almeno una fotografia verificata prima della pubblicazione.')
+    }
     if (editingItem._id === 'new') {
         // Create new property
         const response = await fetch('/api/content', {
@@ -579,7 +628,23 @@ export default function ContentManagement() {
           throw new Error(errorMessage)
         }
 
-        setSuccess(t('admin.content.propertyCreated', language))
+        let candidateWarning = ''
+        if (editingItem.domyCandidateId) {
+          try {
+            const markResponse = await fetch('/api/admin/domy-listings', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'published', id: editingItem.domyCandidateId, propertyId: result.property?._id })
+            })
+            if (!markResponse.ok) throw new Error('candidate update failed')
+          } catch {
+            candidateWarning = ' Annuncio pubblicato, ma lo stato del candidato DOMY richiede aggiornamento.'
+          }
+          window.history.replaceState(null, '', '/admin/content')
+          setDomyCandidate(null)
+          setDomySourceVerified(false)
+        }
+        setSuccess(t('admin.content.propertyCreated', language) + candidateWarning)
         setIsModalOpen(false)
         setEditingItem(null)
         await loadContent()
@@ -1107,6 +1172,12 @@ export default function ContentManagement() {
               {editingItem?._id === 'new' ? t('admin.content.addNewProperty', language) : t('admin.content.editProperty', language)}
             </DialogTitle>
           </DialogHeader>
+          {domyCandidate && editingItem?.domyCandidateId === domyCandidate.id && (
+            <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+              DOMY ha trovato un possibile annuncio. Prezzo, regione e contenuto vanno controllati sull’<a className="underline" href={domyCandidate.source_url} target="_blank" rel="noopener noreferrer">annuncio originale</a>. La fonte risulta: {domyCandidate.source_state}. Salva solo quando la scheda è completa: il salvataggio la pubblica sul sito.
+              {domyCandidate.source_excerpt && <p className="mt-2 border-t border-amber-200 pt-2">Estratto di ricerca, non descrizione completa: {domyCandidate.source_excerpt}</p>}
+            </div>
+          )}
           {editingItem && (
             <Tabs defaultValue="basic" className="w-full">
               <TabsList className="grid w-full grid-cols-4">
@@ -1688,6 +1759,12 @@ export default function ContentManagement() {
               </TabsContent>
 
               {/* Action Buttons */}
+              {editingItem?.domyCandidateId && (
+                <label className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
+                  <input type="checkbox" checked={domySourceVerified} onChange={(event) => setDomySourceVerified(event.target.checked)} className="mt-1" />
+                  <span>Ho aperto la fonte originale e verificato che l’annuncio è ancora attivo, che prezzo, indirizzo, descrizioni e fotografie sono corretti. Confermo la pubblicazione.</span>
+                </label>
+              )}
               <div className="flex justify-end space-x-2 pt-6 border-t mt-6">
                 <Button variant="outline" onClick={() => setIsModalOpen(false)} disabled={saving}>
                   {t('admin.content.cancel', language)}
@@ -1704,7 +1781,7 @@ export default function ContentManagement() {
                   ) : (
                     <>
                       <Save className="h-4 w-4 mr-2" />
-                      {editingItem._id === 'new' ? t('admin.content.createProperty', language) : t('admin.content.saveChanges', language)}
+                      {editingItem._id === 'new' && editingItem.domyCandidateId ? 'Conferma e pubblica' : editingItem._id === 'new' ? t('admin.content.createProperty', language) : t('admin.content.saveChanges', language)}
                     </>
                   )}
                 </Button>
