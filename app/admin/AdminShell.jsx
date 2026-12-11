@@ -17,7 +17,8 @@ import {
   Shield,
   Video,
   Mail,
-  Send
+  Send,
+  Search
 } from 'lucide-react'
 import { t } from '@/lib/translations'
 import { getProfileDisplayName } from '@/lib/profileName'
@@ -93,6 +94,12 @@ export default function AdminShell({ children, user, profile }) {
       descKey: 'admin.menu.contentDesc',
       href: '/admin/content',
       icon: Settings
+    },
+    {
+      title: 'DOMY · Ricerca immobili',
+      desc: 'Candidati in attesa di verifica',
+      href: '/admin/domy-listings',
+      icon: Search
     },
     {
       titleKey: 'admin.menu.clubContent',
