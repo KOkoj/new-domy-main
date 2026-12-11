@@ -41,7 +41,7 @@ const LABELS = {
     beds: 'beds',
     baths: 'baths',
     sqm: 'm²',
-    sold: 'Sold',
+    sold: 'Sold out',
     reserved: 'Reserved',
   },
 }
