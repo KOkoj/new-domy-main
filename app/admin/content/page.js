@@ -21,7 +21,7 @@ import {
   Save,
   X,
   Image,
-  DollarSign,
+  Euro,
   Bed,
   Bath,
   Square,
@@ -1014,7 +1014,7 @@ export default function ContentManagement() {
                           </span>
                             )}
                           <span className="flex items-center font-medium text-blue-600">
-                            <DollarSign className="h-4 w-4 mr-1" />
+                            <Euro className="h-4 w-4 mr-1" />
                             {formatPrice(property.price)}
                           </span>
                             {property.specifications?.rooms !== undefined && (
@@ -1265,6 +1265,7 @@ export default function ContentManagement() {
                         <SelectItem value="available">{t('admin.content.statusOptions.available', language)}</SelectItem>
                         <SelectItem value="reserved">{t('admin.content.statusOptions.reserved', language)}</SelectItem>
                         <SelectItem value="sold">{t('admin.content.statusOptions.sold', language)}</SelectItem>
+                        <SelectItem value="withdrawn">{language === 'cs' ? 'Staženo' : 'Withdrawn'}</SelectItem>
                         <SelectItem value="draft">{t('admin.content.statusOptions.draft', language)}</SelectItem>
                       </SelectContent>
                     </Select>

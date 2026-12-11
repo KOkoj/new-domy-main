@@ -4,7 +4,8 @@ import {
   getLocalProperties,
   createLocalProperty,
   updateLocalProperty,
-  deleteLocalProperty
+  deleteLocalProperty,
+  getLocalPropertyBySlug
 } from '@/lib/localPropertiesStore'
 import {
   getLocalRegions,
@@ -13,6 +14,48 @@ import {
   deleteLocalRegion
 } from '@/lib/localRegionsStore'
 import { requireAdminApiAccess } from '@/lib/adminAuth'
+import { buildStatusOverride, OVERRIDE_STATUSES } from '@/lib/propertyStatusOverlay.mjs'
+import { logStatusEvents } from '@/lib/propertyStatusStore'
+
+// A status changed in the property editor becomes an explicit, timestamped
+// override (so it also applies to checked-in properties, including a return
+// from sold to available) and is written to the status history.
+async function withStatusOverride(id, data, access) {
+  if (!data || !OVERRIDE_STATUSES.includes(data.status)) return { data, event: null }
+  const current = await getLocalPropertyBySlug(id).catch(() => null)
+  const fromStatus = current?.status || null
+  if (!current || fromStatus === data.status) return { data, event: null }
+  const at = new Date().toISOString()
+  return {
+    data: {
+      ...data,
+      statusOverride: buildStatusOverride({
+        status: data.status,
+        source: 'admin',
+        at,
+        holdAutoMark: data.status === 'available'
+      })
+    },
+    event: {
+      property_slug: current?.slug?.current || id,
+      property_id: current?._id || id,
+      from_status: fromStatus,
+      to_status: data.status,
+      reason: 'Změna v editoru domu',
+      source: 'admin',
+      actor: access?.user?.email || null,
+      actor_id: access?.user?.id || null,
+      created_at: at
+    }
+  }
+}
+
+async function updateLocalPropertyWithStatus(id, data, access) {
+  const prepared = await withStatusOverride(id, data, access)
+  const property = await updateLocalProperty(id, prepared.data)
+  if (property && prepared.event) await logStatusEvents([prepared.event])
+  return property
+}
 
 // Force dynamic rendering
 export const dynamic = 'force-dynamic'
@@ -325,7 +368,7 @@ export async function PUT(request) {
 
     if (!isSanityConfigured()) {
       if (type === 'property' && id) {
-        const property = await updateLocalProperty(id, data)
+        const property = await updateLocalPropertyWithStatus(id, data, access)
 
         if (!property) {
           return NextResponse.json({ error: 'Property not found' }, { status: 404 })
@@ -353,7 +396,7 @@ export async function PUT(request) {
 
       if (isLocalId || !process.env.SANITY_API_TOKEN) {
         try {
-          const property = await updateLocalProperty(id, data)
+          const property = await updateLocalPropertyWithStatus(id, data, access)
           if (!property) {
             return NextResponse.json({ error: 'Property not found' }, { status: 404 })
           }
@@ -402,7 +445,7 @@ export async function PUT(request) {
       } catch (sanityError) {
         console.error('Sanity update failed, falling back to local store:', sanityError)
         try {
-          const property = await updateLocalProperty(id, data)
+          const property = await updateLocalPropertyWithStatus(id, data, access)
           if (!property) {
             return NextResponse.json({
               error: 'Property not found in local store after Sanity update failed',

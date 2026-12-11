@@ -17,6 +17,7 @@ import {
 import { t } from '@/lib/translations'
 import { getProfileDisplayName } from '@/lib/profileName'
 import Link from 'next/link'
+import AttentionTiles from '@/components/admin/AttentionTiles'
 
 export default function AdminDashboard() {
   const [language, setLanguage] = useState('cs')
@@ -150,6 +151,8 @@ export default function AdminDashboard() {
           </Button>
         </div>
       </div>
+
+      <AttentionTiles />
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

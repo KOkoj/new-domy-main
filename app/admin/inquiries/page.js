@@ -1,426 +1,629 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
+import {
+  Ban,
+  CalendarClock,
+  CheckCircle2,
+  ExternalLink,
+  Home,
+  Inbox,
+  Mail,
+  Phone,
+  RefreshCw,
+  Search,
+  Send,
+  StickyNote,
+  Archive
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { Badge } from '@/components/ui/badge'
-import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { 
-  MessageSquare, 
-  Search, 
-  Filter, 
-  Mail,
-  Calendar,
-  User,
-  Home,
-  Reply,
-  CheckCircle,
-  Clock,
-  ExternalLink,
-  X
-} from 'lucide-react'
-import { t } from '@/lib/translations'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from '@/components/ui/dialog'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  INQUIRY_STATUSES,
+  INQUIRY_STATUS_LABELS,
+  INQUIRY_TYPE_LABELS,
+  countInquiriesByStatus,
+  filterInquiriesByTab,
+  formatPreferredCall,
+  inquiryPreview
+} from '@/lib/inquiryStatus.mjs'
+import { TEAM_CONTACTS } from '@/lib/contactDetails'
+import { foldText } from '@/lib/clientMessages'
+import {
+  InquiryStatusBadge,
+  Notice,
+  PropertyStatusBadge,
+  fetchJson,
+  formatDateTime,
+  formatRelative
+} from '@/components/admin/AdminStatus'
 
-export default function InquiryManagement() {
-  const [inquiries, setInquiries] = useState([])
-  const [filteredInquiries, setFilteredInquiries] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [statusFilter, setStatusFilter] = useState('all')
-  const [selectedInquiry, setSelectedInquiry] = useState(null)
-  const [responseText, setResponseText] = useState('')
-  const [sending, setSending] = useState(false)
-  const [deletingId, setDeletingId] = useState(null)
-  const [language, setLanguage] = useState('cs')
+const TAB_LABELS = {
+  new: 'Nové',
+  replied: 'Odpovězeno',
+  scheduled: 'Domluveno',
+  closed: 'Uzavřeno',
+  all: 'Vše',
+  spam: 'Spam'
+}
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('language') || 'cs'
-    setLanguage(savedLanguage)
-    
-    const handleLanguageChange = (e) => {
-      if (e.detail) setLanguage(e.detail)
-      else if (e.newValue) setLanguage(e.newValue)
-    }
-    
-    window.addEventListener('languageChange', handleLanguageChange)
-    window.addEventListener('storage', handleLanguageChange)
-    
-    return () => {
-      window.removeEventListener('languageChange', handleLanguageChange)
-      window.removeEventListener('storage', handleLanguageChange)
-    }
-  }, [])
+const LUCIE = TEAM_CONTACTS[0]
 
-  useEffect(() => {
-    loadInquiries()
-  }, [])
 
-  useEffect(() => {
-    filterInquiries()
-  }, [inquiries, searchTerm, statusFilter])
+function inquiryCreatedAt(inquiry) {
+  return inquiry?.createdAt || inquiry?.created_at || null
+}
 
-  const loadInquiries = async () => {
-    try {
-      setLoading(true)
-      
-      const response = await fetch('/api/admin/inquiries', { cache: 'no-store' })
-      const result = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(result.error || 'Failed to load inquiries')
-      setInquiries(result.inquiries || [])
-    } catch (error) {
-      console.error('Error loading inquiries:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+function propertyLabel(inquiry) {
+  return inquiry?.property?.title || inquiry?.propertyTitle || null
+}
 
-  const getListingHref = (inquiry) => inquiry?.listingSlug
-    ? `/properties/${encodeURIComponent(inquiry.listingSlug)}`
-    : null
-
-  const openListing = (inquiry) => {
-    const href = getListingHref(inquiry)
-    if (href) window.location.assign(href)
-  }
-
-  const deleteInquiry = async (inquiry) => {
-    const confirmed = window.confirm(t('admin.inquiries.deleteConfirm', language))
-    if (!confirmed) return
-
-    setDeletingId(inquiry.id)
-    try {
-      const response = await fetch(`/api/admin/inquiries?id=${encodeURIComponent(inquiry.id)}`, {
-        method: 'DELETE'
-      })
-      const result = await response.json().catch(() => ({}))
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Failed to delete inquiry')
-      }
-
-      setInquiries((current) => current.filter((item) => item.id !== inquiry.id))
-      if (selectedInquiry?.id === inquiry.id) setSelectedInquiry(null)
-    } catch (error) {
-      console.error('Error deleting inquiry:', error)
-      alert(`${t('admin.inquiries.deleteFailed', language)}: ${error.message}`)
-    } finally {
-      setDeletingId(null)
-    }
-  }
-
-  const filterInquiries = () => {
-    let filtered = inquiries
-
-    // Filter by search term
-    if (searchTerm) {
-      filtered = filtered.filter(inquiry => 
-        inquiry.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        inquiry.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        inquiry.message.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (inquiry.listingId && inquiry.listingId.toLowerCase().includes(searchTerm.toLowerCase()))
-      )
-    }
-
-    // Filter by status
-    if (statusFilter !== 'all') {
-      filtered = filtered.filter(inquiry => inquiry.status === statusFilter)
-    }
-
-    setFilteredInquiries(filtered)
-  }
-
-  const sendResponse = async () => {
-    if (!selectedInquiry || !responseText.trim()) return
-
-    setSending(true)
-    try {
-      const response = await fetch('/api/inquiries/respond', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          inquiryId: selectedInquiry.id,
-          responseText,
-          // Only the human-readable title; listingId is a slug and must never
-          // appear in the client-facing email subject.
-          propertyTitle: selectedInquiry.propertyTitle || null
-        })
-      })
-
-      const result = await response.json().catch(() => ({}))
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || result.details || 'Failed to send response')
-      }
-
-      // Update local state
-      setInquiries(prev => prev.map(inquiry => 
-        inquiry.id === selectedInquiry.id 
-          ? { ...inquiry, status: 'responded', responded: true }
-          : inquiry
-      ))
-
-      setResponseText('')
-      setSelectedInquiry(null)
-      alert(t('admin.inquiries.responseSent', language))
-    } catch (error) {
-      console.error('Error sending response:', error)
-      alert(`${t('admin.inquiries.responseFailed', language)}: ${error.message}`)
-    } finally {
-      setSending(false)
-    }
-  }
-
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-800'
-      case 'responded': return 'bg-slate-100 text-slate-800'
-      case 'archived': return 'bg-gray-100 text-gray-800'
-      default: return 'bg-gray-100 text-gray-800'
-    }
-  }
-
-  if (loading) {
+function ThreadItem({ item }) {
+  const base = 'rounded-lg border px-4 py-3'
+  if (item.direction === 'event') {
     return (
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-gray-900">{t('admin.inquiries.title', language)}</h1>
-        </div>
-        <div className="animate-pulse space-y-4">
-          <div className="h-12 bg-gray-200 rounded"></div>
-          <div className="space-y-3">
-            {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className="h-24 bg-gray-200 rounded"></div>
-            ))}
-          </div>
+      <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-4 py-2 text-sm text-gray-700">
+        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gray-500" />
+        <div className="min-w-0 flex-1">
+          <span className="whitespace-pre-wrap break-words">{item.body_text}</span>
+          <span className="ml-2 text-gray-500">
+            {formatDateTime(item.created_at)}{item.author_email ? `, ${item.author_email}` : ''}
+          </span>
         </div>
       </div>
     )
   }
 
+  const variants = {
+    in: { className: 'border-gray-200 bg-white', title: 'Zpráva od zájemce' },
+    out: { className: 'border-emerald-200 bg-emerald-50/60', title: 'Odpověď z adminu' },
+    note: { className: 'border-amber-200 bg-amber-50', title: 'Interní poznámka' }
+  }
+  const variant = variants[item.direction] || variants.in
+  const failed = item.delivery_status === 'failed'
+
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">{t('admin.inquiries.title', language)}</h1>
-          <p className="text-gray-600 mt-1">{inquiries.length} {t('admin.inquiries.totalInquiries', language)}</p>
+    <div className={`${base} ${variant.className}`}>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-sm text-gray-600">
+        <span className="font-semibold text-gray-900">{variant.title}</span>
+        <span>{formatDateTime(item.created_at)}</span>
+      </div>
+      <p className="whitespace-pre-wrap break-words text-base leading-relaxed text-gray-900">{item.body_text}</p>
+      {(item.direction === 'out' || item.direction === 'note') && (
+        <div className="mt-2 space-y-1 text-sm text-gray-600">
+          {item.author_email && <p>Napsal(a): {item.author_email}</p>}
+          {item.direction === 'out' && (
+            <p className={failed ? 'font-medium text-red-700' : ''}>
+              {failed
+                ? `Nedoručeno: ${item.delivery_error || 'chyba odesílání'}`
+                : item.delivery_status === 'simulated'
+                  ? 'Jen simulace, e-mail neodešel'
+                  : `Odesláno${item.bcc_email ? `, kopie na ${item.bcc_email}` : ''}${item.provider_id ? ` (id ${item.provider_id})` : ''}`}
+            </p>
+          )}
         </div>
-        <Button onClick={loadInquiries}>
-          <MessageSquare className="h-4 w-4 mr-2" />
-          {t('admin.inquiries.refreshInquiries', language)}
+      )}
+    </div>
+  )
+}
+
+export default function InquiryInbox() {
+  const [inquiries, setInquiries] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [listError, setListError] = useState(null)
+  const [listWarning, setListWarning] = useState(null)
+  const [tab, setTab] = useState('new')
+  const [search, setSearch] = useState('')
+  const [selectedId, setSelectedId] = useState(null)
+
+  const [thread, setThread] = useState([])
+  const [threadLoading, setThreadLoading] = useState(false)
+  const [threadWarning, setThreadWarning] = useState(null)
+
+  const [reply, setReply] = useState('')
+  const [note, setNote] = useState('')
+  const [noteOpen, setNoteOpen] = useState(false)
+  const [busy, setBusy] = useState(null)
+  const [feedback, setFeedback] = useState(null)
+
+  const [outsideOpen, setOutsideOpen] = useState(false)
+  const [outsideNote, setOutsideNote] = useState('')
+  const [spamOpen, setSpamOpen] = useState(false)
+  const [deleteConfirm, setDeleteConfirm] = useState(false)
+
+  const loadInquiries = useCallback(async () => {
+    setListError(null)
+    try {
+      const payload = await fetchJson('/api/admin/inquiries')
+      setInquiries(payload.inquiries || [])
+      setListWarning(payload.warning || null)
+    } catch (error) {
+      setListError(error.message)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  const loadThread = useCallback(async (id) => {
+    if (!id) return
+    setThreadLoading(true)
+    setThreadWarning(null)
+    try {
+      const payload = await fetchJson(`/api/admin/inquiries/${encodeURIComponent(id)}`)
+      setThread(payload.thread || [])
+      setThreadWarning(payload.warning || null)
+    } catch (error) {
+      setThread([])
+      setThreadWarning(error.message)
+    } finally {
+      setThreadLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    loadInquiries()
+    const initialId = new URLSearchParams(window.location.search).get('id')
+    if (initialId) {
+      setSelectedId(initialId)
+      setTab('all')
+    }
+  }, [loadInquiries])
+
+  useEffect(() => {
+    setReply('')
+    setNote('')
+    setNoteOpen(false)
+    setFeedback(null)
+    setDeleteConfirm(false)
+    if (selectedId) {
+      loadThread(selectedId)
+      const url = new URL(window.location.href)
+      url.searchParams.set('id', selectedId)
+      window.history.replaceState(null, '', url)
+    }
+  }, [selectedId, loadThread])
+
+  const counts = useMemo(() => countInquiriesByStatus(inquiries), [inquiries])
+
+  const visible = useMemo(() => {
+    const needle = foldText(search.trim())
+    return filterInquiriesByTab(inquiries, tab).filter((inquiry) => {
+      if (!needle) return true
+      return [inquiry.name, inquiry.email, inquiry.phone, inquiry.message, propertyLabel(inquiry)]
+        .some((value) => foldText(value).includes(needle))
+    })
+  }, [inquiries, tab, search])
+
+  const selected = useMemo(
+    () => inquiries.find((inquiry) => inquiry.id === selectedId) || null,
+    [inquiries, selectedId]
+  )
+
+  const applyLocalStatus = (id, status) => {
+    setInquiries((current) => current.map((inquiry) => (
+      inquiry.id === id ? { ...inquiry, status, responded: status !== 'new' } : inquiry
+    )))
+  }
+
+  const reportResult = (payload, successText) => {
+    const warnings = payload?.warnings || []
+    setFeedback(warnings.length
+      ? { tone: 'warning', text: `${successText} ${warnings.join(' ')}` }
+      : { tone: 'success', text: successText })
+  }
+
+  const sendReply = async (markScheduled) => {
+    if (!selected || !reply.trim()) return
+    setBusy(markScheduled ? 'send-scheduled' : 'send')
+    setFeedback(null)
+    try {
+      const payload = await fetchJson('/api/inquiries/respond', {
+        method: 'POST',
+        body: JSON.stringify({
+          inquiryId: selected.id,
+          responseText: reply.trim(),
+          propertyTitle: propertyLabel(selected),
+          markScheduled
+        })
+      })
+      applyLocalStatus(selected.id, payload.status || (markScheduled ? 'scheduled' : 'replied'))
+      setReply('')
+      reportResult(payload, `Odpověď odeslána na ${selected.email}.`)
+      await loadThread(selected.id)
+    } catch (error) {
+      setFeedback({ tone: 'error', text: error.message })
+      await loadThread(selected.id)
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const runAction = async (body, successText, key) => {
+    if (!selected) return false
+    setBusy(key)
+    setFeedback(null)
+    try {
+      const payload = await fetchJson(`/api/admin/inquiries/${encodeURIComponent(selected.id)}`, {
+        method: 'POST',
+        body: JSON.stringify(body)
+      })
+      if (payload.status) applyLocalStatus(selected.id, payload.status)
+      reportResult(payload, successText)
+      await loadThread(selected.id)
+      return true
+    } catch (error) {
+      setFeedback({ tone: 'error', text: error.message })
+      return false
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const changeStatus = (status) => runAction(
+    { action: 'set_status', status },
+    `Stav změněn na ${INQUIRY_STATUS_LABELS[status]}.`,
+    `status-${status}`
+  )
+
+  const saveNote = async () => {
+    if (!note.trim()) return
+    const ok = await runAction({ action: 'note', note: note.trim() }, 'Poznámka uložena.', 'note')
+    if (ok) {
+      setNote('')
+      setNoteOpen(false)
+    }
+  }
+
+  const confirmOutside = async () => {
+    const ok = await runAction(
+      { action: 'replied_outside', note: outsideNote.trim() },
+      'Označeno jako odpovězeno mimo admin.',
+      'outside'
+    )
+    if (ok) {
+      setOutsideOpen(false)
+      setOutsideNote('')
+    }
+  }
+
+  const confirmSpam = async () => {
+    const ok = await changeStatus('spam')
+    if (ok) setSpamOpen(false)
+  }
+
+  const deleteInquiry = async () => {
+    if (!selected) return
+    setBusy('delete')
+    try {
+      await fetchJson(`/api/admin/inquiries?id=${encodeURIComponent(selected.id)}`, { method: 'DELETE' })
+      setInquiries((current) => current.filter((inquiry) => inquiry.id !== selected.id))
+      setSpamOpen(false)
+      setSelectedId(null)
+      setThread([])
+    } catch (error) {
+      setFeedback({ tone: 'error', text: error.message })
+      setSpamOpen(false)
+    } finally {
+      setBusy(null)
+      setDeleteConfirm(false)
+    }
+  }
+
+  const preferredCall = selected
+    ? formatPreferredCall({
+        date: selected.preferred_date,
+        time: selected.preferred_time,
+        timezone: selected.preferred_timezone
+      })
+    : null
+
+  return (
+    <div className="space-y-6 text-base">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900">Dotazy</h1>
+          <p className="mt-1 text-gray-600">Dotazy z formulářů na webu. Nové dotazy čekají na odpověď.</p>
+        </div>
+        <Button variant="outline" onClick={() => { setLoading(true); loadInquiries() }}>
+          <RefreshCw className="mr-2 h-4 w-4" />
+          Obnovit
         </Button>
       </div>
 
-      {/* Filters */}
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                <Input
-                  placeholder={t('admin.inquiries.searchPlaceholder', language)}
-                  className="pl-10"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="w-full md:w-48">
-              <select
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-              >
-                <option value="all">{t('admin.inquiries.allStatus', language)}</option>
-                <option value="pending">{t('admin.inquiries.pending', language)}</option>
-                <option value="responded">{t('admin.inquiries.responded', language)}</option>
-              </select>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      {listWarning && <Notice tone="warning">{listWarning}</Notice>}
+      {listError && <Notice tone="error">Dotazy se nepodařilo načíst: {listError}</Notice>}
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="p-4 text-center">
-            <MessageSquare className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{inquiries.length}</div>
-            <div className="text-sm text-gray-600">{t('admin.inquiries.totalInquiriesCard', language)}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4 text-center">
-            <Clock className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{inquiries.filter(i => i.status === 'pending').length}</div>
-            <div className="text-sm text-gray-600">{t('admin.inquiries.pendingCard', language)}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4 text-center">
-            <CheckCircle className="h-8 w-8 text-slate-800 mx-auto mb-2" />
-            <div className="text-2xl font-bold">{inquiries.filter(i => i.status === 'responded').length}</div>
-            <div className="text-sm text-gray-600">{t('admin.inquiries.respondedCard', language)}</div>
-          </CardContent>
-        </Card>
+      <div className="flex flex-wrap items-center gap-3">
+        <Tabs value={tab} onValueChange={setTab}>
+          <TabsList className="h-auto flex-wrap">
+            {['new', 'replied', 'scheduled', 'closed', 'all'].map((key) => (
+              <TabsTrigger key={key} value={key} className="text-base">
+                {TAB_LABELS[key]}
+                <span className="ml-2 rounded-full bg-gray-200 px-2 text-sm text-gray-700">{counts[key]}</span>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <Button
+          variant={tab === 'spam' ? 'secondary' : 'ghost'}
+          onClick={() => setTab(tab === 'spam' ? 'new' : 'spam')}
+          className="text-base text-gray-600"
+        >
+          <Ban className="mr-2 h-4 w-4" />
+          Spam ({counts.spam})
+        </Button>
+        <div className="relative ml-auto w-full sm:w-72">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Input
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Hledat jméno, e-mail, dům"
+            className="pl-9 text-base"
+            aria-label="Hledat v dotazech"
+          />
+        </div>
       </div>
 
-      {/* Inquiries List */}
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('admin.inquiries.allInquiries', language)}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {filteredInquiries.length > 0 ? (
-            <div className="space-y-4">
-              {filteredInquiries.map((inquiry) => (
-                <div
-                  key={inquiry.id}
-                  className={`border rounded-lg p-4 hover:bg-gray-50 ${getListingHref(inquiry) ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500' : ''}`}
-                  role={getListingHref(inquiry) ? 'link' : undefined}
-                  tabIndex={getListingHref(inquiry) ? 0 : undefined}
-                  onClick={() => openListing(inquiry)}
-                  onKeyDown={(event) => {
-                    if (event.target !== event.currentTarget) return
-                    if ((event.key === 'Enter' || event.key === ' ') && getListingHref(inquiry)) {
-                      event.preventDefault()
-                      openListing(inquiry)
-                    }
-                  }}
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <h3 className="font-medium text-gray-900">{inquiry.name}</h3>
-                        <Badge className={getStatusColor(inquiry.status)}>
-                          {t(`admin.inquiries.${inquiry.status}`, language)}
-                        </Badge>
-                      </div>
-                      <div className="flex items-center space-x-4 text-sm text-gray-600 mb-2">
-                        <span className="flex items-center">
-                          <Mail className="h-3 w-3 mr-1" />
-                          {inquiry.email}
-                        </span>
-                        <span className="flex items-center">
-                          <Home className="h-3 w-3 mr-1" />
-                          {inquiry.listingId ? `${t('admin.dashboard.property', language)}: ${inquiry.listingId}` : t('admin.inquiries.generalInquiry', language)}
-                          {getListingHref(inquiry) && <ExternalLink className="h-3 w-3 ml-1" />}
-                        </span>
-                        <span className="flex items-center">
-                          <Calendar className="h-3 w-3 mr-1" />
-                          {new Date(inquiry.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <p className="text-gray-700 text-sm line-clamp-2">{inquiry.message}</p>
-                    </div>
-                    
-                    <div className="flex items-center space-x-2 ml-4">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={t('admin.inquiries.delete', language)}
-                        title={t('admin.inquiries.delete', language)}
-                        disabled={deletingId === inquiry.id}
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          deleteInquiry(inquiry)
-                        }}
-                        className="text-red-600 hover:bg-red-50 hover:text-red-700"
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <section className="lg:col-span-5" aria-label="Seznam dotazů">
+          <div className="overflow-hidden rounded-xl border bg-white">
+            {loading ? (
+              <p className="p-6 text-gray-600">Načítám dotazy…</p>
+            ) : visible.length === 0 ? (
+              <div className="flex flex-col items-center gap-2 p-10 text-center text-gray-600">
+                <Inbox className="h-8 w-8 text-gray-400" />
+                <p>V této záložce nic není.</p>
+              </div>
+            ) : (
+              <ul className="max-h-[70vh] divide-y overflow-y-auto">
+                {visible.map((inquiry) => {
+                  const active = inquiry.id === selectedId
+                  const house = propertyLabel(inquiry)
+                  return (
+                    <li key={inquiry.id}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(inquiry.id)}
+                        className={`block w-full px-4 py-3 text-left transition-colors hover:bg-gray-50 ${active ? 'bg-[#f4f8f3] ring-2 ring-inset ring-[#2b5a2b]/40' : ''}`}
+                        aria-current={active ? 'true' : undefined}
                       >
-                        <X className="h-4 w-4" />
-                      </Button>
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={(event) => {
-                              event.stopPropagation()
-                              setSelectedInquiry(inquiry)
-                              setResponseText(inquiry.status === 'pending' 
-                                ? `Dear ${inquiry.name},\n\nThank you for your interest in our property. I'd be happy to help you with more information.\n\nBest regards,\nProperty Team`
-                                : ''
-                              )
-                            }}
-                          >
-                            <Reply className="h-4 w-4 mr-1" />
-                            {inquiry.status === 'pending' ? t('admin.inquiries.respond', language) : t('admin.inquiries.view', language)}
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-2xl" onClick={(event) => event.stopPropagation()}>
-                          <DialogHeader>
-                            <DialogTitle>{t('admin.inquiries.inquiryDetails', language)}</DialogTitle>
-                          </DialogHeader>
-                          {selectedInquiry && (
-                            <div className="space-y-6">
-                              {/* Inquiry Details */}
-                              <div className="bg-gray-50 p-4 rounded-lg">
-                                <h4 className="font-medium mb-2">{t('admin.inquiries.originalInquiry', language)}</h4>
-                                <div className="space-y-2 text-sm">
-                                  <p><strong>{t('admin.inquiries.from', language)}:</strong> {selectedInquiry.name} ({selectedInquiry.email})</p>
-                                  <p><strong>{t('admin.inquiries.type', language)}:</strong> {selectedInquiry.listingId ? `${t('admin.dashboard.property', language)}: ${selectedInquiry.listingId}` : t('admin.inquiries.generalInquiry', language)}</p>
-                                  {selectedInquiry.phone && <p><strong>{t('admin.inquiries.phone', language)}:</strong> {selectedInquiry.phone}</p>}
-                                  <p><strong>{t('admin.inquiries.date', language)}:</strong> {new Date(selectedInquiry.createdAt).toLocaleString()}</p>
-                                  <p><strong>{t('admin.inquiries.message', language)}:</strong></p>
-                                  <p className="bg-white p-3 rounded border">{selectedInquiry.message}</p>
-                                </div>
-                              </div>
+                        <div className="flex items-start justify-between gap-3">
+                          <span className={`truncate text-base ${inquiry.status === 'new' ? 'font-semibold text-gray-900' : 'font-medium text-gray-800'}`}>
+                            {inquiry.name || inquiry.email}
+                          </span>
+                          <span className="shrink-0 text-sm text-gray-500">{formatRelative(inquiryCreatedAt(inquiry))}</span>
+                        </div>
+                        {house && (
+                          <p className="mt-0.5 flex items-center gap-1 truncate text-sm text-gray-700">
+                            <Home className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">{house}</span>
+                          </p>
+                        )}
+                        <p className="mt-1 line-clamp-2 text-sm text-gray-600">{inquiryPreview(inquiry.message, 140)}</p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <InquiryStatusBadge status={inquiry.status} />
+                          <span className="text-sm text-gray-500">{INQUIRY_TYPE_LABELS[inquiry.type] || 'Dotaz'}</span>
+                        </div>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </div>
+        </section>
 
-                              {/* Response Form */}
-                              {selectedInquiry.status === 'pending' ? (
-                                <div className="space-y-4">
-                                  <h4 className="font-medium">{t('admin.inquiries.sendResponse', language)}</h4>
-                                  <Textarea
-                                    placeholder={t('admin.inquiries.typeResponse', language)}
-                                    value={responseText}
-                                    onChange={(e) => setResponseText(e.target.value)}
-                                    rows={6}
-                                  />
-                                  <div className="flex justify-end space-x-2">
-                                    <Button
-                                      variant="outline"
-                                      onClick={() => setSelectedInquiry(null)}
-                                    >
-                                      {t('admin.inquiries.cancel', language)}
-                                    </Button>
-                                    <Button
-                                      onClick={sendResponse}
-                                      disabled={sending || !responseText.trim()}
-                                    >
-                                      {sending ? t('admin.inquiries.sending', language) : t('admin.inquiries.sendResponseBtn', language)}
-                                    </Button>
-                                  </div>
-                                </div>
-                              ) : (
-                                <Alert>
-                                  <CheckCircle className="h-4 w-4" />
-                                  <AlertDescription>
-                                    {t('admin.inquiries.alreadyResponded', language)}
-                                  </AlertDescription>
-                                </Alert>
-                              )}
-                            </div>
-                          )}
-                        </DialogContent>
-                      </Dialog>
-                    </div>
-                  </div>
-                </div>
-              ))}
+        <section className="lg:col-span-7" aria-label="Detail dotazu">
+          {!selected ? (
+            <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed bg-white p-10 text-center text-gray-600">
+              <Mail className="h-8 w-8 text-gray-400" />
+              <p>Vyberte dotaz ze seznamu.</p>
             </div>
           ) : (
-            <div className="text-center py-12">
-              <MessageSquare className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">{t('admin.inquiries.noInquiries', language)}</h3>
-              <p className="text-gray-600">{t('admin.inquiries.adjustFilters', language)}</p>
+            <div className="space-y-5 rounded-xl border bg-white p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="text-2xl font-semibold text-gray-900">{selected.name || selected.email}</h2>
+                  <p className="text-sm text-gray-600">
+                    {INQUIRY_TYPE_LABELS[selected.type] || 'Dotaz'}, přijato {formatDateTime(inquiryCreatedAt(selected))}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-gray-600">Stav</span>
+                  <Select value={selected.status} onValueChange={changeStatus} disabled={Boolean(busy)}>
+                    <SelectTrigger className="w-44 text-base" aria-label="Stav dotazu">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {INQUIRY_STATUSES.map((status) => (
+                        <SelectItem key={status} value={status} className="text-base">
+                          {INQUIRY_STATUS_LABELS[status]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-3 rounded-lg bg-gray-50 p-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm text-gray-600">E-mail</dt>
+                  <dd><a href={`mailto:${selected.email}`} className="break-all text-[#2b5a2b] underline-offset-2 hover:underline">{selected.email}</a></dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-gray-600">Telefon</dt>
+                  <dd>
+                    {selected.phone ? (
+                      <a href={`tel:${String(selected.phone).replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-1 text-[#2b5a2b] underline-offset-2 hover:underline">
+                        <Phone className="h-4 w-4" />
+                        {selected.phone}
+                      </a>
+                    ) : <span className="text-gray-500">neuveden</span>}
+                  </dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-sm text-gray-600">Dům</dt>
+                  <dd className="flex flex-wrap items-center gap-2">
+                    {selected.listingSlug ? (
+                      <>
+                        <Link href={`/properties/${encodeURIComponent(selected.listingSlug)}`} target="_blank" className="inline-flex items-center gap-1 text-[#2b5a2b] underline-offset-2 hover:underline">
+                          {propertyLabel(selected) || selected.listingSlug}
+                          <ExternalLink className="h-4 w-4" />
+                        </Link>
+                        {selected.property?.status && <PropertyStatusBadge status={selected.property.status} />}
+                      </>
+                    ) : (
+                      <span className="text-gray-500">{propertyLabel(selected) || 'bez vazby na dům'}</span>
+                    )}
+                  </dd>
+                </div>
+                {(preferredCall || selected.type === 'call_booking') && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-sm text-gray-600">Preferovaný termín hovoru</dt>
+                    <dd className="flex items-center gap-1">
+                      <CalendarClock className="h-4 w-4 text-gray-500" />
+                      {preferredCall || <span className="text-gray-500">neuložen (dotaz je starší nebo chybí migrace)</span>}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              {threadWarning && <Notice tone="warning">{threadWarning}</Notice>}
+
+              <div>
+                <h3 className="mb-3 text-lg font-semibold text-gray-900">Historie</h3>
+                {threadLoading ? (
+                  <p className="text-gray-600">Načítám historii…</p>
+                ) : (
+                  <div className="space-y-3">
+                    {thread.map((item) => <ThreadItem key={item.id} item={item} />)}
+                  </div>
+                )}
+              </div>
+
+              {feedback && <Notice tone={feedback.tone}>{feedback.text}</Notice>}
+
+              <div className="space-y-3 rounded-lg border p-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-lg font-semibold text-gray-900">Odpověď</h3>
+                  <p className="text-sm text-gray-600">Od: {LUCIE.name}, {LUCIE.email}. Kopie jde Lucii.</p>
+                </div>
+                <Textarea
+                  value={reply}
+                  onChange={(event) => setReply(event.target.value)}
+                  rows={7}
+                  placeholder="Text odpovědi. Oslovení a podpis Lucie se doplní automaticky."
+                  className="text-base"
+                  aria-label="Text odpovědi"
+                />
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={() => sendReply(false)} disabled={!reply.trim() || Boolean(busy)}>
+                    <Send className="mr-2 h-4 w-4" />
+                    {busy === 'send' ? 'Odesílám…' : 'Odeslat'}
+                  </Button>
+                  <Button variant="outline" onClick={() => sendReply(true)} disabled={!reply.trim() || Boolean(busy)}>
+                    <CalendarClock className="mr-2 h-4 w-4" />
+                    {busy === 'send-scheduled' ? 'Odesílám…' : 'Odeslat a označit Domluveno'}
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={() => setOutsideOpen(true)} disabled={Boolean(busy)}>
+                  <CheckCircle2 className="mr-2 h-4 w-4" />
+                  Odpověděla jsem mimo admin
+                </Button>
+                <Button variant="outline" onClick={() => setNoteOpen((open) => !open)} disabled={Boolean(busy)}>
+                  <StickyNote className="mr-2 h-4 w-4" />
+                  Interní poznámka
+                </Button>
+                <Button variant="outline" onClick={() => changeStatus('closed')} disabled={Boolean(busy) || selected.status === 'closed'}>
+                  <Archive className="mr-2 h-4 w-4" />
+                  Uzavřít
+                </Button>
+                <Button variant="ghost" className="text-red-700 hover:bg-red-50 hover:text-red-800" onClick={() => setSpamOpen(true)} disabled={Boolean(busy)}>
+                  <Ban className="mr-2 h-4 w-4" />
+                  Spam
+                </Button>
+              </div>
+
+              {noteOpen && (
+                <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4">
+                  <label htmlFor="inquiry-note" className="block font-medium text-gray-900">Interní poznámka (zájemce ji neuvidí)</label>
+                  <Textarea id="inquiry-note" value={note} onChange={(event) => setNote(event.target.value)} rows={3} className="bg-white text-base" />
+                  <div className="flex gap-2">
+                    <Button onClick={saveNote} disabled={!note.trim() || Boolean(busy)}>Uložit poznámku</Button>
+                    <Button variant="ghost" onClick={() => { setNoteOpen(false); setNote('') }}>Zrušit</Button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
-        </CardContent>
-      </Card>
+        </section>
+      </div>
 
+      <Dialog open={outsideOpen} onOpenChange={setOutsideOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Odpovězeno mimo admin</DialogTitle>
+            <DialogDescription className="text-base">
+              Dotaz se označí jako Odpovězeno a do historie se zapíše záznam. Můžete připsat, jak a kdy jste odpověděla.
+            </DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={outsideNote}
+            onChange={(event) => setOutsideNote(event.target.value)}
+            rows={3}
+            placeholder="Například: volala jsem 11. 12., pošle podklady"
+            className="text-base"
+            aria-label="Poznámka k odpovědi mimo admin"
+          />
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setOutsideOpen(false)}>Zrušit</Button>
+            <Button onClick={confirmOutside} disabled={Boolean(busy)}>Označit jako odpovězeno</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={spamOpen} onOpenChange={(open) => { setSpamOpen(open); if (!open) setDeleteConfirm(false) }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Označit jako spam?</DialogTitle>
+            <DialogDescription className="text-base">
+              Dotaz zmizí ze záložek a zůstane jen ve filtru Spam. Nic se nemaže.
+            </DialogDescription>
+          </DialogHeader>
+          {deleteConfirm && (
+            <Notice tone="error">Smazání je nevratné, smaže se dotaz i jeho historie. Potvrďte ještě jednou.</Notice>
+          )}
+          <DialogFooter className="flex-wrap gap-2 sm:justify-between">
+            <Button
+              variant="ghost"
+              className="text-red-700 hover:bg-red-50"
+              onClick={() => (deleteConfirm ? deleteInquiry() : setDeleteConfirm(true))}
+              disabled={Boolean(busy)}
+            >
+              {deleteConfirm ? 'Ano, smazat natrvalo' : 'Smazat natrvalo'}
+            </Button>
+            <div className="flex gap-2">
+              <Button variant="ghost" onClick={() => setSpamOpen(false)}>Zrušit</Button>
+              <Button variant="destructive" onClick={confirmSpam} disabled={Boolean(busy)}>Označit jako spam</Button>
+            </div>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

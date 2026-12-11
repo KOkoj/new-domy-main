@@ -228,7 +228,7 @@ function MediaGallery({ images, videoUrl, title, status, language, isNew, noAgen
   const badgeOverlay = (
     <div className="pointer-events-none absolute left-2 top-2 z-20 flex max-w-[calc(100%-0.75rem)] flex-col items-start gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
       {statusLabel && (
-        <span className={`${chipClass} ${status === 'sold' ? 'bg-red-600/95' : 'bg-amber-600/95'}`}>
+        <span className={`${chipClass} ${status === 'sold' ? 'bg-red-600/95' : status === 'withdrawn' ? 'bg-slate-700/95' : 'bg-amber-600/95'}`}>
           {statusLabel}
         </span>
       )}
@@ -974,7 +974,7 @@ export default function PropertyDetailClient({ initialProperty = null }) {
                         ? (language === 'cs' ? 'Dostupné' : language === 'it' ? 'Disponibile' : 'Available')
                         : property.status === 'reserved'
                         ? (language === 'cs' ? 'Rezervováno' : language === 'it' ? 'Riservato' : 'Reserved')
-                        : property.status === 'sold'
+                        : property.status === 'sold' || property.status === 'withdrawn'
                         ? getStatusLabel(property.status, language)
                         : getLocalizedText(property.status, '')
                       }
