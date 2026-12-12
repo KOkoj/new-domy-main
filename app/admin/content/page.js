@@ -174,6 +174,7 @@ export default function ContentManagement() {
       })
       .then((candidate) => {
         if (!candidate) throw new Error('Candidato DOMY non trovato o già esaminato')
+        if (!candidate.source_permission_url) throw new Error('Il candidato non ha un permesso di riutilizzo registrato.')
         const draft = JSON.parse(JSON.stringify(DEFAULT_MILAN_PROPERTY))
         draft.title = { it: candidate.title_it, en: '', cs: '' }
         draft.description = { it: '', en: '', cs: '' }
@@ -580,6 +581,7 @@ export default function ContentManagement() {
 
     try {
     if (editingItem?.domyCandidateId) {
+      if (!domyCandidate?.source_permission_url) throw new Error('Il candidato non ha un permesso di riutilizzo registrato.')
       if (!domySourceVerified) throw new Error('Conferma di aver verificato che l’annuncio originale sia ancora attivo.')
       if (!editingItem.price?.amount || editingItem.price.amount <= 0) throw new Error('Inserisci il prezzo verificato.')
       if (['it', 'en', 'cs'].some((lang) => !editingItem.title?.[lang]?.trim() || !editingItem.description?.[lang]?.trim())) {
@@ -1175,6 +1177,7 @@ export default function ContentManagement() {
           {domyCandidate && editingItem?.domyCandidateId === domyCandidate.id && (
             <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
               DOMY ha trovato un possibile annuncio. Prezzo, regione e contenuto vanno controllati sull’<a className="underline" href={domyCandidate.source_url} target="_blank" rel="noopener noreferrer">annuncio originale</a>. La fonte risulta: {domyCandidate.source_state}. Salva solo quando la scheda è completa: il salvataggio la pubblica sul sito.
+              {domyCandidate.source_permission_url && <p className="mt-2">Permesso di riutilizzo registrato: <a className="underline" href={domyCandidate.source_permission_url} target="_blank" rel="noopener noreferrer">apri la prova</a>.</p>}
               {domyCandidate.source_excerpt && <p className="mt-2 border-t border-amber-200 pt-2">Estratto di ricerca, non descrizione completa: {domyCandidate.source_excerpt}</p>}
             </div>
           )}
@@ -1762,7 +1765,7 @@ export default function ContentManagement() {
               {editingItem?.domyCandidateId && (
                 <label className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
                   <input type="checkbox" checked={domySourceVerified} onChange={(event) => setDomySourceVerified(event.target.checked)} className="mt-1" />
-                  <span>Ho aperto la fonte originale e verificato che l’annuncio è ancora attivo, che prezzo, indirizzo, descrizioni e fotografie sono corretti. Confermo la pubblicazione.</span>
+                  <span>Ho aperto la fonte originale e verificato che l’annuncio è ancora attivo, che prezzo, indirizzo, descrizioni e fotografie sono corretti, e che DOMY può riutilizzare testi e fotografie. Confermo la pubblicazione.</span>
                 </label>
               )}
               <div className="flex justify-end space-x-2 pt-6 border-t mt-6">

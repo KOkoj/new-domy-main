@@ -1,0 +1,12 @@
+{
+  "name": "domy-dedicated-computer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node domy-agent.mjs",
+    "once": "node domy-agent.mjs --once"
+  },
+  "dependencies": {
+    "playwright": "1.61.1"
+  }
+}
