@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireAdminApiAccess } from '@/lib/adminAuth'
-import { getListingAgentDashboard, markListingCandidatePublished, rejectListingCandidate, runListingDiscovery, updateListingAgentConfig } from '@/lib/domyListingAgentStore'
+import { getListingAgentDashboard, markListingCandidatePublished, rejectListingCandidate, updateListingAgentConfig } from '@/lib/domyListingAgentStore'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -20,15 +20,7 @@ export async function GET() {
 export async function POST(request) {
   const access = await requireAdminApiAccess()
   if (!access.ok) return access.response
-  const body = await request.json().catch(() => ({}))
-  if (body.action !== 'search') return NextResponse.json({ error: 'Invalid action' }, { status: 400 })
-  try {
-    const result = await runListingDiscovery()
-    return NextResponse.json(result, { status: result.status === 'error' ? 503 : 200 })
-  } catch (error) {
-    console.error('[domy-listings] manual search failed:', error)
-    return NextResponse.json({ error: error.message || 'Search failed' }, { status: 503 })
-  }
+  return NextResponse.json({ error: 'La ricerca precedente è sospesa. Usa i compiti con fonti autorizzate.' }, { status: 410 })
 }
 
 export async function PATCH(request) {
