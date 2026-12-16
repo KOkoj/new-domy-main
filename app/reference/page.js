@@ -3,11 +3,14 @@
 import { useState, useEffect } from 'react'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import PageIntro from '@/components/PageIntro'
+import alenaPetrTestimonial from './alenaPetrTestimonial'
 
 const TESTIMONIALS = [
+  alenaPetrTestimonial,
   {
     name: 'Karolina Koprivova Brunnerova',
     quote: {
@@ -134,22 +137,42 @@ export default function ReferencePage() {
       {/* Testimonial list */}
       <div className="container mx-auto px-6 py-16 md:py-24">
         <div className="space-y-6">
-          {TESTIMONIALS.map((item, i) => (
-            <article
-              key={i}
-              className="rounded-[1.75rem] bg-white p-8 shadow-[0_18px_50px_rgba(14,21,46,0.07)] md:p-10"
-            >
-              <blockquote className="mb-6 whitespace-pre-line text-lg italic leading-[1.85] text-slate-600 md:text-xl">
-                &ldquo;{item.quote[language] ?? item.quote.cs}&rdquo;
-              </blockquote>
-              <footer className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-full bg-copper-100 flex items-center justify-center flex-shrink-0">
-                  <span className="text-sm font-bold text-copper-700">{item.name.charAt(0)}</span>
-                </div>
-                <span className="font-bold text-slate-800">{item.name}</span>
-              </footer>
-            </article>
-          ))}
+          {TESTIMONIALS.map((item, i) => {
+            const name = typeof item.name === 'string' ? item.name : (item.name[language] ?? item.name.cs)
+            const quote = item.quote[language] ?? item.quote.cs
+
+            return (
+              <article
+                key={i}
+                className="rounded-[1.75rem] bg-white p-8 shadow-[0_18px_50px_rgba(14,21,46,0.07)] md:p-10"
+              >
+                <blockquote className={`mb-6 whitespace-pre-line italic leading-[1.85] text-slate-600 ${item.images ? 'text-base md:text-lg' : 'text-lg md:text-xl'}`}>
+                  &ldquo;{Array.isArray(quote) ? quote.join('\n\n') : quote}&rdquo;
+                </blockquote>
+                {item.images && (
+                  <div className="mb-6 flex flex-wrap gap-3">
+                    {item.images.map((photo) => (
+                      <Image
+                        key={photo.src}
+                        src={photo.src}
+                        alt={photo.alt[language] ?? photo.alt.cs}
+                        width={1920}
+                        height={1080}
+                        sizes="(max-width: 640px) 160px, 192px"
+                        className="aspect-video w-40 rounded-xl object-cover sm:w-48"
+                      />
+                    ))}
+                  </div>
+                )}
+                <footer className="flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-full bg-copper-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-sm font-bold text-copper-700">{name.charAt(0)}</span>
+                  </div>
+                  <span className="font-bold text-slate-800">{name}</span>
+                </footer>
+              </article>
+            )
+          })}
         </div>
 
         {/* CTA block */}
