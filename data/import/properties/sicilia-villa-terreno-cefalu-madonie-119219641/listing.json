@@ -1,0 +1,203 @@
+{
+  "source_url": "https://www.immobiliare.it/annunci/119219641/",
+  "har_file": "10.har",
+  "captured_source_title": "Villa unifamiliare via M. Paradiso, Cefalù",
+  "source_image_mapping": [
+    {
+      "local": "01.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856518/cover-m-c.jpg"
+    },
+    {
+      "local": "02.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856536/m-c.jpg"
+    },
+    {
+      "local": "03.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856562/m-c.jpg"
+    },
+    {
+      "local": "04.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856584/m-c.jpg"
+    },
+    {
+      "local": "05.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856604/m-c.jpg"
+    },
+    {
+      "local": "06.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856630/m-c.jpg"
+    },
+    {
+      "local": "07.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856664/m-c.jpg"
+    },
+    {
+      "local": "08.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856708/m-c.jpg"
+    },
+    {
+      "local": "09.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856750/m-c.jpg"
+    },
+    {
+      "local": "10.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856802/m-c.jpg"
+    },
+    {
+      "local": "11.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856854/m-c.jpg"
+    },
+    {
+      "local": "12.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856884/m-c.jpg"
+    },
+    {
+      "local": "13.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856904/m-c.jpg"
+    },
+    {
+      "local": "14.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856910/m-c.jpg"
+    },
+    {
+      "local": "15.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856918/m-c.jpg"
+    },
+    {
+      "local": "16.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856928/m-c.jpg"
+    },
+    {
+      "local": "17.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856950/m-c.jpg"
+    },
+    {
+      "local": "18.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856970/m-c.jpg"
+    },
+    {
+      "local": "19.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027856992/m-c.jpg"
+    },
+    {
+      "local": "20.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857028/m-c.jpg"
+    },
+    {
+      "local": "21.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857060/m-c.jpg"
+    },
+    {
+      "local": "22.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857084/m-c.jpg"
+    },
+    {
+      "local": "23.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857108/m-c.jpg"
+    },
+    {
+      "local": "24.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857130/m-c.jpg"
+    },
+    {
+      "local": "25.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857148/m-c.jpg"
+    },
+    {
+      "local": "26.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857158/m-c.jpg"
+    },
+    {
+      "local": "27.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857170/m-c.jpg"
+    },
+    {
+      "local": "28.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857180/m-c.jpg"
+    },
+    {
+      "local": "29.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857190/m-c.jpg"
+    },
+    {
+      "local": "30.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857208/m-c.jpg"
+    },
+    {
+      "local": "31.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857230/m-c.jpg"
+    },
+    {
+      "local": "32.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857252/xxl.jpg"
+    },
+    {
+      "local": "33.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857278/xxl.jpg"
+    },
+    {
+      "local": "34.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857302/xxl.jpg"
+    },
+    {
+      "local": "35.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857332/xxl.jpg"
+    },
+    {
+      "local": "36.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857356/xxl.jpg"
+    },
+    {
+      "local": "37.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857382/xxl.jpg"
+    },
+    {
+      "local": "38.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857412/xxl.jpg"
+    },
+    {
+      "local": "39.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857444/xxl.jpg"
+    },
+    {
+      "local": "40.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857470/xxl.jpg"
+    },
+    {
+      "local": "41.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857498/xxl.jpg"
+    },
+    {
+      "local": "42.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857526/xxl.jpg"
+    },
+    {
+      "local": "43.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857556/xxl.jpg"
+    },
+    {
+      "local": "44.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857580/xxl.jpg"
+    },
+    {
+      "local": "45.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857610/xxl.jpg"
+    },
+    {
+      "local": "46.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857632/xxl.jpg"
+    },
+    {
+      "local": "47.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857656/xxl.jpg"
+    },
+    {
+      "local": "48.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857692/xxl.jpg"
+    },
+    {
+      "local": "49.jpg",
+      "source": "https://pwm.im-cdn.it/image/2027857722/xxl.jpg"
+    }
+  ]
+}
