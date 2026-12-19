@@ -3,10 +3,18 @@
 ## Controllo settimanale senza accesso al team Vercel
 
 Il workflow GitHub `.github/workflows/weekly-source-status.yml` controlla ogni
-lunedì i 15 annunci elencati in `data/monitored-source-listings.json`. Usa solo
-il token temporaneo che GitHub fornisce al workflow: non richiede un posto nel
-team Vercel né nuove credenziali. Il workflow può anche essere avviato a mano
-da GitHub Actions.
+lunedì tutti gli annunci disponibili in `data/local-properties.json` che hanno
+un URL originale supportato. Non richiede una lista fissa: i nuovi annunci
+entrano nel controllo quando vengono aggiunti all'inventario. Gli annunci già
+venduti o riservati vengono saltati; le schede senza URL originale e gli URL
+non supportati vengono elencati nel resoconto, senza inventare uno stato. Al
+19 dicembre 2026 l'inventario contiene 248 schede, 236 disponibili con fonte
+verificabile, 5 disponibili senza URL e 7 già vendute. Le 225 schede dell'API
+pubblica sono tutte presenti nell'inventario.
+
+Il workflow usa solo il token temporaneo che GitHub fornisce: non richiede un
+posto nel team Vercel né nuove credenziali. Può anche essere avviato a mano da
+GitHub Actions. Un artefatto JSON conserva l'esito di ogni scheda per 90 giorni.
 
 Quando la fonte mostra esplicitamente «venduto», oppure restituisce 404/410 in
 due controlli distanti almeno 24 ore, il workflow propone il cambiamento in una
@@ -20,13 +28,20 @@ La creazione automatica della pull request dipende dall'impostazione GitHub
 per questa verifica non ha i permessi per leggerla. Se è disattivata, il
 workflow lascia il branch proposto e segnala l'errore nel log.
 
-Il 19 dicembre 2026, tutte e 15 le richieste automatiche da questo ambiente
+Il 19 dicembre 2026, le 15 richieste automatiche dei primi annunci importati
 hanno ricevuto 403 da Immobiliare.it. Il workflow segnala come fallito un giro
-in cui tutte le fonti risultano inconcludenti, così il mancato controllo resta
-visibile in GitHub Actions. Finché il portale blocca le richieste automatiche,
-questa soluzione non può certificare che un annuncio sia stato rimosso; in tal
-caso serve una verifica umana della pagina o una fonte autorizzata. Non si
-deduce la vendita dalla sola assenza nei risultati di ricerca.
+in cui tutte le fonti controllabili risultano inconcludenti, così il mancato
+controllo resta visibile in GitHub Actions. Finché il portale blocca le
+richieste automatiche, questa soluzione non può certificare che un annuncio
+sia stato rimosso; in tal caso serve una verifica umana della pagina o una
+fonte autorizzata. Non si deduce la vendita dalla sola assenza nei risultati
+di ricerca.
+
+La prima scansione dell'intero inventario il 19 dicembre 2026 ha controllato
+236 fonti: 235 risposte inconcludenti (soprattutto 403) e un 404 per l'annuncio
+Rightmove di Sommocolonia, Barga. Il 404 è stato registrato come prima
+conferma `unavailable`; lo stato pubblico resta `available` in attesa di una
+seconda conferma almeno 24 ore dopo.
 
 ## Cron Vercel esistente
 

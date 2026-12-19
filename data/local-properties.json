@@ -654,7 +654,11 @@
     ],
     "sourceUrl": "https://www.rightmove.co.uk/properties/90676764",
     "_createdAt": "2026-09-08T10:00:00.000Z",
-    "_updatedAt": "2026-09-08T10:00:00.000Z"
+    "_updatedAt": "2026-12-19T17:24:56.009Z",
+    "sourceStatus": "unavailable",
+    "sourceUnavailableCount": 1,
+    "sourceCheckedAt": "2026-12-19T17:24:56.009Z",
+    "sourceStatusReason": "http_404"
   },
   {
     "_id": "local-import-toscana-rustico-valpromaro-massarosa-130818992",
