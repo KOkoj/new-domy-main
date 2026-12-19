@@ -1,0 +1,49 @@
+name: Weekly source status
+
+on:
+  schedule:
+    - cron: '15 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check original listings
+        run: node scripts/monitor-imported-sources.mjs
+      - name: Validate changes
+        if: success()
+        run: |
+          if git diff --quiet -- data/local-properties.json; then exit 0; fi
+          npm ci
+          npm test
+          npm run type-check
+          npm run check:encoding
+          npm run build
+      - name: Open reviewable status update
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/local-properties.json; then exit 0; fi
+          if gh pr list --state open --json title --jq '.[].title' | grep -q '^Weekly source status'; then
+            echo 'An earlier weekly status pull request is awaiting review.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          branch="bot/source-status-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add data/local-properties.json
+          git commit -m 'Update verified property source statuses'
+          git push origin "$branch"
+          gh pr create --base master --head "$branch" --title "Weekly source status $(date -u +%Y-%m-%d)" --body 'Verified source status changes from the weekly monitor. Review before merging to publish the sold banner.'
