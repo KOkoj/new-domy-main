@@ -1,5 +1,35 @@
 # Controllo degli annunci originali
 
+## Controllo settimanale senza accesso al team Vercel
+
+Il workflow GitHub `.github/workflows/weekly-source-status.yml` controlla ogni
+lunedì i 15 annunci elencati in `data/monitored-source-listings.json`. Usa solo
+il token temporaneo che GitHub fornisce al workflow: non richiede un posto nel
+team Vercel né nuove credenziali. Il workflow può anche essere avviato a mano
+da GitHub Actions.
+
+Quando la fonte mostra esplicitamente «venduto», oppure restituisce 404/410 in
+due controlli distanti almeno 24 ore, il workflow propone il cambiamento in una
+pull request. La revisione e il merge su `master` pubblicano il banner tramite
+la normale integrazione GitHub–Vercel. Il primo 404/410 viene conservato nel
+file di inventario tramite pull request; senza il merge di questa prima
+conferma, il controllo successivo non può certificare la seconda. Un blocco
+403, un captcha o un errore di rete non alterano lo stato dell'annuncio.
+La creazione automatica della pull request dipende dall'impostazione GitHub
+«Allow GitHub Actions to create and approve pull requests»; l'account usato
+per questa verifica non ha i permessi per leggerla. Se è disattivata, il
+workflow lascia il branch proposto e segnala l'errore nel log.
+
+Il 19 dicembre 2026, tutte e 15 le richieste automatiche da questo ambiente
+hanno ricevuto 403 da Immobiliare.it. Il workflow segnala come fallito un giro
+in cui tutte le fonti risultano inconcludenti, così il mancato controllo resta
+visibile in GitHub Actions. Finché il portale blocca le richieste automatiche,
+questa soluzione non può certificare che un annuncio sia stato rimosso; in tal
+caso serve una verifica umana della pagina o una fonte autorizzata. Non si
+deduce la vendita dalla sola assenza nei risultati di ricerca.
+
+## Cron Vercel esistente
+
 Il cron Vercel chiama `GET /api/cron/source-status` ogni giorno alle 03:00 UTC.
 Gli annunci disponibili con URL di Immobiliare.it, Idealista, RisorseImmobiliari
 e Rightmove sono distribuiti in due gruppi stabili: ogni annuncio viene quindi
