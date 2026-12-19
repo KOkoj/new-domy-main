@@ -1,10 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { inferListingState, nextMonitoredStatus } from '../lib/sourceStatusRules.mjs'
+import { canCheckSourceUrl, inferListingState, nextMonitoredStatus } from '../lib/sourceStatusRules.mjs'
 
 const inventoryPath = new URL('../data/local-properties.json', import.meta.url)
-const idsPath = new URL('../data/monitored-source-listings.json', import.meta.url)
 
 async function checkListing(url, fetchListing) {
   try {
@@ -28,32 +27,33 @@ async function checkListing(url, fetchListing) {
   }
 }
 
-export async function scanImportedSources(properties, sourceIds, {
+export async function scanAllSources(properties, {
   fetchListing = fetch,
-  now = new Date()
+  now = new Date(),
+  concurrency = 4
 } = {}) {
-  const results = []
-  const seen = new Set()
+  if (!Number.isInteger(concurrency) || concurrency < 1) throw new Error('Concurrency must be a positive integer')
+  const results = Array(properties.length)
+  const candidates = []
+  const seenSlugs = new Set()
   let changed = false
 
-  for (const id of sourceIds) {
-    if (seen.has(id)) throw new Error(`Duplicate monitored source ID: ${id}`)
-    seen.add(id)
-    const matches = properties.filter((property) => {
-      try {
-        const url = new URL(property.sourceUrl)
-        return url.hostname === 'www.immobiliare.it' && url.pathname === `/annunci/${id}/`
-      } catch {
-        return false
-      }
-    })
-    if (matches.length !== 1) throw new Error(`Expected one property for source ID ${id}, found ${matches.length}`)
-    const property = matches[0]
+  properties.forEach((property, index) => {
+    const slug = property?.slug?.current
+    if (!slug || seenSlugs.has(slug)) throw new Error(`Missing or duplicate property slug: ${slug || '(empty)'}`)
+    seenSlugs.add(slug)
     if (property.status !== 'available') {
-      results.push({ id, slug: property.slug.current, result: 'already_terminal', changed: false })
-      continue
+      results[index] = { slug, result: 'already_terminal', changed: false }
+    } else if (!property.sourceUrl) {
+      results[index] = { slug, result: 'missing_source_url', changed: false }
+    } else if (!canCheckSourceUrl(property.sourceUrl)) {
+      results[index] = { slug, result: 'unsupported_source_url', sourceUrl: property.sourceUrl, changed: false }
+    } else {
+      candidates.push({ property, index, slug })
     }
+  })
 
+  async function checkOne({ property, index, slug }) {
     const result = await checkListing(property.sourceUrl, fetchListing)
     const decision = nextMonitoredStatus(property, result, now)
     const shouldSave = result.sourceStatus === 'sold' ||
@@ -70,17 +70,21 @@ export async function scanImportedSources(properties, sourceIds, {
       property._updatedAt = now.toISOString()
       changed = true
     }
-    results.push({ id, slug: property.slug.current, result: result.sourceStatus, reason: result.reason, changed: shouldSave })
+    results[index] = { slug, sourceUrl: property.sourceUrl, result: result.sourceStatus, reason: result.reason, changed: shouldSave }
   }
 
-  return { properties, results, changed }
+  for (let index = 0; index < candidates.length; index += concurrency) {
+    await Promise.all(candidates.slice(index, index + concurrency).map(checkOne))
+  }
+
+  return { properties, results, changed, checked: candidates.length }
 }
 
 async function main() {
   const raw = await readFile(inventoryPath, 'utf8')
   const properties = JSON.parse(raw)
-  const ids = JSON.parse(await readFile(idsPath, 'utf8'))
-  const { results, changed } = await scanImportedSources(properties, ids)
+  const checkedAt = new Date()
+  const { results, changed, checked } = await scanAllSources(properties, { now: checkedAt })
   if (changed) {
     const newline = raw.includes('\r\n') ? '\r\n' : '\n'
     await writeFile(inventoryPath, `${JSON.stringify(properties, null, 2).replaceAll('\n', newline)}${newline}`)
@@ -90,16 +94,19 @@ async function main() {
   const summary = [
     '## Weekly source status check',
     '',
-    `Checked: ${results.length}; active: ${counts.active?.length || 0}; unavailable: ${counts.unavailable?.length || 0}; sold notice: ${counts.sold?.length || 0}; inconclusive: ${counts.unknown?.length || 0}.`,
+    `Inventory: ${results.length}; checked: ${checked}; active: ${counts.active?.length || 0}; unavailable: ${counts.unavailable?.length || 0}; sold notice: ${counts.sold?.length || 0}; inconclusive: ${counts.unknown?.length || 0}; missing source URL: ${counts.missing_source_url?.length || 0}; unsupported source URL: ${counts.unsupported_source_url?.length || 0}.`,
     '',
-    '| Source ID | Result | Reason | Inventory changed |',
+    '| Property slug | Result | Reason | Inventory changed |',
     '| --- | --- | --- | --- |',
-    ...results.map((item) => `| ${item.id} | ${item.result} | ${item.reason || ''} | ${item.changed ? 'yes' : 'no'} |`),
+    ...results.map((item) => `| ${item.slug} | ${item.result} | ${item.reason || ''} | ${item.changed ? 'yes' : 'no'} |`),
     ''
   ].join('\n')
   console.log(summary)
   if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, summary, { flag: 'a' })
-  if (results.length && results.every((item) => item.result === 'unknown')) {
+  if (process.env.SOURCE_STATUS_REPORT) {
+    await writeFile(process.env.SOURCE_STATUS_REPORT, JSON.stringify({ checkedAt: checkedAt.toISOString(), checked, results }, null, 2))
+  }
+  if (checked > 0 && (counts.unknown?.length || 0) === checked) {
     console.error('All source requests were inconclusive; automatic sold detection is currently blocked.')
     process.exitCode = 2
   }

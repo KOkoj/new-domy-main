@@ -1,4 +1,4 @@
-name: Weekly source status
+name: Weekly all-property source watchdog
 
 on:
   schedule:
@@ -12,6 +12,7 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,7 +20,16 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Check original listings
-        run: node scripts/monitor-imported-sources.mjs
+        env:
+          SOURCE_STATUS_REPORT: ${{ runner.temp }}/source-status-report.json
+        run: node scripts/monitor-source-listings.mjs
+      - name: Keep the full check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-status-${{ github.run_id }}
+          path: ${{ runner.temp }}/source-status-report.json
+          retention-days: 90
       - name: Validate changes
         if: success()
         run: |
