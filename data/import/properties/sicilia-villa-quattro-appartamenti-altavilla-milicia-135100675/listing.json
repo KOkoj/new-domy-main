@@ -1,0 +1,439 @@
+{
+  "source_url": "https://www.immobiliare.it/annunci/135100675/",
+  "har_file": "14.har",
+  "captured_source_title": "Villa unifamiliare via Piano San Michele, Torre Colonna Sperone, Altavilla Milicia",
+  "source_image_mapping": [
+    {
+      "local": "01.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024863/cover-m-c.jpg"
+    },
+    {
+      "local": "02.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024901/m-c.jpg"
+    },
+    {
+      "local": "03.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024917/m-c.jpg"
+    },
+    {
+      "local": "04.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024931/m-c.jpg"
+    },
+    {
+      "local": "05.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024945/m-c.jpg"
+    },
+    {
+      "local": "06.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024967/m-c.jpg"
+    },
+    {
+      "local": "07.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024981/m-c.jpg"
+    },
+    {
+      "local": "08.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066024995/m-c.jpg"
+    },
+    {
+      "local": "09.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025015/m-c.jpg"
+    },
+    {
+      "local": "10.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025035/m-c.jpg"
+    },
+    {
+      "local": "11.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025053/m-c.jpg"
+    },
+    {
+      "local": "12.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025065/xxl.jpg"
+    },
+    {
+      "local": "13.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025087/xxl.jpg"
+    },
+    {
+      "local": "14.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025109/xxl.jpg"
+    },
+    {
+      "local": "15.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025121/xxs-c.jpg"
+    },
+    {
+      "local": "16.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025135/xxl.jpg"
+    },
+    {
+      "local": "17.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025149/xxl.jpg"
+    },
+    {
+      "local": "18.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025163/xxl.jpg"
+    },
+    {
+      "local": "19.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025179/xxl.jpg"
+    },
+    {
+      "local": "20.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025191/xxl.jpg"
+    },
+    {
+      "local": "21.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025203/xxl.jpg"
+    },
+    {
+      "local": "22.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025217/xxl.jpg"
+    },
+    {
+      "local": "23.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025233/xxs-c.jpg"
+    },
+    {
+      "local": "24.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025245/xxl.jpg"
+    },
+    {
+      "local": "25.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025261/xxl.jpg"
+    },
+    {
+      "local": "26.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025269/xxl.jpg"
+    },
+    {
+      "local": "27.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025291/xxl.jpg"
+    },
+    {
+      "local": "28.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025303/xxl.jpg"
+    },
+    {
+      "local": "29.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025321/xxl.jpg"
+    },
+    {
+      "local": "30.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025331/xxl.jpg"
+    },
+    {
+      "local": "31.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025347/xxl.jpg"
+    },
+    {
+      "local": "32.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025361/xxl.jpg"
+    },
+    {
+      "local": "33.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025377/xxl.jpg"
+    },
+    {
+      "local": "34.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025393/xxl.jpg"
+    },
+    {
+      "local": "35.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025413/xxl.jpg"
+    },
+    {
+      "local": "36.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025435/xxl.jpg"
+    },
+    {
+      "local": "37.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025443/xxl.jpg"
+    },
+    {
+      "local": "38.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025457/xxl.jpg"
+    },
+    {
+      "local": "39.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025465/xxl.jpg"
+    },
+    {
+      "local": "40.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025481/xxl.jpg"
+    },
+    {
+      "local": "41.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025491/xxl.jpg"
+    },
+    {
+      "local": "42.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025501/xxl.jpg"
+    },
+    {
+      "local": "43.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025513/xxl.jpg"
+    },
+    {
+      "local": "44.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025521/xxl.jpg"
+    },
+    {
+      "local": "45.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025527/xxl.jpg"
+    },
+    {
+      "local": "46.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025539/xxl.jpg"
+    },
+    {
+      "local": "47.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025549/xxl.jpg"
+    },
+    {
+      "local": "48.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025561/xxl.jpg"
+    },
+    {
+      "local": "49.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025573/xxl.jpg"
+    },
+    {
+      "local": "50.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025583/xxl.jpg"
+    },
+    {
+      "local": "51.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025595/xxl.jpg"
+    },
+    {
+      "local": "52.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025603/xxl.jpg"
+    },
+    {
+      "local": "53.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025615/xxl.jpg"
+    },
+    {
+      "local": "54.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025625/xxl.jpg"
+    },
+    {
+      "local": "55.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025637/xxl.jpg"
+    },
+    {
+      "local": "56.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025649/xxl.jpg"
+    },
+    {
+      "local": "57.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025663/xxl.jpg"
+    },
+    {
+      "local": "58.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025671/xxl.jpg"
+    },
+    {
+      "local": "59.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025685/xxl.jpg"
+    },
+    {
+      "local": "60.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025693/xxl.jpg"
+    },
+    {
+      "local": "61.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025703/xxl.jpg"
+    },
+    {
+      "local": "62.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025713/xxl.jpg"
+    },
+    {
+      "local": "63.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025725/xxl.jpg"
+    },
+    {
+      "local": "64.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025735/xxl.jpg"
+    },
+    {
+      "local": "65.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025745/xxl.jpg"
+    },
+    {
+      "local": "66.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025755/xxl.jpg"
+    },
+    {
+      "local": "67.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025763/xxl.jpg"
+    },
+    {
+      "local": "68.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025775/xxl.jpg"
+    },
+    {
+      "local": "69.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025777/xxl.jpg"
+    },
+    {
+      "local": "70.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025789/xxl.jpg"
+    },
+    {
+      "local": "71.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025793/xxl.jpg"
+    },
+    {
+      "local": "72.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025805/xxl.jpg"
+    },
+    {
+      "local": "73.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025815/xxl.jpg"
+    },
+    {
+      "local": "74.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025825/xxl.jpg"
+    },
+    {
+      "local": "75.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025833/xxl.jpg"
+    },
+    {
+      "local": "76.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025841/xxl.jpg"
+    },
+    {
+      "local": "77.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025857/xxl.jpg"
+    },
+    {
+      "local": "78.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025863/xxl.jpg"
+    },
+    {
+      "local": "79.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025875/xxl.jpg"
+    },
+    {
+      "local": "80.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025877/xxl.jpg"
+    },
+    {
+      "local": "81.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025883/xxl.jpg"
+    },
+    {
+      "local": "82.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025889/xxl.jpg"
+    },
+    {
+      "local": "83.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025893/xxl.jpg"
+    },
+    {
+      "local": "84.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025903/xxl.jpg"
+    },
+    {
+      "local": "85.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025911/xxl.jpg"
+    },
+    {
+      "local": "86.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025921/xxl.jpg"
+    },
+    {
+      "local": "87.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025925/xxl.jpg"
+    },
+    {
+      "local": "88.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025927/xxl.jpg"
+    },
+    {
+      "local": "89.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025941/xxl.jpg"
+    },
+    {
+      "local": "90.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025949/xxl.jpg"
+    },
+    {
+      "local": "91.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025955/xxl.jpg"
+    },
+    {
+      "local": "92.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025963/xxl.jpg"
+    },
+    {
+      "local": "93.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025971/xxl.jpg"
+    },
+    {
+      "local": "94.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025983/xxl.jpg"
+    },
+    {
+      "local": "95.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025991/xxl.jpg"
+    },
+    {
+      "local": "96.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066025997/xxl.jpg"
+    },
+    {
+      "local": "97.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026007/xxl.jpg"
+    },
+    {
+      "local": "98.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026011/xxl.jpg"
+    },
+    {
+      "local": "99.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026019/xxl.jpg"
+    },
+    {
+      "local": "100.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026027/xxl.jpg"
+    },
+    {
+      "local": "101.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026035/xxl.jpg"
+    },
+    {
+      "local": "102.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026043/xxl.jpg"
+    },
+    {
+      "local": "103.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026047/xxl.jpg"
+    },
+    {
+      "local": "104.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026055/xxl.jpg"
+    },
+    {
+      "local": "105.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026065/xxl.jpg"
+    },
+    {
+      "local": "106.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026075/xxl.jpg"
+    },
+    {
+      "local": "107.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026083/xxl.jpg"
+    },
+    {
+      "local": "108.jpg",
+      "source": "https://pwm.im-cdn.it/image/2066026085/xxl.jpg"
+    }
+  ]
+}

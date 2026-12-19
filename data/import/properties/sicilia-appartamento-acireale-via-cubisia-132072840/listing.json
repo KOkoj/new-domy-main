@@ -1,0 +1,239 @@
+{
+  "source_url": "https://www.immobiliare.it/annunci/132072840/",
+  "har_file": "2.har",
+  "captured_source_title": "Trilocale via Cubisia 5, Ospedale, Sciarelle, Aci Platani, Acireale",
+  "source_image_mapping": [
+    {
+      "local": "01.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227326/cover-m-c.jpg"
+    },
+    {
+      "local": "02.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227346/m-c.jpg"
+    },
+    {
+      "local": "03.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227362/m-c.jpg"
+    },
+    {
+      "local": "04.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227386/m-c.jpg"
+    },
+    {
+      "local": "05.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227406/m-c.jpg"
+    },
+    {
+      "local": "06.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227436/m-c.jpg"
+    },
+    {
+      "local": "07.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227452/m-c.jpg"
+    },
+    {
+      "local": "08.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227474/m-c.jpg"
+    },
+    {
+      "local": "09.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227498/m-c.jpg"
+    },
+    {
+      "local": "10.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227520/m-c.jpg"
+    },
+    {
+      "local": "11.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227544/m-c.jpg"
+    },
+    {
+      "local": "12.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227566/m-c.jpg"
+    },
+    {
+      "local": "13.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227590/m-c.jpg"
+    },
+    {
+      "local": "14.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227612/xxs-c.jpg"
+    },
+    {
+      "local": "15.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227636/xxl.jpg"
+    },
+    {
+      "local": "16.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227660/xxl.jpg"
+    },
+    {
+      "local": "17.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227678/xxl.jpg"
+    },
+    {
+      "local": "18.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227692/xxl.jpg"
+    },
+    {
+      "local": "19.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227704/xxl.jpg"
+    },
+    {
+      "local": "20.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227716/xxl.jpg"
+    },
+    {
+      "local": "21.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227730/xxl.jpg"
+    },
+    {
+      "local": "22.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227744/xxl.jpg"
+    },
+    {
+      "local": "23.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227756/xxl.jpg"
+    },
+    {
+      "local": "24.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227770/xxl.jpg"
+    },
+    {
+      "local": "25.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227786/xxl.jpg"
+    },
+    {
+      "local": "26.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227808/xxl.jpg"
+    },
+    {
+      "local": "27.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227844/xxl.jpg"
+    },
+    {
+      "local": "28.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227880/xxl.jpg"
+    },
+    {
+      "local": "29.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227906/xxl.jpg"
+    },
+    {
+      "local": "30.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227932/xxl.jpg"
+    },
+    {
+      "local": "31.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227956/xxl.jpg"
+    },
+    {
+      "local": "32.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227970/xxl.jpg"
+    },
+    {
+      "local": "33.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996227982/xxl.jpg"
+    },
+    {
+      "local": "34.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228002/xxl.jpg"
+    },
+    {
+      "local": "35.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228018/xxl.jpg"
+    },
+    {
+      "local": "36.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228024/xxl.jpg"
+    },
+    {
+      "local": "37.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228040/xxl.jpg"
+    },
+    {
+      "local": "38.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228052/xxl.jpg"
+    },
+    {
+      "local": "39.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228076/xxl.jpg"
+    },
+    {
+      "local": "40.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228096/xxl.jpg"
+    },
+    {
+      "local": "41.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228114/xxl.jpg"
+    },
+    {
+      "local": "42.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228134/xxl.jpg"
+    },
+    {
+      "local": "43.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228146/xxl.jpg"
+    },
+    {
+      "local": "44.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228154/xxl.jpg"
+    },
+    {
+      "local": "45.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228170/xxl.jpg"
+    },
+    {
+      "local": "46.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228190/xxl.jpg"
+    },
+    {
+      "local": "47.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228208/xxl.jpg"
+    },
+    {
+      "local": "48.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228228/xxl.jpg"
+    },
+    {
+      "local": "49.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228248/xxl.jpg"
+    },
+    {
+      "local": "50.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228270/xxl.jpg"
+    },
+    {
+      "local": "51.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228286/xxl.jpg"
+    },
+    {
+      "local": "52.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228306/xxl.jpg"
+    },
+    {
+      "local": "53.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228332/xxl.jpg"
+    },
+    {
+      "local": "54.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228350/xxl.jpg"
+    },
+    {
+      "local": "55.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228362/xxl.jpg"
+    },
+    {
+      "local": "56.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228394/xxl.jpg"
+    },
+    {
+      "local": "57.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228418/xxl.jpg"
+    },
+    {
+      "local": "58.jpg",
+      "source": "https://pwm.im-cdn.it/image/1996228438/xxl.jpg"
+    }
+  ]
+}

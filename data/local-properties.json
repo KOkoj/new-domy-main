@@ -35590,5 +35590,2259 @@
     "_updatedAt": "2026-02-16T12:35:15.944Z",
     "publishAt": null,
     "scheduledPublish": false
+  },
+  {
+    "_id": "local-import-sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035",
+    "_type": "listing",
+    "title": {
+      "it": "Casa indipendente vista mare ad Alcamo Marina",
+      "en": "Sea-view detached house in Alcamo Marina",
+      "cs": "Samostatný dům s výhledem na moře v Alcamo Marina"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035"
+    },
+    "propertyType": "house",
+    "price": {
+      "amount": 68000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 3,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "squareFootage": 105,
+      "parking": 1
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Alcamo",
+          "en": "Alcamo",
+          "cs": "Alcamo"
+        },
+        "slug": {
+          "current": "alcamo"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via della Stella Cinese 44",
+        "en": "Via della Stella Cinese 44",
+        "cs": "Via della Stella Cinese 44"
+      },
+      "coordinates": {
+        "lat": 38.027,
+        "lng": 12.9425
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Casa indipendente di 105 m² su due livelli in via della Stella Cinese ad Alcamo Marina. Offre due camere, due bagni, due verande, un posto auto e vista panoramica sul Golfo. L’immobile è da ristrutturare.",
+      "en": "Detached 105 m² house on two levels in Alcamo Marina, with two bedrooms, two bathrooms, two verandas, a parking space and panoramic views over the gulf. Renovation is needed.",
+      "cs": "Samostatný dům o ploše 105 m² ve dvou podlažích v Alcamo Marina. Má dvě ložnice, dvě koupelny, dvě verandy, parkovací místo a panoramatický výhled na záliv. Dům vyžaduje rekonstrukci."
+    },
+    "images": [
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/01.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/02.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/03.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/04.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/05.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/06.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/07.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/08.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/09.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/10.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/11.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/12.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/13.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/14.jpg",
+      "/uploads/properties/sicilia-casa-vista-mare-alcamo-marina-stella-cinese-134480035/15.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      },
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Casa indipendente vista mare ad Alcamo Marina",
+      "en": "Sea-view detached house in Alcamo Marina",
+      "cs": "Samostatný dům s výhledem na moře v Alcamo Marina"
+    },
+    "seoDescription": {
+      "it": "Casa indipendente di 105 m² su due livelli in via della Stella Cinese ad Alcamo Marina. Offre due camere, due bagni, due verande, un posto auto e vista",
+      "en": "Detached 105 m² house on two levels in Alcamo Marina, with two bedrooms, two bathrooms, two verandas, a parking space and panoramic views over the gulf.",
+      "cs": "Samostatný dům o ploše 105 m² ve dvou podlažích v Alcamo Marina. Má dvě ložnice, dvě koupelny, dvě verandy, parkovací místo a panoramatický výhled na"
+    },
+    "keywords": [
+      "sicilia",
+      "alcamo",
+      "house",
+      "sea_view",
+      "parking",
+      "balcony"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/134480035/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-appartamento-acireale-via-cubisia-132072840",
+    "_type": "listing",
+    "title": {
+      "it": "Appartamento vista mare con terrazza ad Acireale",
+      "en": "Sea-view apartment with terrace in Acireale",
+      "cs": "Byt s terasou a výhledem na moře v Acireale"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-appartamento-acireale-via-cubisia-132072840"
+    },
+    "propertyType": "apartment",
+    "price": {
+      "amount": 80000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 3,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "squareFootage": 90,
+      "parking": 1
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Acireale",
+          "en": "Acireale",
+          "cs": "Acireale"
+        },
+        "slug": {
+          "current": "acireale"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Cubisia 5",
+        "en": "Via Cubisia 5",
+        "cs": "Via Cubisia 5"
+      },
+      "coordinates": {
+        "lat": 37.612,
+        "lng": 15.1421
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Appartamento di circa 90 m² al secondo piano in via Cubisia, con due camere, salone, cucina e bagno. Comprende un deposito di circa 25 m² con terrazza esclusiva e un garage di circa 15 m². Vista mare e lavori di ammodernamento da prevedere; lo stabile non ha ascensore.",
+      "en": "Approximately 90 m² second-floor apartment on Via Cubisia with two bedrooms, living room, kitchen and bathroom. A roughly 25 m² storage room has a private terrace, and a roughly 15 m² garage is included. Sea views; modernization is needed and the building has no lift.",
+      "cs": "Byt o ploše přibližně 90 m² ve druhém patře v ulici Via Cubisia má dvě ložnice, obývací pokoj, kuchyň a koupelnu. Součástí je sklad přibližně 25 m² s vlastní terasou a garáž přibližně 15 m². Výhled na moře; byt vyžaduje modernizaci a dům nemá výtah."
+    },
+    "images": [
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/01.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/02.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/03.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/04.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/05.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/06.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/07.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/08.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/09.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/10.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/11.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/12.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/13.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/14.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/15.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/16.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/17.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/18.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/19.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/20.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/21.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/22.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/23.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/24.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/25.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/26.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/27.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/28.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/29.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/30.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/31.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/32.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/33.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/34.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/35.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/36.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/37.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/38.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/39.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/40.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/41.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/42.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/43.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/44.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/45.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/46.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/47.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/48.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/49.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/50.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/51.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/52.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/53.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/54.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/55.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/56.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/57.jpg",
+      "/uploads/properties/sicilia-appartamento-acireale-via-cubisia-132072840/58.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Appartamento vista mare con terrazza ad Acireale",
+      "en": "Sea-view apartment with terrace in Acireale",
+      "cs": "Byt s terasou a výhledem na moře v Acireale"
+    },
+    "seoDescription": {
+      "it": "Appartamento di circa 90 m² al secondo piano in via Cubisia, con due camere, salone, cucina e bagno. Comprende un deposito di circa 25 m² con terrazza",
+      "en": "Approximately 90 m² second-floor apartment on Via Cubisia with two bedrooms, living room, kitchen and bathroom. A roughly 25 m² storage room has a private",
+      "cs": "Byt o ploše přibližně 90 m² ve druhém patře v ulici Via Cubisia má dvě ložnice, obývací pokoj, kuchyň a koupelnu. Součástí je sklad přibližně 25 m² s"
+    },
+    "keywords": [
+      "sicilia",
+      "acireale",
+      "apartment",
+      "sea_view",
+      "terrace",
+      "balcony",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/132072840/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-appartamento-sant-agata-militello-via-etna-116234561",
+    "_type": "listing",
+    "title": {
+      "it": "Appartamento arredato in via Etna a Sant’Agata di Militello",
+      "en": "Furnished apartment on Via Etna in Sant'Agata di Militello",
+      "cs": "Zařízený byt v ulici Via Etna v Sant’Agata di Militello"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-appartamento-sant-agata-militello-via-etna-116234561"
+    },
+    "propertyType": "apartment",
+    "price": {
+      "amount": 90000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 3,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "squareFootage": 47
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Sant'Agata di Militello",
+          "en": "Sant'Agata di Militello",
+          "cs": "Sant'Agata di Militello"
+        },
+        "slug": {
+          "current": "sant-agata-di-militello"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Etna 4",
+        "en": "Via Etna 4",
+        "cs": "Via Etna 4"
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Annuncio per un appartamento arredato di 47 m² in un palazzo ristrutturato con ascensore privato, in via Etna. La fonte presenta quattro unità con prezzi distinti: la scheda sintetica indica un trilocale al piano terra, mentre la descrizione associa 47 m² a un monolocale al terzo piano. Unità, piano e disposizione vanno confermati con l’inserzionista.",
+      "en": "Listing for a furnished 47 m² apartment in a renovated building with a private lift on Via Etna. The source offers four units at different prices: its summary labels this a ground-floor three-room unit, while its description assigns 47 m² to a third-floor studio. Confirm the unit, floor and layout with the advertiser.",
+      "cs": "Nabídka zařízeného bytu o ploše 47 m² v renovovaném domě se soukromým výtahem v ulici Via Etna. Zdroj nabízí čtyři jednotky za různé ceny: stručné údaje uvádějí třípokojový byt v přízemí, popis však přiřazuje 47 m² garsonce ve třetím patře. Konkrétní jednotku, podlaží a dispozici je nutné ověřit u inzerenta."
+    },
+    "images": [
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/01.jpg",
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/02.jpg",
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/03.jpg",
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/04.jpg",
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/05.jpg",
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/06.jpg",
+      "/uploads/properties/sicilia-appartamento-sant-agata-militello-via-etna-116234561/07.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Appartamento arredato in via Etna a Sant’Agata di Militello",
+      "en": "Furnished apartment on Via Etna in Sant'Agata di Militello",
+      "cs": "Zařízený byt v ulici Via Etna v Sant’Agata di Militello"
+    },
+    "seoDescription": {
+      "it": "Annuncio per un appartamento arredato di 47 m² in un palazzo ristrutturato con ascensore privato, in via Etna. La fonte presenta quattro unità con prezzi",
+      "en": "Listing for a furnished 47 m² apartment in a renovated building with a private lift on Via Etna. The source offers four units at different prices: its",
+      "cs": "Nabídka zařízeného bytu o ploše 47 m² v renovovaném domě se soukromým výtahem v ulici Via Etna. Zdroj nabízí čtyři jednotky za různé ceny: stručné údaje"
+    },
+    "keywords": [
+      "sicilia",
+      "sant-agata-di-militello",
+      "apartment",
+      "balcony"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/116234561/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-appartamento-mascali-carraba-siculo-orientale-134444683",
+    "_type": "listing",
+    "title": {
+      "it": "Appartamento ristrutturato con garage a Mascali",
+      "en": "Renovated apartment with garage in Mascali",
+      "cs": "Zrekonstruovaný byt s garáží v Mascali"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-appartamento-mascali-carraba-siculo-orientale-134444683"
+    },
+    "propertyType": "apartment",
+    "price": {
+      "amount": 70000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 4,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "squareFootage": 79,
+      "parking": 1
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Mascali",
+          "en": "Mascali",
+          "cs": "Mascali"
+        },
+        "slug": {
+          "current": "mascali"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Siculo Orientale 339",
+        "en": "Via Siculo Orientale 339",
+        "cs": "Via Siculo Orientale 339"
+      },
+      "coordinates": {
+        "lat": 37.7471,
+        "lng": 15.1923
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Appartamento di 79 m² al secondo piano nella frazione Carraba di Mascali, recentemente ristrutturato. Ha due camere, cucina abitabile, bagno, balcone e veranda. Il prezzo include un garage di circa 28 m².",
+      "en": "Recently renovated 79 m² second-floor apartment in Carraba, Mascali. It has two bedrooms, an eat-in kitchen, bathroom, balcony and veranda. An approximately 28 m² garage is included.",
+      "cs": "Nedávno zrekonstruovaný byt o ploše 79 m² ve druhém patře v části Carraba obce Mascali. Má dvě ložnice, obytnou kuchyň, koupelnu, balkon a verandu. V ceně je garáž o ploše přibližně 28 m²."
+    },
+    "images": [
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/01.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/02.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/03.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/04.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/05.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/06.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/07.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/08.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/09.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/10.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/11.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/12.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/13.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/14.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/15.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/16.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/17.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/18.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/19.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/20.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/21.jpg",
+      "/uploads/properties/sicilia-appartamento-mascali-carraba-siculo-orientale-134444683/22.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Appartamento ristrutturato con garage a Mascali",
+      "en": "Renovated apartment with garage in Mascali",
+      "cs": "Zrekonstruovaný byt s garáží v Mascali"
+    },
+    "seoDescription": {
+      "it": "Appartamento di 79 m² al secondo piano nella frazione Carraba di Mascali, recentemente ristrutturato. Ha due camere, cucina abitabile, bagno, balcone e",
+      "en": "Recently renovated 79 m² second-floor apartment in Carraba, Mascali. It has two bedrooms, an eat-in kitchen, bathroom, balcony and veranda. An",
+      "cs": "Nedávno zrekonstruovaný byt o ploše 79 m² ve druhém patře v části Carraba obce Mascali. Má dvě ložnice, obytnou kuchyň, koupelnu, balkon a verandu. V ceně"
+    },
+    "keywords": [
+      "sicilia",
+      "mascali",
+      "apartment",
+      "balcony",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/134444683/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-caltanissetta-contrada-firrio-135653785",
+    "_type": "listing",
+    "title": {
+      "it": "Villa con corte privata in Contrada Firrio",
+      "en": "Villa with private grounds in Contrada Firrio",
+      "cs": "Vila se soukromým pozemkem v Contrada Firrio"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-caltanissetta-contrada-firrio-135653785"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 190000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "squareFootage": 413,
+      "parking": 6,
+      "lotSize": 1150
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Caltanissetta",
+          "en": "Caltanissetta",
+          "cs": "Caltanissetta"
+        },
+        "slug": {
+          "current": "caltanissetta"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Firrio",
+        "en": "Via Firrio",
+        "cs": "Via Firrio"
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa a Caltanissetta con 298 m² di abitazione e 1.150 m² di corte recintata; la superficie commerciale indicata è 413 m². Su due livelli offre quattro camere, tre bagni, camino e sei posti auto. È in buone condizioni ma la fonte consiglia interventi su impianti e infissi.",
+      "en": "Villa in Caltanissetta with 298 m² of living space and 1,150 m² of fenced grounds; the stated commercial area is 413 m². Across two levels it has four bedrooms, three bathrooms, a fireplace and six parking spaces. It is in good condition, although the source recommends work on systems and windows.",
+      "cs": "Vila v Caltanissettě má 298 m² obytné plochy a 1 150 m² oploceného pozemku; uváděná komerční plocha činí 413 m². Ve dvou podlažích nabízí čtyři ložnice, tři koupelny, krb a šest parkovacích míst. Je v dobrém stavu, zdroj však doporučuje úpravy rozvodů a oken."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/01.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/02.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/03.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/04.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/05.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/06.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/07.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/08.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/09.jpg",
+      "/uploads/properties/sicilia-villa-caltanissetta-contrada-firrio-135653785/10.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      },
+      {
+        "name": {
+          "it": "Camino",
+          "en": "Fireplace",
+          "cs": "Krb"
+        }
+      },
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa con corte privata in Contrada Firrio",
+      "en": "Villa with private grounds in Contrada Firrio",
+      "cs": "Vila se soukromým pozemkem v Contrada Firrio"
+    },
+    "seoDescription": {
+      "it": "Villa a Caltanissetta con 298 m² di abitazione e 1.150 m² di corte recintata; la superficie commerciale indicata è 413 m². Su due livelli offre quattro",
+      "en": "Villa in Caltanissetta with 298 m² of living space and 1,150 m² of fenced grounds; the stated commercial area is 413 m². Across two levels it has four",
+      "cs": "Vila v Caltanissettě má 298 m² obytné plochy a 1 150 m² oploceného pozemku; uváděná komerční plocha činí 413 m². Ve dvou podlažích nabízí čtyři ložnice,"
+    },
+    "keywords": [
+      "sicilia",
+      "caltanissetta",
+      "villa",
+      "garden",
+      "parking",
+      "fireplace",
+      "balcony"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/135653785/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-casa-terreno-cefalu-carbonara-134071433",
+    "_type": "listing",
+    "title": {
+      "it": "Casa con terreno e vista mare a Cefalù",
+      "en": "House with land and sea views near Cefalù",
+      "cs": "Dům s pozemkem a výhledem na moře u Cefalù"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-casa-terreno-cefalu-carbonara-134071433"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 150000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 2,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "squareFootage": 45,
+      "parking": 1,
+      "lotSize": 6089
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Cefalù",
+          "en": "Cefalù",
+          "cs": "Cefalù"
+        },
+        "slug": {
+          "current": "cefalu"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Carbonara",
+        "en": "Via Carbonara",
+        "cs": "Via Carbonara"
+      },
+      "coordinates": {
+        "lat": 38.0072,
+        "lng": 14.0251
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Casa indipendente di 45 m² in Contrada Carbonara, con una camera e un bagno, su terreno agricolo di 6.089 m². Il fabbricato rurale è stato ristrutturato negli anni 2000. Vista sul mare, sulla Rocca di Cefalù e, nelle giornate limpide, sulle Eolie.",
+      "en": "Detached 45 m² house in Contrada Carbonara with one bedroom and bathroom on 6,089 m² of agricultural land. The rural building was renovated in the 2000s. Views extend to the sea, Cefalù’s Rocca and, on clear days, the Aeolian Islands.",
+      "cs": "Samostatný dům o ploše 45 m² v Contrada Carbonara má jednu ložnici a koupelnu a leží na zemědělském pozemku o ploše 6 089 m². Venkovská stavba byla renovována po roce 2000. Výhled směřuje na moře, skálu nad Cefalù a za jasného počasí na Liparské ostrovy."
+    },
+    "images": [
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/01.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/02.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/03.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/04.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/05.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/06.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/07.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/08.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/09.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/10.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/11.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/12.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/13.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/14.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/15.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/16.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/17.jpg",
+      "/uploads/properties/sicilia-casa-terreno-cefalu-carbonara-134071433/18.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Casa con terreno e vista mare a Cefalù",
+      "en": "House with land and sea views near Cefalù",
+      "cs": "Dům s pozemkem a výhledem na moře u Cefalù"
+    },
+    "seoDescription": {
+      "it": "Casa indipendente di 45 m² in Contrada Carbonara, con una camera e un bagno, su terreno agricolo di 6.089 m². Il fabbricato rurale è stato ristrutturato",
+      "en": "Detached 45 m² house in Contrada Carbonara with one bedroom and bathroom on 6,089 m² of agricultural land. The rural building was renovated in the 2000s.",
+      "cs": "Samostatný dům o ploše 45 m² v Contrada Carbonara má jednu ložnici a koupelnu a leží na zemědělském pozemku o ploše 6 089 m². Venkovská stavba byla"
+    },
+    "keywords": [
+      "sicilia",
+      "cefalu",
+      "villa",
+      "garden",
+      "sea_view",
+      "terrace",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/134071433/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-vista-mare-augusta-castelluccio-128105948",
+    "_type": "listing",
+    "title": {
+      "it": "Villetta vista mare a Castelluccio di Augusta",
+      "en": "Sea-view villa in Castelluccio, Augusta",
+      "cs": "Vila s výhledem na moře v Castellucciu u Augusty"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-vista-mare-augusta-castelluccio-128105948"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 130000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "squareFootage": 85,
+      "parking": 1
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Augusta",
+          "en": "Augusta",
+          "cs": "Augusta"
+        },
+        "slug": {
+          "current": "augusta"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Contrada Castelluccio",
+        "en": "Contrada Castelluccio",
+        "cs": "Contrada Castelluccio"
+      },
+      "coordinates": {
+        "lat": 37.3067,
+        "lng": 15.1316
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villetta bifamiliare di 85 m² in Contrada Castelluccio, a circa 100 metri dal mare. Offre tre camere, due bagni indicati nella scheda, terrazze panoramiche, giardino e parcheggio privato. È da ristrutturare; la descrizione menziona anche una dependance e un ulteriore bagno, da verificare.",
+      "en": "An 85 m² semi-detached villa in Contrada Castelluccio, about 100 metres from the sea. The listing summary gives three bedrooms and two bathrooms, with panoramic terraces, a garden and private parking. It needs renovation; the description also mentions an annex and another bathroom, which should be confirmed.",
+      "cs": "Dvojdům o ploše 85 m² v Contrada Castelluccio stojí asi 100 metrů od moře. Souhrn nabídky uvádí tři ložnice, dvě koupelny, panoramatické terasy, zahradu a soukromé parkování. Je nutná rekonstrukce; popis navíc zmiňuje přístavbu a další koupelnu, což je třeba ověřit."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/01.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/02.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/03.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/04.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/05.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/06.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/07.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/08.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/09.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/10.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/11.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/12.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/13.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/14.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/15.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/16.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/17.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/18.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/19.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/20.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/21.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/22.jpg",
+      "/uploads/properties/sicilia-villa-vista-mare-augusta-castelluccio-128105948/23.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villetta vista mare a Castelluccio di Augusta",
+      "en": "Sea-view villa in Castelluccio, Augusta",
+      "cs": "Vila s výhledem na moře v Castellucciu u Augusty"
+    },
+    "seoDescription": {
+      "it": "Villetta bifamiliare di 85 m² in Contrada Castelluccio, a circa 100 metri dal mare. Offre tre camere, due bagni indicati nella scheda, terrazze",
+      "en": "An 85 m² semi-detached villa in Contrada Castelluccio, about 100 metres from the sea. The listing summary gives three bedrooms and two bathrooms, with",
+      "cs": "Dvojdům o ploše 85 m² v Contrada Castelluccio stojí asi 100 metrů od moře. Souhrn nabídky uvádí tři ložnice, dvě koupelny, panoramatické terasy, zahradu a"
+    },
+    "keywords": [
+      "sicilia",
+      "augusta",
+      "villa",
+      "sea_view",
+      "terrace",
+      "garden",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/128105948/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108",
+    "_type": "listing",
+    "title": {
+      "it": "Villa con due appartamenti a Vaccarizzo",
+      "en": "Villa with two apartments in Vaccarizzo",
+      "cs": "Vila se dvěma byty ve Vaccarizzu"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 149000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "squareFootage": 170,
+      "lotSize": 400
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Catania",
+          "en": "Catania",
+          "cs": "Catania"
+        },
+        "slug": {
+          "current": "catania"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Blennio 15",
+        "en": "Via Blennio 15",
+        "cs": "Via Blennio 15"
+      },
+      "coordinates": {
+        "lat": 37.3832,
+        "lng": 15.0844
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa indipendente di circa 170 m² a Vaccarizzo, suddivisa in due appartamenti con ingressi separati. Ciascuno dispone di due camere, cucina-soggiorno e bagno. Giardino di circa 400 m² su quattro lati, dependance con bagno, forno in pietra e docce esterne.",
+      "en": "Approximately 170 m² detached villa in Vaccarizzo divided into two apartments with separate entrances. Each has two bedrooms, a kitchen-living room and a bathroom. There are around 400 m² of garden, an annex with bathroom, a stone oven and outdoor showers.",
+      "cs": "Samostatná vila o ploše přibližně 170 m² ve Vaccarizzu je rozdělena na dva byty se samostatnými vstupy. Každý má dvě ložnice, obytnou kuchyň a koupelnu. Zahrada má asi 400 m²; součástí je přístavba s koupelnou, kamenná pec a venkovní sprchy."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/01.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/02.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/03.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/04.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/05.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/06.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/07.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/08.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/09.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/10.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/11.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/12.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/13.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/14.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/15.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/16.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/17.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/18.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/19.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/20.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/21.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/22.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/23.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/24.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/25.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/26.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/27.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/28.jpg",
+      "/uploads/properties/sicilia-villa-due-appartamenti-catania-vaccarizzo-133689108/29.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa con due appartamenti a Vaccarizzo",
+      "en": "Villa with two apartments in Vaccarizzo",
+      "cs": "Vila se dvěma byty ve Vaccarizzu"
+    },
+    "seoDescription": {
+      "it": "Villa indipendente di circa 170 m² a Vaccarizzo, suddivisa in due appartamenti con ingressi separati. Ciascuno dispone di due camere, cucina-soggiorno e",
+      "en": "Approximately 170 m² detached villa in Vaccarizzo divided into two apartments with separate entrances. Each has two bedrooms, a kitchen-living room and a",
+      "cs": "Samostatná vila o ploše přibližně 170 m² ve Vaccarizzu je rozdělena na dva byty se samostatnými vstupy. Každý má dvě ložnice, obytnou kuchyň a koupelnu."
+    },
+    "keywords": [
+      "sicilia",
+      "catania",
+      "villa",
+      "garden"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/133689108/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764",
+    "_type": "listing",
+    "title": {
+      "it": "Appartamento con terrazza vista mare nel centro di Cefalù",
+      "en": "Apartment with sea-view terrace in central Cefalù",
+      "cs": "Byt s terasou a výhledem na moře v centru Cefalù"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764"
+    },
+    "propertyType": "apartment",
+    "price": {
+      "amount": 278000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 3,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "squareFootage": 62
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Cefalù",
+          "en": "Cefalù",
+          "cs": "Cefalù"
+        },
+        "slug": {
+          "current": "cefalu"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Ortolani di Bordonaro 35",
+        "en": "Via Ortolani di Bordonaro 35",
+        "cs": "Via Ortolani di Bordonaro 35"
+      },
+      "coordinates": {
+        "lat": 38.0409,
+        "lng": 14.0217
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Dimora di 62 m² su due livelli in via Ortolani di Bordonaro, nel centro storico di Cefalù. Al terzo piano si trova la camera; al quarto, cucina, bagno e salotto con terrazzino privato vista mare. La fonte segnala interventi di ristrutturazione mirata.",
+      "en": "A 62 m² two-level home on Via Ortolani di Bordonaro in historic Cefalù. The bedroom is on the third floor; the fourth has a kitchen, bathroom and living room opening onto a private sea-view terrace. The source notes targeted renovation work.",
+      "cs": "Byt o ploše 62 m² ve dvou podlažích v historickém centru Cefalù. Ložnice je ve třetím patře; ve čtvrtém je kuchyň, koupelna a obývací pokoj s vlastní terasou a výhledem na moře. Zdroj uvádí potřebu dílčí rekonstrukce."
+    },
+    "images": [
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/01.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/02.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/03.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/04.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/05.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/06.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/07.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/08.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/09.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/10.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/11.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/12.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/13.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/14.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/15.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/16.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/17.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/18.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/19.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/20.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/21.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/22.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/23.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/24.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/25.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/26.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/27.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/28.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/29.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/30.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/31.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/32.jpg",
+      "/uploads/properties/sicilia-appartamento-vista-mare-cefalu-bordonaro-122780764/33.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Appartamento con terrazza vista mare nel centro di Cefalù",
+      "en": "Apartment with sea-view terrace in central Cefalù",
+      "cs": "Byt s terasou a výhledem na moře v centru Cefalù"
+    },
+    "seoDescription": {
+      "it": "Dimora di 62 m² su due livelli in via Ortolani di Bordonaro, nel centro storico di Cefalù. Al terzo piano si trova la camera; al quarto, cucina, bagno e",
+      "en": "A 62 m² two-level home on Via Ortolani di Bordonaro in historic Cefalù. The bedroom is on the third floor; the fourth has a kitchen, bathroom and living",
+      "cs": "Byt o ploše 62 m² ve dvou podlažích v historickém centru Cefalù. Ložnice je ve třetím patře; ve čtvrtém je kuchyň, koupelna a obývací pokoj s vlastní"
+    },
+    "keywords": [
+      "sicilia",
+      "cefalu",
+      "apartment",
+      "sea_view",
+      "terrace",
+      "balcony"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/122780764/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-terreno-cefalu-madonie-119219641",
+    "_type": "listing",
+    "title": {
+      "it": "Villa con terreno nel Parco delle Madonie a Cefalù",
+      "en": "Villa with land in the Madonie near Cefalù",
+      "cs": "Vila s pozemkem v Madonii u Cefalù"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-terreno-cefalu-madonie-119219641"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 209000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "squareFootage": 189,
+      "parking": 5,
+      "lotSize": 4500
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Cefalù",
+          "en": "Cefalù",
+          "cs": "Cefalù"
+        },
+        "slug": {
+          "current": "cefalu"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via M. Paradiso",
+        "en": "Via M. Paradiso",
+        "cs": "Via M. Paradiso"
+      },
+      "coordinates": {
+        "lat": 38.0027,
+        "lng": 14.0632
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa di 189 m² su due livelli vicino a Cefalù, con quattro camere, tre bagni, camino e terrazza panoramica di circa 50 m². Il terreno misura circa 4.500 m² e sono indicati cinque posti auto. La casa necessita di ristrutturazione.",
+      "en": "A 189 m² two-level villa near Cefalù with four bedrooms, three bathrooms, a fireplace and an approximately 50 m² panoramic terrace. The land covers around 4,500 m², with five parking spaces stated. The house needs renovation.",
+      "cs": "Vila o ploše 189 m² ve dvou podlažích u Cefalù má čtyři ložnice, tři koupelny, krb a panoramatickou terasu o ploše asi 50 m². Pozemek měří přibližně 4 500 m² a uvedeno je pět parkovacích míst. Dům vyžaduje rekonstrukci."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/01.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/02.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/03.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/04.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/05.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/06.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/07.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/08.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/09.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/10.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/11.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/12.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/13.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/14.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/15.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/16.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/17.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/18.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/19.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/20.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/21.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/22.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/23.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/24.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/25.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/26.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/27.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/28.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/29.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/30.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/31.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/32.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/33.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/34.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/35.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/36.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/37.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/38.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/39.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/40.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/41.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/42.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/43.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/44.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/45.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/46.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/47.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/48.jpg",
+      "/uploads/properties/sicilia-villa-terreno-cefalu-madonie-119219641/49.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      },
+      {
+        "name": {
+          "it": "Camino",
+          "en": "Fireplace",
+          "cs": "Krb"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa con terreno nel Parco delle Madonie a Cefalù",
+      "en": "Villa with land in the Madonie near Cefalù",
+      "cs": "Vila s pozemkem v Madonii u Cefalù"
+    },
+    "seoDescription": {
+      "it": "Villa di 189 m² su due livelli vicino a Cefalù, con quattro camere, tre bagni, camino e terrazza panoramica di circa 50 m². Il terreno misura circa 4.500",
+      "en": "A 189 m² two-level villa near Cefalù with four bedrooms, three bathrooms, a fireplace and an approximately 50 m² panoramic terrace. The land covers around",
+      "cs": "Vila o ploše 189 m² ve dvou podlažích u Cefalù má čtyři ložnice, tři koupelny, krb a panoramatickou terasu o ploše asi 50 m². Pozemek měří přibližně 4 500"
+    },
+    "keywords": [
+      "sicilia",
+      "cefalu",
+      "villa",
+      "garden",
+      "terrace",
+      "parking",
+      "fireplace"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/119219641/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-giardino-lascari-piana-130162356",
+    "_type": "listing",
+    "title": {
+      "it": "Villa con giardino in Contrada Piana a Lascari",
+      "en": "Villa with garden in Contrada Piana, Lascari",
+      "cs": "Vila se zahradou v Contrada Piana u Lascari"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-giardino-lascari-piana-130162356"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 330000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 3,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "squareFootage": 144,
+      "parking": 2
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Lascari",
+          "en": "Lascari",
+          "cs": "Lascari"
+        },
+        "slug": {
+          "current": "lascari"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "contrada Piana",
+        "en": "contrada Piana",
+        "cs": "contrada Piana"
+      },
+      "coordinates": {
+        "lat": 38.011,
+        "lng": 13.9319
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa di 144 m² su due livelli a Lascari. Al piano terra ha veranda chiusa, cucina e bagno; sopra due camere e un secondo bagno. All’esterno si trovano verde, alberi da frutto, posti auto, cucina all’aperto, magazzino e doccia esterna.",
+      "en": "A 144 m² villa on two levels in Lascari. The ground floor has an enclosed veranda, kitchen and bathroom; upstairs are two bedrooms and a second bathroom. Outside are green areas, fruit trees, parking, an outdoor kitchen, storage and an outdoor shower.",
+      "cs": "Vila o ploše 144 m² ve dvou podlažích v Lascari. V přízemí je uzavřená veranda, kuchyň a koupelna; nahoře dvě ložnice a druhá koupelna. Venku je zeleň, ovocné stromy, parkování, venkovní kuchyně, sklad a sprcha."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/01.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/02.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/03.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/04.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/05.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/06.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/07.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/08.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/09.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/10.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/11.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/12.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/13.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/14.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/15.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/16.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/17.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/18.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/19.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/20.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/21.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/22.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/23.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/24.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/25.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/26.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/27.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/28.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/29.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/30.jpg",
+      "/uploads/properties/sicilia-villa-giardino-lascari-piana-130162356/31.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa con giardino in Contrada Piana a Lascari",
+      "en": "Villa with garden in Contrada Piana, Lascari",
+      "cs": "Vila se zahradou v Contrada Piana u Lascari"
+    },
+    "seoDescription": {
+      "it": "Villa di 144 m² su due livelli a Lascari. Al piano terra ha veranda chiusa, cucina e bagno; sopra due camere e un secondo bagno. All’esterno si trovano",
+      "en": "A 144 m² villa on two levels in Lascari. The ground floor has an enclosed veranda, kitchen and bathroom; upstairs are two bedrooms and a second bathroom.",
+      "cs": "Vila o ploše 144 m² ve dvou podlažích v Lascari. V přízemí je uzavřená veranda, kuchyň a koupelna; nahoře dvě ložnice a druhá koupelna. Venku je zeleň,"
+    },
+    "keywords": [
+      "sicilia",
+      "lascari",
+      "villa",
+      "garden",
+      "terrace",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/130162356/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-appartamento-aci-castello-timparosa-132860080",
+    "_type": "listing",
+    "title": {
+      "it": "Appartamento su due livelli ad Aci Castello",
+      "en": "Two-level apartment in Aci Castello",
+      "cs": "Dvoupodlažní byt v Aci Castello"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-appartamento-aci-castello-timparosa-132860080"
+    },
+    "propertyType": "apartment",
+    "price": {
+      "amount": 230000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "squareFootage": 184,
+      "parking": 2
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Aci Castello",
+          "en": "Aci Castello",
+          "cs": "Aci Castello"
+        },
+        "slug": {
+          "current": "aci-castello"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Timparosa 9",
+        "en": "Via Timparosa 9",
+        "cs": "Via Timparosa 9"
+      },
+      "coordinates": {
+        "lat": 37.558,
+        "lng": 15.1384
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Appartamento di 184 m² in residence sulla collina di Aci Castello. Ha soggiorno e balcone al primo livello; una scala conduce alla mansarda con secondo soggiorno e camino. Due camere, due bagni e due posti auto assegnati.",
+      "en": "A 184 m² apartment in a hillside residence in Aci Castello. The first level has a living room and balcony; a staircase leads to an attic sitting room with fireplace. Two bedrooms, two bathrooms and two assigned parking spaces.",
+      "cs": "Byt o ploše 184 m² v rezidenčním areálu na kopci v Aci Castello. V první úrovni je obývací pokoj a balkon; schodiště vede do podkrovního salonku s krbem. Dvě ložnice, dvě koupelny a dvě přidělená parkovací místa."
+    },
+    "images": [
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/01.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/02.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/03.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/04.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/05.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/06.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/07.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/08.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/09.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/10.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/11.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/12.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/13.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/14.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/15.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/16.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/17.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/18.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/19.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/20.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/21.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/22.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/23.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/24.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/25.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/26.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/27.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/28.jpg",
+      "/uploads/properties/sicilia-appartamento-aci-castello-timparosa-132860080/29.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Balcone",
+          "en": "Balcony",
+          "cs": "Balkon"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      },
+      {
+        "name": {
+          "it": "Camino",
+          "en": "Fireplace",
+          "cs": "Krb"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Appartamento su due livelli ad Aci Castello",
+      "en": "Two-level apartment in Aci Castello",
+      "cs": "Dvoupodlažní byt v Aci Castello"
+    },
+    "seoDescription": {
+      "it": "Appartamento di 184 m² in residence sulla collina di Aci Castello. Ha soggiorno e balcone al primo livello; una scala conduce alla mansarda con secondo",
+      "en": "A 184 m² apartment in a hillside residence in Aci Castello. The first level has a living room and balcony; a staircase leads to an attic sitting room with",
+      "cs": "Byt o ploše 184 m² v rezidenčním areálu na kopci v Aci Castello. V první úrovni je obývací pokoj a balkon; schodiště vede do podkrovního salonku s krbem."
+    },
+    "keywords": [
+      "sicilia",
+      "aci-castello",
+      "apartment",
+      "balcony",
+      "parking",
+      "fireplace"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/132860080/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-sant-agata-li-battiati-bellini-133843204",
+    "_type": "listing",
+    "title": {
+      "it": "Villa con giardino a Sant’Agata li Battiati",
+      "en": "Villa with garden in Sant'Agata li Battiati",
+      "cs": "Vila se zahradou v Sant’Agata li Battiati"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-sant-agata-li-battiati-bellini-133843204"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 470000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "squareFootage": 330,
+      "parking": 1,
+      "lotSize": 900
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Sant'Agata li Battiati",
+          "en": "Sant'Agata li Battiati",
+          "cs": "Sant'Agata li Battiati"
+        },
+        "slug": {
+          "current": "sant-agata-li-battiati"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Vincenzo Bellini",
+        "en": "Via Vincenzo Bellini",
+        "cs": "Via Vincenzo Bellini"
+      },
+      "coordinates": {
+        "lat": 37.5598,
+        "lng": 15.0731
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa indipendente di circa 330 m² nel centro di Sant’Agata li Battiati, con giardino privato di circa 900 m². Disposta su più livelli, offre tre camere, tre bagni, ampio salone, cucina, terrazzo e garage. L’eventuale divisione in due unità richiede verifiche tecniche.",
+      "en": "Approximately 330 m² detached villa in central Sant'Agata li Battiati with around 900 m² of private garden. On several levels it offers three bedrooms, three bathrooms, a large living room, kitchen, terrace and garage. Any division into two units requires technical checks.",
+      "cs": "Samostatná vila o ploše asi 330 m² v centru Sant’Agata li Battiati má soukromou zahradu přibližně 900 m². Ve více podlažích nabízí tři ložnice, tři koupelny, velký salon, kuchyň, terasu a garáž. Případné rozdělení na dvě jednotky vyžaduje technické ověření."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/01.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/02.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/03.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/04.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/05.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/06.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/07.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/08.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/09.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/10.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/11.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/12.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/13.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/14.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/15.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/16.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/17.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/18.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/19.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/20.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/21.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/22.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/23.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/24.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/25.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/26.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/27.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/28.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/29.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/30.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/31.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/32.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/33.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/34.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/35.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/36.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/37.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/38.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/39.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/40.jpg",
+      "/uploads/properties/sicilia-villa-sant-agata-li-battiati-bellini-133843204/41.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa con giardino a Sant’Agata li Battiati",
+      "en": "Villa with garden in Sant'Agata li Battiati",
+      "cs": "Vila se zahradou v Sant’Agata li Battiati"
+    },
+    "seoDescription": {
+      "it": "Villa indipendente di circa 330 m² nel centro di Sant’Agata li Battiati, con giardino privato di circa 900 m². Disposta su più livelli, offre tre camere,",
+      "en": "Approximately 330 m² detached villa in central Sant'Agata li Battiati with around 900 m² of private garden. On several levels it offers three bedrooms,",
+      "cs": "Samostatná vila o ploše asi 330 m² v centru Sant’Agata li Battiati má soukromou zahradu přibližně 900 m². Ve více podlažích nabízí tři ložnice, tři"
+    },
+    "keywords": [
+      "sicilia",
+      "sant-agata-li-battiati",
+      "villa",
+      "garden",
+      "terrace",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/133843204/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675",
+    "_type": "listing",
+    "title": {
+      "it": "Villa con quattro appartamenti vista mare ad Altavilla Milicia",
+      "en": "Four-apartment sea-view villa in Altavilla Milicia",
+      "cs": "Vila se čtyřmi byty a výhledem na moře v Altavilla Milicia"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 470000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 10,
+      "bathrooms": 3,
+      "squareFootage": 705,
+      "lotSize": 800
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Altavilla Milicia",
+          "en": "Altavilla Milicia",
+          "cs": "Altavilla Milicia"
+        },
+        "slug": {
+          "current": "altavilla-milicia"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via Piano San Michele",
+        "en": "Via Piano San Michele",
+        "cs": "Via Piano San Michele"
+      },
+      "coordinates": {
+        "lat": 38.0296,
+        "lng": 13.5836
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa di 705 m² commerciali ad Altavilla Milicia, su lotto di circa 800 m², organizzata in quattro appartamenti su tre livelli. Terrazzi vista mare e terrazza panoramica calpestabile di circa 150 m². L’eventuale ulteriore frazionamento deve essere verificato.",
+      "en": "A 705 m² commercial-area villa in Altavilla Milicia on a roughly 800 m² plot, arranged as four apartments across three levels. Sea-view terraces and an approximately 150 m² usable panoramic roof terrace. Any further subdivision must be verified.",
+      "cs": "Vila s komerční plochou 705 m² v Altavilla Milicia stojí na pozemku o ploše asi 800 m² a zahrnuje čtyři byty ve třech podlažích. Má terasy s výhledem na moře a pochozí střešní terasu o ploše přibližně 150 m². Další dělení jednotek je nutné ověřit."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/01.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/02.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/03.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/04.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/05.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/06.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/07.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/08.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/09.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/10.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/11.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/12.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/13.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/14.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/15.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/16.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/17.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/18.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/19.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/20.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/21.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/22.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/23.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/24.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/25.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/26.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/27.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/28.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/29.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/30.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/31.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/32.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/33.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/34.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/35.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/36.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/37.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/38.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/39.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/40.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/41.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/42.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/43.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/44.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/45.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/46.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/47.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/48.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/49.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/50.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/51.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/52.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/53.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/54.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/55.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/56.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/57.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/58.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/59.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/60.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/61.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/62.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/63.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/64.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/65.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/66.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/67.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/68.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/69.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/70.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/71.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/72.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/73.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/74.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/75.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/76.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/77.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/78.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/79.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/80.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/81.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/82.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/83.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/84.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/85.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/86.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/87.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/88.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/89.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/90.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/91.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/92.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/93.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/94.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/95.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/96.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/97.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/98.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/99.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/100.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/101.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/102.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/103.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/104.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/105.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/106.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/107.jpg",
+      "/uploads/properties/sicilia-villa-quattro-appartamenti-altavilla-milicia-135100675/108.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa con quattro appartamenti vista mare ad Altavilla Milicia",
+      "en": "Four-apartment sea-view villa in Altavilla Milicia",
+      "cs": "Vila se čtyřmi byty a výhledem na moře v Altavilla Milicia"
+    },
+    "seoDescription": {
+      "it": "Villa di 705 m² commerciali ad Altavilla Milicia, su lotto di circa 800 m², organizzata in quattro appartamenti su tre livelli. Terrazzi vista mare e",
+      "en": "A 705 m² commercial-area villa in Altavilla Milicia on a roughly 800 m² plot, arranged as four apartments across three levels. Sea-view terraces and an",
+      "cs": "Vila s komerční plochou 705 m² v Altavilla Milicia stojí na pozemku o ploše asi 800 m² a zahrnuje čtyři byty ve třech podlažích. Má terasy s výhledem na"
+    },
+    "keywords": [
+      "sicilia",
+      "altavilla-milicia",
+      "villa",
+      "sea_view",
+      "terrace",
+      "garden",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/135100675/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
+  },
+  {
+    "_id": "local-import-sicilia-villa-piscina-misilmeri-portella-mare-132533830",
+    "_type": "listing",
+    "title": {
+      "it": "Villa trifamiliare con piscina a Portella di Mare",
+      "en": "Three-family villa with pool in Portella di Mare",
+      "cs": "Vila pro tři rodiny s bazénem v Portella di Mare"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "sicilia-villa-piscina-misilmeri-portella-mare-132533830"
+    },
+    "propertyType": "villa",
+    "price": {
+      "amount": 680000,
+      "currency": "EUR"
+    },
+    "specifications": {
+      "rooms": 5,
+      "bedrooms": 8,
+      "bathrooms": 3,
+      "squareFootage": 550
+    },
+    "location": {
+      "city": {
+        "name": {
+          "it": "Misilmeri",
+          "en": "Misilmeri",
+          "cs": "Misilmeri"
+        },
+        "slug": {
+          "current": "misilmeri"
+        },
+        "region": {
+          "name": {
+            "it": "Sicilia",
+            "en": "Sicily",
+            "cs": "Sicílie"
+          },
+          "country": {
+            "it": "Italia",
+            "en": "Italy",
+            "cs": "Itálie"
+          }
+        }
+      },
+      "address": {
+        "it": "Via L 23",
+        "en": "Via L 23",
+        "cs": "Via L 23"
+      },
+      "coordinates": {
+        "lat": 38.0651,
+        "lng": 13.4637
+      }
+    },
+    "status": "available",
+    "featured": false,
+    "isNew": true,
+    "noAgency": false,
+    "description": {
+      "it": "Villa plurifamiliare di circa 550 m² su tre livelli a Portella di Mare, nel comune di Misilmeri. Offre tre abitazioni, otto camere secondo la scheda, giardino con piscina e vista panoramica fino al Tirreno. Gli spazi esterni comprendono solarium e zona barbecue.",
+      "en": "Approximately 550 m² multi-family villa on three levels in Portella di Mare, Misilmeri. It offers three dwellings, eight bedrooms according to the listing summary, a garden with pool and panoramic views towards the Tyrrhenian Sea. Outdoor areas include a sun deck and barbecue area.",
+      "cs": "Vícegenerační vila o ploše přibližně 550 m² ve třech podlažích v Portella di Mare v obci Misilmeri. Nabízí tři byty, podle přehledu osm ložnic, zahradu s bazénem a panoramatický výhled k Tyrhénskému moři. Venku je sluneční terasa a grilovací zóna."
+    },
+    "images": [
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/01.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/02.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/03.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/04.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/05.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/06.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/07.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/08.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/09.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/10.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/11.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/12.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/13.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/14.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/15.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/16.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/17.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/18.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/19.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/20.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/21.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/22.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/23.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/24.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/25.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/26.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/27.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/28.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/29.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/30.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/31.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/32.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/33.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/34.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/35.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/36.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/37.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/38.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/39.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/40.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/41.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/42.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/43.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/44.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/45.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/46.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/47.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/48.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/49.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/50.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/51.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/52.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/53.jpg",
+      "/uploads/properties/sicilia-villa-piscina-misilmeri-portella-mare-132533830/54.jpg"
+    ],
+    "mainImage": 0,
+    "amenities": [
+      {
+        "name": {
+          "it": "Piscina",
+          "en": "Pool",
+          "cs": "Bazén"
+        }
+      },
+      {
+        "name": {
+          "it": "Giardino",
+          "en": "Garden",
+          "cs": "Zahrada"
+        }
+      },
+      {
+        "name": {
+          "it": "Vista mare",
+          "en": "Sea view",
+          "cs": "Výhled na moře"
+        }
+      },
+      {
+        "name": {
+          "it": "Terrazzo",
+          "en": "Terrace",
+          "cs": "Terasa"
+        }
+      },
+      {
+        "name": {
+          "it": "Posto auto",
+          "en": "Parking",
+          "cs": "Parkování"
+        }
+      }
+    ],
+    "seoTitle": {
+      "it": "Villa trifamiliare con piscina a Portella di Mare",
+      "en": "Three-family villa with pool in Portella di Mare",
+      "cs": "Vila pro tři rodiny s bazénem v Portella di Mare"
+    },
+    "seoDescription": {
+      "it": "Villa plurifamiliare di circa 550 m² su tre livelli a Portella di Mare, nel comune di Misilmeri. Offre tre abitazioni, otto camere secondo la scheda,",
+      "en": "Approximately 550 m² multi-family villa on three levels in Portella di Mare, Misilmeri. It offers three dwellings, eight bedrooms according to the listing",
+      "cs": "Vícegenerační vila o ploše přibližně 550 m² ve třech podlažích v Portella di Mare v obci Misilmeri. Nabízí tři byty, podle přehledu osm ložnic, zahradu s"
+    },
+    "keywords": [
+      "sicilia",
+      "misilmeri",
+      "villa",
+      "pool",
+      "garden",
+      "sea_view",
+      "terrace",
+      "parking"
+    ],
+    "sourceUrl": "https://www.immobiliare.it/annunci/132533830/",
+    "_createdAt": "2026-12-19T12:00:00.000Z",
+    "_updatedAt": "2026-12-19T12:00:00.000Z"
   }
 ]
