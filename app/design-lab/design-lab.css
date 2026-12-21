@@ -396,7 +396,7 @@
 .lab .v1 .info {
   padding: 12px;
 }
-.lab :is(.v2, .v2b) .listing:hover {
+.lab .v2 .listing:hover {
   transform: translateY(-1px);
   box-shadow: 0 9px 22px #14151712;
 }
@@ -494,6 +494,50 @@
   padding-top: 12px;
   margin-top: 12px;
   white-space: pre-wrap;
+}
+.lab .v2b .listing {
+  background: transparent;
+  border: 0;
+}
+.lab .v2b .listing .photo {
+  border-radius: 12px;
+}
+.lab .v2b .listing img {
+  transition: transform 300ms ease-in-out;
+}
+.lab .v2b .listing:hover img {
+  transform: scale(1.03);
+}
+.lab .v2b .listing .save {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.lab .v2b .listing .info {
+  padding: 0;
+  margin-top: 12px;
+  gap: 5px;
+}
+.lab .v2b .listing h3 {
+  order: -1;
+  flex: none;
+  margin: 0;
+}
+.lab .v2b .listing h3 a {
+  transition: color 300ms ease-in-out;
+}
+.lab .v2b .listing:hover h3 a {
+  color: #8E5636;
+}
+.lab .v2b .listing .spec {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.lab .v2b .listing strong {
+  order: 1;
 }
 .lab .back {
   width: fit-content;
