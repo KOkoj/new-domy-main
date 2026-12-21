@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Heart,
@@ -59,13 +59,73 @@ function price(p, cz) {
 function count(n, one, few, many) {
   return n && n + " " + (n === 1 ? one : n < 5 ? few : many);
 }
+function PhotoStrip({ p, href, scroller, index, setIndex }) {
+  const frame = useRef(null);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  function syncIndex() {
+    if (frame.current !== null) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = null;
+      const strip = scroller.current;
+      if (!strip?.clientWidth) return;
+      const active = Math.round(strip.scrollLeft / strip.clientWidth);
+      setIndex(Math.max(0, Math.min(active, p.images.length - 1)));
+    });
+  }
+
+  const count = Math.min(5, p.images.length);
+  const start = Math.max(0, Math.min(index - 2, p.images.length - count));
+  return (
+    <>
+      <Link
+        className="photo-strip"
+        href={href}
+        aria-label={p.title}
+        ref={scroller}
+        onScroll={syncIndex}
+      >
+        {p.images.map((src, i) => (
+          <span key={i}>
+            <img alt="" loading={i === 0 ? "eager" : "lazy"} src={src} />
+          </span>
+        ))}
+      </Link>
+      {count > 1 && (
+        <span className="photo-dots" aria-hidden="true">
+          {Array.from({ length: count }, (_, i) => (
+            <span key={i} className={start + i === index ? "active" : ""} />
+          ))}
+        </span>
+      )}
+    </>
+  );
+}
+
 function Card({ p, variant, layout, cz, save }) {
   const [index, set] = useState(0);
   const total = p.images.length;
+  const href = "/design-lab/" + variant + "/" + p.slug;
+  const scroller = useRef(null);
+
+  function move(step) {
+    const next = (index + step + total) % total;
+    const strip = scroller.current;
+    if (strip) {
+      strip.scrollTo({ left: next * strip.clientWidth, behavior: "smooth" });
+    } else {
+      set(next);
+    }
+  }
+
   return (
     <article className="listing">
       <div className="photo">
-        <img alt="" loading="lazy" src={p.images[index]} />
+        {variant === "v2b" ? (
+          <PhotoStrip {...{ p, href, scroller, index }} setIndex={set} />
+        ) : (
+          <img alt="" loading="lazy" src={p.images[index]} />
+        )}
         {(layout === "v1" || variant === "v2b") && p.tag && (
           <span className="tag">{p.tag}</span>
         )}
@@ -73,13 +133,13 @@ function Card({ p, variant, layout, cz, save }) {
           <>
             <button
               aria-label="Předchozí fotka"
-              onClick={() => set((index + total - 1) % total)}
+              onClick={() => move(-1)}
             >
               <ChevronLeft />
             </button>
             <button
               aria-label="Další fotka"
-              onClick={() => set((index + 1) % total)}
+              onClick={() => move(1)}
             >
               <ChevronRight />
             </button>
@@ -95,7 +155,7 @@ function Card({ p, variant, layout, cz, save }) {
           {save(p)}
         </div>
         <h3>
-          <Link href={"/design-lab/" + variant + "/" + p.slug}>{p.title}</Link>
+          <Link href={href}>{p.title}</Link>
         </h3>
         <strong>{price(p, cz)}</strong>
         <div className="spec">

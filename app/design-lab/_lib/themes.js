@@ -21,7 +21,7 @@ export const themes = [
     "Sora",
     "Manrope",
     "Stejná mřížka jako u Villa Moderna v barvách a písmu značky Domy v Itálii.",
-    ["#F6F1EA", "#FFFFFF", "#0E152E", "#5E5A55", "#C48759", "#E7D9C9"],
+    ["#FCFBF9", "#FFFFFF", "#0E152E", "#5E5A55", "#C48759", "#ECE6DD"],
   ],
   [
     "v3",
