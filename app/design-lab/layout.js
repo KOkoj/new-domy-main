@@ -3,6 +3,8 @@ import {
   Plus_Jakarta_Sans,
   Instrument_Serif,
   Inter,
+  Sora,
+  Manrope,
   Fraunces,
   DM_Sans,
 } from "next/font/google";
@@ -24,6 +26,16 @@ const c = Instrument_Serif({
 const d = Inter({ subsets: ["latin", "latin-ext"], variable: "--inter" });
 const e = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--fraunces" });
 const f = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--dm" });
+const sora = Sora({
+  weight: ["600", "700"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--lab-sora",
+});
+const manrope = Manrope({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--lab-manrope",
+});
 export const metadata = {
   title: "Design lab | Domy v Itálii",
   robots: { index: false, follow: false },
@@ -33,7 +45,7 @@ export default function Layout({ children }) {
     <div
       lang="cs"
       className={
-        "lab " + [a, b, c, d, e, f].map((font) => font.variable).join(" ")
+        "lab " + [a, b, c, d, e, f, sora, manrope].map((font) => font.variable).join(" ")
       }
     >
       {children}

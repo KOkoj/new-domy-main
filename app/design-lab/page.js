@@ -14,7 +14,7 @@ export default async function Index() {
         <div className="intro">
           <div>
             <h1>Design lab</h1>
-            <p>Tři návrhy karet a detailu nemovitosti pro Domy v Itálii.</p>
+            <p>Čtyři varianty karet a detailu nemovitosti pro Domy v Itálii.</p>
           </div>
           <Landscape />
         </div>

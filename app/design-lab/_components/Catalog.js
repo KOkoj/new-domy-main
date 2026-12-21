@@ -59,15 +59,15 @@ function price(p, cz) {
 function count(n, one, few, many) {
   return n && n + " " + (n === 1 ? one : n < 5 ? few : many);
 }
-function Card({ p, variant, cz, save }) {
+function Card({ p, variant, layout, cz, save }) {
   const [index, set] = useState(0);
   const total = p.images.length;
   return (
     <article className="listing">
       <div className="photo">
         <img alt="" loading="lazy" src={p.images[index]} />
-        {variant === "v1" && p.tag && <span className="tag">{p.tag}</span>}
-        {variant === "v2" && total > 1 && (
+        {layout === "v1" && p.tag && <span className="tag">{p.tag}</span>}
+        {layout === "v2" && total > 1 && (
           <>
             <button
               aria-label="Předchozí fotka"
@@ -83,7 +83,7 @@ function Card({ p, variant, cz, save }) {
             </button>
           </>
         )}
-        {variant === "v3" && (
+        {layout === "v3" && (
           <span className="reveal">Prohlédnout nabídku</span>
         )}
       </div>
@@ -163,6 +163,7 @@ function Breakdown({ p }) {
   );
 }
 export default function Catalog({ variant, items, home }) {
+  const layout = variant === "v2b" ? "v2" : variant;
   const [cz, currency] = useState(false);
   const [region, setRegion] = useState("");
   const [type, setType] = useState("");
@@ -223,13 +224,13 @@ export default function Catalog({ variant, items, home }) {
                 <h1>{home.title}</h1>
                 <Place p={home} />
               </div>
-              {variant !== "v2" && summary}
+              {layout !== "v2" && summary}
             </div>
-            <Gallery p={home} variant={variant} />
+            <Gallery p={home} variant={layout} />
             <div className="detail">
               <Breakdown p={home} />
               <aside>
-                {variant === "v2" && summary}
+                {layout === "v2" && summary}
                 <Advisor />
               </aside>
             </div>
@@ -243,7 +244,7 @@ export default function Catalog({ variant, items, home }) {
                   v1: "Nemovitosti v Itálii",
                   v2: "Přehled nemovitostí",
                   v3: "Domov v Itálii",
-                }[variant]
+                }[layout]
               }
             </h1>
             <div className="filters">
@@ -275,7 +276,7 @@ export default function Catalog({ variant, items, home }) {
         )}
         <div className="cards">
           {shown.map((p) => (
-            <Card save={save} key={p.slug} {...{ p, variant, cz }} />
+            <Card save={save} key={p.slug} {...{ p, variant, layout, cz }} />
           ))}
         </div>
       </div>

@@ -16,6 +16,14 @@ export const themes = [
     ["#FAFAF8", "#FFFFFF", "#141517", "#62615D", "#2C4A3E", "#E6E3DC"],
   ],
   [
+    "v2b",
+    "Villa Moderna · značka",
+    "Sora",
+    "Manrope",
+    "Stejná mřížka jako u Villa Moderna v barvách a písmu značky Domy v Itálii.",
+    ["#F6F1EA", "#FFFFFF", "#0E152E", "#5E5A55", "#C48759", "#E7D9C9"],
+  ],
+  [
     "v3",
     "Terra & Pietra",
     "Fraunces",

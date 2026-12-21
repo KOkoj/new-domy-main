@@ -35,6 +35,62 @@
   --display: var(--instrument);
   --weight: 400;
 }
+.lab .v2b {
+  --bg: #F6F1EA;
+  --paper: #FFFFFF;
+  --ink: #0E152E;
+  --secondary: #1B2642;
+  --muted: #5E5A55;
+  --line: #E7D9C9;
+  --accent: #C48759;
+  --focus: var(--accent);
+  --primary: var(--ink);
+  --display: var(--lab-sora);
+  --body: var(--lab-manrope);
+  --weight: 600;
+  --weight-card: 600;
+  --card-font: var(--display);
+}
+.lab header.v2b {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body), sans-serif;
+}
+.lab .v2b .brand {
+  font-family: var(--display), sans-serif;
+}
+.lab .v2b h1 {
+  font-weight: 700;
+}
+.lab .v2b strong {
+  color: #8E5636;
+}
+.lab .v2b nav a:hover,
+.lab .v2b nav a[aria-current],
+.lab .v2b form button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lab .v2b :is(.tag, li),
+.lab .sample.v2b h2 span {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.lab .sample.v2b h2 span {
+  font-family: var(--body), sans-serif;
+}
+.lab .v2b .cta:hover,
+.lab .v2b form button:hover,
+.lab .v2b .actions a:hover {
+  background: var(--secondary);
+}
+.lab .v2b dialog {
+  background: var(--ink);
+}
+.lab .v2b dialog :is(button, span) {
+  background: var(--secondary);
+}
 .lab .v3 {
   --bg: #f3ede2;
   --paper: #fbf8f3;
@@ -67,7 +123,7 @@
   gap: 8px;
 }
 .lab :focus-visible {
-  outline: 3px solid #bd683b;
+  outline: 3px solid var(--focus, #bd683b);
   outline-offset: 3px;
 }
 .lab :is(h1, h2, h3) {
@@ -264,7 +320,7 @@
 .lab .actions a:first-child,
 .lab .cta {
   color: white;
-  background: var(--accent);
+  background: var(--primary, var(--accent));
   border: 0;
 }
 .lab .actions a:hover,
@@ -340,11 +396,11 @@
 .lab .v1 .info {
   padding: 12px;
 }
-.lab .v2 .listing:hover {
+.lab :is(.v2, .v2b) .listing:hover {
   transform: translateY(-1px);
   box-shadow: 0 9px 22px #14151712;
 }
-.lab .v2 .photo {
+.lab :is(.v2, .v2b) .photo {
   aspect-ratio: 3/2;
 }
 .lab .v3 .listing {
@@ -396,9 +452,9 @@
   flex: 1;
   margin: 7px 0 20px;
 }
-.lab .v2 .listing h3 {
+.lab :is(.v2, .v2b) .listing h3 {
   font:
-    500 20px/1.35 var(--inter),
+    var(--weight-card, 500) 20px/1.35 var(--card-font, var(--inter)),
     sans-serif;
 }
 .lab .v3 h3 {
@@ -417,7 +473,7 @@
 }
 .lab .save:hover,
 .lab .save[aria-pressed="true"] {
-  color: var(--accent);
+  color: var(--primary, var(--accent));
 }
 .lab .place,
 .lab .spec,
@@ -572,10 +628,10 @@
 .lab dd {
   font-size: 19px;
 }
-.lab .v2 dl {
+.lab :is(.v2, .v2b) dl {
   display: block;
 }
-.lab .v2 dl div {
+.lab :is(.v2, .v2b) dl div {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -599,7 +655,7 @@
 .lab .detail li {
   margin-bottom: 8px;
 }
-.lab .v2 li {
+.lab :is(.v2, .v2b) li {
   display: inline-block;
   background: #edefeb;
   padding: 7px 12px;
@@ -677,6 +733,11 @@
   background: var(--bg);
   color: var(--ink);
 }
+@media (min-width: 981px) and (max-width: 1350px) {
+  .lab nav a span {
+    display: none;
+  }
+}
 @media (max-width: 1150px) {
   .lab .wrap {
     width: 94%;
@@ -753,7 +814,7 @@
     justify-content: space-between;
   }
   .lab nav a {
-    padding: 8px 13px;
+    padding: 8px clamp(4px, 2vw, 13px);
   }
   .lab nav a span,
   .lab .land {

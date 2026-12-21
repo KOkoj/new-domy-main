@@ -3,7 +3,7 @@ import { LayoutGrid } from "lucide-react";
 import { themes } from "../_lib/themes";
 export default function Nav({ variant, slug, detail }) {
   return (
-    <header>
+    <header className={variant === "v2b" ? variant : undefined}>
       <a className="skip" href="#lab-main">
         Přejít na obsah
       </a>
