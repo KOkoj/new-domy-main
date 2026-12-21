@@ -1,0 +1,284 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import {
+  Heart,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  ArrowLeft,
+} from "lucide-react";
+import Gallery from "./Gallery";
+import Advisor from "./Advisor";
+
+const sorts = {
+  Nejnovější: (a, b) => b.date.localeCompare(a.date),
+  "Cena od nejnižší": (a, b) => a.price - b.price,
+  "Cena od nejvyšší": (a, b) => b.price - a.price,
+  Plocha: (a, b) => b.area - a.area,
+};
+function Select({ label, options, change, filter }) {
+  return (
+    <select aria-label={label} onChange={(e) => change(e.target.value)}>
+      {filter && <option value="">{label}</option>}
+      {options.map((value) => (
+        <option key={value}>{value}</option>
+      ))}
+    </select>
+  );
+}
+function Place({ p }) {
+  return (
+    <div className="place">
+      <MapPin size={16} />
+      {[p.city, p.region, p.sea && p.sea + " m od moře"]
+        .filter(Boolean)
+        .join(" · ")}
+    </div>
+  );
+}
+function Save({ saved, set }) {
+  return (
+    <button
+      className="save"
+      aria-label="Uložit"
+      aria-pressed={saved}
+      onClick={() => set(!saved)}
+    >
+      <Heart size={21} fill={saved ? "currentColor" : "none"} />
+    </button>
+  );
+}
+function price(p, cz) {
+  return p.price
+    ? (cz ? "≈ " : "") +
+        (p.price * (cz ? 25 : 1)).toLocaleString("cs-CZ") +
+        (cz ? " Kč" : " €")
+    : "Cena na dotaz";
+}
+function count(n, one, few, many) {
+  return n && n + " " + (n === 1 ? one : n < 5 ? few : many);
+}
+function Card({ p, variant, cz, save }) {
+  const [index, set] = useState(0);
+  const total = p.images.length;
+  return (
+    <article className="listing">
+      <div className="photo">
+        <img alt="" loading="lazy" src={p.images[index]} />
+        {variant === "v1" && p.tag && <span className="tag">{p.tag}</span>}
+        {variant === "v2" && total > 1 && (
+          <>
+            <button
+              aria-label="Předchozí fotka"
+              onClick={() => set((index + total - 1) % total)}
+            >
+              <ChevronLeft />
+            </button>
+            <button
+              aria-label="Další fotka"
+              onClick={() => set((index + 1) % total)}
+            >
+              <ChevronRight />
+            </button>
+          </>
+        )}
+        {variant === "v3" && (
+          <span className="reveal">Prohlédnout nabídku</span>
+        )}
+      </div>
+      <div className="info">
+        <div className="row">
+          <Place p={p} />
+          {save(p)}
+        </div>
+        <h3>
+          <Link href={"/design-lab/" + variant + "/" + p.slug}>{p.title}</Link>
+        </h3>
+        <strong>{price(p, cz)}</strong>
+        <div className="spec">
+          {[
+            p.area + " m²",
+            count(p.beds, "ložnice", "ložnice", "ložnic"),
+            count(p.baths, "koupelna", "koupelny", "koupelen"),
+          ]
+            .filter(Boolean)
+            .join("  ·  ")}
+        </div>
+      </div>
+    </article>
+  );
+}
+function Breakdown({ p }) {
+  const specs = [
+    ["Typ", p.type],
+    ["Plocha", p.area && p.area + " m²"],
+    ["Pokoje", p.rooms],
+    ["Ložnice", p.beds],
+    ["Koupelny", p.baths],
+    ["Pozemek", p.land && p.land + " m²"],
+    ["Parkovací místa", p.parking],
+  ];
+  const [lat, lon] = p.coordinates || [];
+  const query =
+    lat && lon
+      ? lat + "," + lon
+      : [p.city, p.region, "Italia"].filter(Boolean).join(", ");
+  return (
+    <div>
+      <h2>O nemovitosti</h2>
+      <dl>
+        {specs
+          .filter(([, v]) => v)
+          .map(([label, v]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+      </dl>
+      <p className="story">{p.description}</p>
+      {!!p.features.length && (
+        <>
+          <h2>Vybavení a přednosti</h2>
+          <ul>
+            {p.features.map((f, i) => (
+              <li key={i}>{f}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2>Lokalita</h2>
+      <Place p={p} />
+      <iframe
+        title="Mapa lokality"
+        loading="lazy"
+        src={
+          "https://maps.google.com/maps?hl=cs&q=" +
+          encodeURIComponent(query) +
+          "&z=12&output=embed"
+        }
+      />
+    </div>
+  );
+}
+export default function Catalog({ variant, items, home }) {
+  const [cz, currency] = useState(false);
+  const [region, setRegion] = useState("");
+  const [type, setType] = useState("");
+  const [favorites, setFavorites] = useState({});
+  function save(p) {
+    return (
+      <Save
+        saved={!!favorites[p.slug]}
+        set={(value) =>
+          setFavorites((previous) => ({ ...previous, [p.slug]: value }))
+        }
+      />
+    );
+  }
+  const [sort, setSort] = useState("Nejnovější");
+  const options = (key) =>
+    [...new Set(items.map((p) => p[key]).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b, "cs"),
+    );
+  const shown = home
+    ? items
+    : items
+        .filter(
+          (p) => (!region || p.region === region) && (!type || p.type === type),
+        )
+        .sort(sorts[sort]);
+  const toggle = (
+    <div className="segment" title="1 EUR ≈ 25 Kč">
+      {["EUR", "CZK"].map((unit, i) => (
+        <button
+          key={unit}
+          aria-pressed={cz === !!i}
+          onClick={() => currency(!!i)}
+        >
+          {unit}
+        </button>
+      ))}
+    </div>
+  );
+  const summary = home && (
+    <div className="row summary">
+      <strong>{price(home, cz)}</strong>
+      {toggle}
+      {save(home)}
+    </div>
+  );
+  return (
+    <main id="lab-main" className={"catalog " + variant}>
+      <div className="wrap">
+        {home ? (
+          <>
+            <Link className="back" href={"/design-lab/" + variant}>
+              <ArrowLeft size={17} />
+              Všechny nemovitosti
+            </Link>
+            <div className="heading">
+              <div>
+                <h1>{home.title}</h1>
+                <Place p={home} />
+              </div>
+              {variant !== "v2" && summary}
+            </div>
+            <Gallery p={home} variant={variant} />
+            <div className="detail">
+              <Breakdown p={home} />
+              <aside>
+                {variant === "v2" && summary}
+                <Advisor />
+              </aside>
+            </div>
+            <h2>Další nemovitosti</h2>
+          </>
+        ) : (
+          <>
+            <h1>
+              {
+                {
+                  v1: "Nemovitosti v Itálii",
+                  v2: "Přehled nemovitostí",
+                  v3: "Domov v Itálii",
+                }[variant]
+              }
+            </h1>
+            <div className="filters">
+              <Select
+                label="Všechny regiony"
+                filter
+                options={options("region")}
+                change={setRegion}
+              />
+              <Select
+                label="Všechny typy"
+                filter
+                options={options("type")}
+                change={setType}
+              />
+              <Select
+                label="Řazení"
+                options={Object.keys(sorts)}
+                change={setSort}
+              />
+              {toggle}
+            </div>
+          </>
+        )}
+        {!shown.length && (
+          <p role="status">
+            Takovou nabídku teď nemáme. Zkuste jiný region nebo typ.
+          </p>
+        )}
+        <div className="cards">
+          {shown.map((p) => (
+            <Card save={save} key={p.slug} {...{ p, variant, cz }} />
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
