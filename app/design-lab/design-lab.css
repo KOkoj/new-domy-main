@@ -1211,7 +1211,7 @@
   overflow: hidden;
   clip-path: polygon(calc(100% - var(--s)) 100%, 100% calc(100% - var(--s)), 100% 100%);
   border-bottom-right-radius: 18px;
-  background: #D5E0E7;
+  background: #A3B6C3;
 }
 /* Fixed under the paper: only the corner moves, never the map. */
 .lab .v2b .peel-land {
@@ -1239,7 +1239,7 @@
   border: 2px solid #fff;
   border-radius: 50%;
   background: #8E5636;
-  box-shadow: 0 1px 3px rgba(14, 21, 46, 0.35);
+  box-shadow: 0 1px 3px rgba(14, 21, 46, 0.5);
 }
 .lab .v2b .peel-town {
   position: absolute;
