@@ -12,7 +12,15 @@ const REGIONS = [
   [/pugl|apul/i, 41.0, 16.6], [/basil/i, 40.5, 16.1], [/kal|calab/i, 39.0, 16.4],
   [/sic/i, 37.5, 14.2], [/sard/i, 40.1, 9.0],
 ];
+const CITIES = {
+  trasaghis: [46.28, 13.07], massarosa: [43.87, 10.34], capannori: [43.84, 10.57],
+  pietrasanta: [43.96, 10.23], barga: [44.07, 10.48], "san gimignano": [43.47, 11.04],
+  gallicano: [44.06, 10.44], ricadi: [38.62, 15.87], zambrone: [38.7, 15.99],
+  vieste: [41.88, 16.18], levanto: [44.17, 9.61], "brezzo di bedero": [46.01, 8.72],
+};
 export function coords(p) {
+  const town = CITIES[(p.city || "").toLowerCase().trim()];
+  if (town && !(p.loc && isFinite(p.loc.lat))) return town;
   const l = p.loc;
   if (l && isFinite(l.lat) && isFinite(l.lng) && l.lat > 36 && l.lat < 48) return [l.lat, l.lng];
   const hit = REGIONS.find(([re]) => re.test(p.region || ""));

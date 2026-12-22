@@ -1215,10 +1215,10 @@
 }
 .lab .v2b .peel-map svg {
   position: absolute;
-  width: 220px;
+  width: 600px;
   height: auto;
-  left: calc(var(--s) * 0.7 - var(--mx) * 0.7333);
-  top: calc(var(--s) * 0.7 - var(--my) * 0.7333);
+  left: calc(var(--s) * 0.7 - var(--mx) * 2);
+  top: calc(var(--s) * 0.7 - var(--my) * 2);
   transition: left 300ms ease-in-out, top 300ms ease-in-out;
 }
 .lab .v2b .peel-flap {
@@ -1286,3 +1286,13 @@
   .lab .v2b .listing.flipped > :not(.back) { opacity: 0; }
   .lab .v2b svg .pulse { animation: none; opacity: 0; }
 }
+.lab .v2b .listing .back {
+  box-sizing: border-box;
+  margin: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  inset: 0;
+}
+.lab .v2b .back-text > span { align-items: flex-start; text-align: left; }
+.lab .v2b .peel-map svg path { stroke-width: 0.6; }
