@@ -1217,8 +1217,8 @@
   position: absolute;
   width: 600px;
   height: auto;
-  left: calc(var(--s) * 0.7 - var(--mx) * 2);
-  top: calc(var(--s) * 0.7 - var(--my) * 2);
+  left: calc(var(--s) * 0.76 - var(--mx) * 2);
+  top: calc(var(--s) * 0.76 - var(--my) * 2);
   transition: left 300ms ease-in-out, top 300ms ease-in-out;
 }
 .lab .v2b .peel-flap {
@@ -1296,3 +1296,6 @@
 }
 .lab .v2b .back-text > span { align-items: flex-start; text-align: left; }
 .lab .v2b .peel-map svg path { stroke-width: 0.6; }
+.lab .v2b .peel-map { background: #DDE4EA; }
+.lab .v2b .listing .back { align-items: stretch; }
+.lab .v2b .listing .back-text { width: 100%; justify-content: space-between; }
