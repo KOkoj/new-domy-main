@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Gallery from "./Gallery";
 import Advisor from "./Advisor";
-import { ItalyMap } from "./ItalyMap";
+import { ItalyLand, ItalyMap } from "./ItalyMap";
 
 const sorts = {
   Nejnovější: (a, b) => b.date.localeCompare(a.date),
@@ -313,6 +313,7 @@ export default function Catalog({ variant, items, home }) {
   );
   return (
     <main id="lab-main" className={"catalog " + variant}>
+      {variant === "v2b" && <ItalyLand />}
       <div className="wrap">
         {home ? (
           <>

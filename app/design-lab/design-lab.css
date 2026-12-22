@@ -1197,7 +1197,7 @@
   right: 0;
   bottom: 0;
   width: min(72%, 320px);
-  /* Same frame as italy-map.svg and the flap viewBox. */
+  /* Same frame as the #italy-land symbol and the flap viewBox. */
   aspect-ratio: 260 / 187.2;
   z-index: 3;
   pointer-events: none;
@@ -1215,7 +1215,12 @@
 .lab .v2b .peel-land {
   position: absolute;
   inset: 0;
-  background: url("./_components/italy-map.svg") 0 0 / 100% 100% no-repeat;
+}
+.lab .v2b .peel-land svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 /* Shade the curl casts on the map; follows the fold line. */
 .lab .v2b .peel-map::after {

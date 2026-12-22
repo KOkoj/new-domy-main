@@ -1,5 +1,7 @@
 "use client";
-// italy-map.svg: Natural Earth 10m admin-0, framed to the 260 × 187.2 peel box so that
+import { ITALY, NEIGHBOURS } from "./italyLand";
+
+// italyLand.js: Natural Earth 10m admin-0, framed to the 260 × 187.2 peel box so that
 // all of Italy fits in the revealed corner. 10.2 units per degree of latitude,
 // longitude scaled by cos(42°) so Italy keeps its proportions.
 const W = 260;
@@ -40,6 +42,25 @@ export function project([lat, lng]) {
 function labelSide([, lng]) {
   return lng < 10 ? "right" : lng > 14 ? "left" : "below";
 }
+// The land is inlined once per page and reused by every card. Do not turn it into a CSS
+// background: the separate asset request returns 404 on Vercel previews.
+export function ItalyLand() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+      <symbol id="italy-land" viewBox="0 0 260 187.2" preserveAspectRatio="none">
+        <path
+          fill="#BFC2BC"
+          stroke="#BFC2BC"
+          strokeWidth=".4"
+          strokeLinejoin="round"
+          fillRule="evenodd"
+          d={NEIGHBOURS}
+        />
+        <path fill="#F1E1C6" fillRule="evenodd" d={ITALY} />
+      </symbol>
+    </svg>
+  );
+}
 export function ItalyMap({ p }) {
   const at = coords(p);
   const [x, y] = project(at);
@@ -49,6 +70,9 @@ export function ItalyMap({ p }) {
       style={{ "--mx": x.toFixed(1) + "%", "--my": y.toFixed(1) + "%" }}
     >
       <span className="peel-land">
+        <svg aria-hidden="true">
+          <use href="#italy-land" width="100%" height="100%" />
+        </svg>
         <span className="peel-marker" />
         <span className={"peel-town " + labelSide(at)}>{p.city || p.region}</span>
       </span>
