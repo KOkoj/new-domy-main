@@ -620,6 +620,8 @@
 }
 .lab .v2b .listing strong {
   order: 1;
+  color: #0E152E;
+  font-weight: 600;
 }
 .lab .back {
   width: fit-content;
