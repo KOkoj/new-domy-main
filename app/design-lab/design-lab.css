@@ -1137,3 +1137,7 @@
     opacity: 1;
   }
 }
+.lab .v2b .listing .info {
+  padding: 0 6px;
+  margin-top: 15px;
+}
