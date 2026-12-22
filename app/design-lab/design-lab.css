@@ -1155,9 +1155,13 @@
   color: #0E152E;
 }
 .lab .v2b .listing .photo .tag[data-tag="Novinka"] {
-  background: color-mix(in srgb, #8E5636 90%, transparent);
+  background: rgba(142, 86, 54, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   border-color: transparent;
   color: #fff;
+  /* Keeps white text readable over bright photos. */
+  text-shadow: 0 0 3px rgba(60, 30, 14, 0.55), 0 1px 1px rgba(60, 30, 14, 0.4);
 }
 @media (hover: hover) and (pointer: fine) {
   .lab .v2b .cards {
@@ -1199,7 +1203,7 @@
   aspect-ratio: 260 / 187.2;
   z-index: 3;
   pointer-events: none;
-  transition: --t 300ms ease-in-out;
+  transition: --t 400ms ease-in-out;
 }
 .lab .v2b .peel-map {
   position: absolute;
@@ -1209,15 +1213,10 @@
   border-bottom-right-radius: 18px;
   background: #D5E0E7;
 }
-/* While the corner is only lifted, the map is shifted so the pin sits in the
-   revealed triangle; it slides to its true position as the corner peels. */
+/* Fixed under the paper: only the corner moves, never the map. */
 .lab .v2b .peel-land {
-  --shift: clamp(0, (1 - var(--t)) / (1 - var(--peek)), 1);
   position: absolute;
-  left: calc((100% - var(--peek) * 34% - var(--mx)) * var(--shift));
-  top: calc((100% - var(--peek) * 36% - var(--my)) * var(--shift));
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: url("./_components/italy-map.svg") 0 0 / 100% 100% no-repeat;
 }
 /* Shade the curl casts on the map; follows the fold line. */
@@ -1287,15 +1286,15 @@
   );
 }
 .lab .v2b .peel:has(.peel-hit:focus-visible) .peel-flap path { stroke: #0E152E; stroke-width: 2px; vector-effect: non-scaling-stroke; }
-/* Sits above the lifted corner, between the price and the place line. */
+/* Sits on the bottom line, directly left of the lifted corner. */
 .lab .v2b .peel-label {
   position: absolute;
-  right: 6px;
-  bottom: 61px;
+  right: calc(var(--peek) * 100%);
+  bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 8px 3px 6px;
+  gap: 3px;
+  padding: 3px 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
   color: rgba(14, 21, 46, 0.75);
@@ -1325,14 +1324,20 @@
   .lab .v2b .peel:not(.open) .peel-hit { clip-path: none; inset: auto 0 0 auto; width: 44px; height: 44px; }
   .lab .v2b .peel.open .peel-label { opacity: 0; visibility: hidden; }
   /* No card padding on touch. */
-  .lab .v2b .peel-label { right: 0; bottom: 49px; }
+  .lab .v2b .peel-label { bottom: 0; }
 }
 /* Stacked card: the price is on the bottom line, so the label goes beside the corner. */
 @media (max-width: 639px) {
   .lab .v2b .peel { --peek: 0.18; }
-  .lab .v2b .peel-label { right: calc(var(--peek) * 100% + 2px); bottom: 14px; }
 }
-/* No room next to a long price: only the corner with the pin stays. */
+/* Narrow cards: the params share the bottom line with the label and the corner. */
+@media (min-width: 640px) {
+  .lab .v2b .listing .info { container-type: inline-size; }
+  @container (max-width: 325px) {
+    .lab .v2b .listing .spec { font-size: 13px; }
+  }
+}
+/* No room next to a long price: only the corner stays. */
 @media (max-width: 389px) {
   .lab .v2b .peel.tight .peel-label { display: none; }
 }

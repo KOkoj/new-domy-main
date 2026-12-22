@@ -135,7 +135,7 @@ function Peel({ p, href, tight }) {
       />
       <span className="peel-label" aria-hidden="true" onClick={() => setOpen(true)}>
         <MapPin size={14} />
-        Ukázat na mapě
+        Mapa
       </span>
     </div>
   );
