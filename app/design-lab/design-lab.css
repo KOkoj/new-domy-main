@@ -1119,3 +1119,21 @@
   line-clamp: 2;
   overflow: hidden;
 }
+.lab .v2b .listing .save,
+.lab .v2b .listing .save:hover,
+.lab .v2b .listing .save[aria-pressed="true"] {
+  background: rgba(14, 21, 46, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lab .v2b .listing .save {
+    opacity: 0;
+    transition: opacity 250ms ease-in-out;
+  }
+  .lab .v2b .listing:is(:hover, :focus-within) .save,
+  .lab .v2b .listing .save[aria-pressed="true"] {
+    opacity: 1;
+  }
+}
