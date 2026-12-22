@@ -35,6 +35,7 @@ function summary(p, raw) {
       getStatusLabel(p.status, "cs") ||
       (p.isNew ? "Novinka" : p.noAgency ? "Bez realitní kanceláře" : ""),
     sea: s.seaDistance,
+    loc: p.location || null,
   };
 }
 export async function collection() {

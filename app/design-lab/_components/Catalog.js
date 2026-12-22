@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Gallery from "./Gallery";
 import Advisor from "./Advisor";
+import { ItalyMap, project, coords as coordsOf } from "./ItalyMap";
 
 const sorts = {
   Nejnovější: (a, b) => b.date.localeCompare(a.date),
@@ -107,6 +108,25 @@ function Card({ p, variant, layout, cz, save }) {
   const total = p.images.length;
   const href = "/design-lab/" + variant + "/" + p.slug;
   const scroller = useRef(null);
+  const [flipped, setFlipped] = useState(false);
+  const card = useRef(null);
+  useEffect(() => {
+    if (!flipped) return;
+    const key = (e) => e.key === "Escape" && setFlipped(false);
+    const out = (e) => card.current && !card.current.contains(e.target) && setFlipped(false);
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", out);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", out);
+    };
+  }, [flipped]);
+  const flip = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setFlipped((f) => !f);
+  };
+  const [mx, my] = variant === "v2b" ? project(coordsOf(p)) : [0, 0];
 
   function move(step) {
     const next = (index + step + total) % total;
@@ -119,7 +139,10 @@ function Card({ p, variant, layout, cz, save }) {
   }
 
   return (
-    <article className="listing">
+    <article
+      ref={card}
+      className={"listing" + (variant === "v2b" ? " flippable" + (flipped ? " flipped" : "") : "")}
+    >
       <div className="photo">
         {variant === "v2b" ? (
           <PhotoStrip {...{ p, href, scroller, index }} setIndex={set} />
@@ -168,6 +191,40 @@ function Card({ p, variant, layout, cz, save }) {
             .join("  ·  ")}
         </div>
       </div>
+      {variant === "v2b" && (
+        <>
+          <button
+            type="button"
+            className="peel"
+            aria-label="Zobrazit na mapě"
+            tabIndex={flipped ? -1 : 0}
+            onClick={flip}
+            style={{ "--mx": mx + "px", "--my": my + "px" }}
+          >
+            <span className="peel-map">
+              <ItalyMap p={p} />
+            </span>
+            <span className="peel-flap" />
+          </button>
+          <div className="back" aria-hidden={!flipped}>
+            <ItalyMap p={p} className="back-map" />
+            <div className="back-text">
+              <span>
+                <strong>{p.city}</strong>
+                <span>{p.region}</span>
+              </span>
+              <button
+                type="button"
+                aria-label="Zpět"
+                tabIndex={flipped ? 0 : -1}
+                onClick={flip}
+              >
+                <ArrowLeft size={18} />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
     </article>
   );
 }
