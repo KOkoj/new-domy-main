@@ -1,0 +1,459 @@
+/* Shared property card. Scoped to .dvi-card; the rest of the site is not affected. */
+
+/* How far the corner is peeled: 0 flat, 1 fully open. Registered so it can be animated. */
+@property --peel-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.dvi-card {
+  --card-ink: #0E152E;
+  --card-muted: #5E5A55;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  border-radius: 12px;
+  color: var(--card-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: left;
+}
+.dvi-card[data-ring] {
+  outline: 2px solid rgba(27, 38, 66, 0.25);
+  outline-offset: 4px;
+}
+.dvi-card[data-ring="flashed"] {
+  outline-color: #C7895B;
+}
+.dvi-card svg {
+  flex-shrink: 0;
+}
+
+/* ---- Photo ---- */
+.dvi-card .dvi-card-photo {
+  position: relative;
+  /* Keeps the scroller above the stretched title link. */
+  z-index: 1;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #E9E4DB;
+}
+.dvi-card .dvi-card-strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+/* Inside a carousel a swipe belongs to the carousel, not to the photos. */
+.dvi-card [data-swipe="false"] .dvi-card-strip {
+  overflow-x: hidden;
+}
+.dvi-card .dvi-card-strip::-webkit-scrollbar {
+  display: none;
+}
+.dvi-card .dvi-card-strip > span {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.dvi-card .dvi-card-strip img {
+  object-fit: cover;
+  transition: transform 300ms ease-in-out;
+}
+.dvi-card .dvi-card-tags {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 70px);
+  pointer-events: none;
+}
+.dvi-card .dvi-card-tags > span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--card-ink);
+  font-size: 13px;
+  line-height: 20px;
+}
+.dvi-card .dvi-card-tags > [data-kind="new"] {
+  background: rgba(94, 107, 58, 0.88);
+  color: #fff;
+}
+.dvi-card .dvi-card-tags > [data-kind="status"] {
+  background: var(--card-ink);
+  color: #fff;
+}
+.dvi-card .dvi-card-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.45));
+}
+.dvi-card .dvi-card-dots > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.55;
+  transition: opacity 250ms ease-in-out, width 250ms ease-in-out, height 250ms ease-in-out;
+}
+.dvi-card .dvi-card-dots > [data-active="true"] {
+  width: 8px;
+  height: 8px;
+  opacity: 1;
+}
+.dvi-card .dvi-card-arrow {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  padding: 7px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--card-ink);
+  transform: translateY(-50%);
+}
+.dvi-card .dvi-card-arrow[data-direction="next"] {
+  left: auto;
+  right: 10px;
+}
+.dvi-card .dvi-card-save {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(14, 21, 46, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+
+/* ---- Text ---- */
+.dvi-card .dvi-card-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+  padding: 0 6px;
+}
+.dvi-card h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  margin: 0;
+  overflow: hidden;
+  color: var(--card-ink);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.dvi-card h3 a {
+  font-family: var(--font-sora), system-ui, sans-serif;
+  transition: color 300ms ease-in-out;
+}
+/* The title link covers the whole card. */
+.dvi-card h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+.dvi-card h3 a:focus-visible {
+  outline: none;
+}
+.dvi-card:has(h3 a:focus-visible) {
+  outline: 3px solid #C48759;
+  outline-offset: 3px;
+}
+.dvi-card .dvi-card-place,
+.dvi-card .dvi-card-spec {
+  color: var(--card-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.dvi-card .dvi-card-place {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dvi-card .dvi-card-spec > span {
+  white-space: nowrap;
+}
+.dvi-card .dvi-card-spec > span + span::before {
+  content: " · ";
+  white-space: pre;
+}
+.dvi-card .dvi-card-price {
+  margin-top: auto;
+  color: var(--card-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+/* ---- Peeled corner ---- */
+.dvi-card .dvi-card-peel {
+  --peel-t: 0;
+  /* Resting lift of the corner, before it is peeled. */
+  --peek: 0.21;
+  --s: calc(var(--peel-t) * 100%);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: min(72%, 320px);
+  /* Same frame as the #italy-land symbol and the flap viewBox. */
+  aspect-ratio: 260 / 187.2;
+  pointer-events: none;
+  transition: --peel-t 400ms ease-in-out;
+}
+/* The map is fixed under the paper: only the clip moves. */
+.dvi-card .dvi-card-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(calc(100% - var(--s)) 100%, 100% calc(100% - var(--s)), 100% 100%);
+  border-bottom-right-radius: 18px;
+  background: #A3B6C3;
+}
+.dvi-card .dvi-card-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Shade the curl casts on the map; follows the fold line. */
+.dvi-card .dvi-card-map::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  background: linear-gradient(to bottom right, rgba(14, 21, 46, 0.18) 50%, rgba(14, 21, 46, 0.06) 57%, transparent 66%);
+  content: "";
+}
+.dvi-card .dvi-card-marker {
+  position: absolute;
+  top: var(--my);
+  left: var(--mx);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #8E5636;
+  box-shadow: 0 1px 3px rgba(14, 21, 46, 0.5);
+}
+.dvi-card .dvi-card-town {
+  position: absolute;
+  top: var(--my);
+  left: var(--mx);
+  width: max-content;
+  color: var(--card-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
+  text-wrap: balance;
+  /* No clipped town name while the corner is only lifted. */
+  opacity: clamp(0, (var(--peel-t) - 0.5) * 2.5, 1);
+}
+.dvi-card [data-side="below"] { transform: translate(calc(-50% + var(--shift)), 8px); text-align: center; }
+.dvi-card [data-side="above"] { transform: translate(calc(-50% + var(--shift)), calc(-100% - 8px)); text-align: center; }
+.dvi-card [data-side="right"] { transform: translate(10px, -50%); }
+.dvi-card [data-side="left"] { transform: translate(calc(-100% - 10px), -50%); text-align: right; }
+.dvi-card .dvi-card-flap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  max-width: none;
+  overflow: visible;
+  filter: drop-shadow(0 calc(1px + var(--peel-t) * 2px) calc(3px + var(--peel-t) * 9px) rgba(14, 21, 46, 0.16));
+}
+.dvi-card .dvi-card-hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  /* Matches the revealed map plus the flap. */
+  clip-path: polygon(
+    calc(100% - var(--s)) 100%,
+    calc(100% - var(--s) * 0.49) calc(100% - var(--s) * 0.95),
+    100% calc(100% - var(--s)),
+    100% 100%
+  );
+}
+.dvi-card .dvi-card-peel:has(.dvi-card-hit:focus-visible) .dvi-card-flap path {
+  stroke: var(--card-ink);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+/* Sits on the bottom line, directly left of the lifted corner. */
+.dvi-card .dvi-card-map-label {
+  position: absolute;
+  right: calc(var(--peek) * 100%);
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: rgba(14, 21, 46, 0.75);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  /* visibility holds the hover until the peeled corner is under the pointer. */
+  transition: opacity 250ms ease-in-out, visibility 250ms;
+}
+
+/* ---- Wide screens: price top right, params on the bottom line ---- */
+@media (min-width: 640px) {
+  .dvi-card .dvi-card-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    gap: 5px 16px;
+    align-items: start;
+  }
+  .dvi-card h3 { grid-area: 1 / 1; }
+  .dvi-card .dvi-card-price {
+    grid-area: 1 / 2;
+    margin-top: 0;
+    line-height: 1.3;
+    text-align: right;
+  }
+  .dvi-card .dvi-card-place { grid-area: 2 / 1 / auto / -1; }
+  .dvi-card .dvi-card-spec {
+    grid-area: 3 / 1 / auto / -1;
+    align-self: end;
+  }
+  /* Room for the corner and its label; long params wrap instead of running under them. */
+  .dvi-card .dvi-card-spec[data-peel="true"] { padding-right: 100px; }
+  @container (max-width: 340px) {
+    .dvi-card .dvi-card-spec { font-size: 13px; }
+    .dvi-card .dvi-card-price { font-size: 18px; line-height: 1.42; }
+    .dvi-card .dvi-card-info { column-gap: 10px; }
+  }
+}
+/* Stacked card: the price is on the bottom line, beside the corner. */
+@media (max-width: 639px) {
+  .dvi-card .dvi-card-peel { --peek: 0.18; }
+}
+
+/* ---- Mouse ---- */
+@media (hover: hover) and (pointer: fine) {
+  .dvi-card {
+    padding: 8px 8px 12px;
+    border-radius: 18px;
+    transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  }
+  .dvi-card[data-ring] { outline-offset: 0; }
+  .dvi-card:hover {
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(14, 21, 46, 0.08);
+  }
+  /* The carousel viewport would cut the shadow off with a hard edge. */
+  .dvi-card:has([data-swipe="false"]):hover { box-shadow: none; }
+  .dvi-card:hover h3 a { color: #8E5636; }
+  .dvi-card:hover .dvi-card-strip img { transform: scale(1.03); }
+
+  .dvi-card .dvi-card-save { top: 18px; right: 18px; }
+  .dvi-card :is(.dvi-card-arrow, .dvi-card-dots, .dvi-card-save) {
+    opacity: 0;
+    transition: opacity 250ms ease-in-out;
+  }
+  .dvi-card .dvi-card-arrow { pointer-events: none; }
+  .dvi-card:is(:hover, :focus-within) :is(.dvi-card-arrow, .dvi-card-dots, .dvi-card-save),
+  .dvi-card .dvi-card-save[aria-pressed="true"] { opacity: 1; }
+  .dvi-card:is(:hover, :focus-within) .dvi-card-arrow { pointer-events: auto; }
+
+  .dvi-card button.dvi-card-hit { display: none; }
+  .dvi-card:is(:hover, :focus-within) .dvi-card-peel { --peel-t: var(--peek); }
+  .dvi-card .dvi-card-peel:is(:hover, :has(:focus-visible)) { --peel-t: 1; }
+  .dvi-card:not(:hover, :focus-within) .dvi-card-map-label,
+  .dvi-card .dvi-card-peel:is(:hover, :has(:focus-visible)) .dvi-card-map-label {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---- Touch ---- */
+@media not all and (hover: hover) and (pointer: fine) {
+  .dvi-card .dvi-card-arrow { display: none; }
+  /* No dots where the photos cannot be swiped. */
+  .dvi-card [data-swipe="false"] .dvi-card-dots { display: none; }
+
+  .dvi-card a.dvi-card-hit { display: none; }
+  .dvi-card .dvi-card-peel { --peel-t: var(--peek); }
+  .dvi-card .dvi-card-peel[data-open="true"] { --peel-t: 1; }
+  /* 44px tap target while the corner is small. */
+  .dvi-card [data-open="false"] .dvi-card-hit {
+    inset: auto 0 0 auto;
+    width: 44px;
+    height: 44px;
+    clip-path: none;
+  }
+  .dvi-card [data-open="true"] .dvi-card-map-label { opacity: 0; visibility: hidden; }
+  /* No card padding on touch. */
+  .dvi-card .dvi-card-map-label { bottom: 0; }
+}
+
+/* ---- No room for the "Mapa" label: only the corner stays ---- */
+@media (max-width: 389px) {
+  .dvi-card [data-tight="true"] .dvi-card-map-label { display: none; }
+}
+@media (max-width: 359px) {
+  .dvi-card .dvi-card-map-label { display: none; }
+}
+@container (max-width: 270px) {
+  .dvi-card .dvi-card-map-label { display: none; }
+  .dvi-card .dvi-card-spec[data-peel="true"] { padding-right: 40px; }
+}
+
+/* The homepage draws a copper box around every focused button. */
+.home-page-custom-border .dvi-card button:focus {
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dvi-card,
+  .dvi-card * { transition: none; }
+}
