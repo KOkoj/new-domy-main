@@ -1173,3 +1173,7 @@
     box-shadow: 0 10px 30px rgba(14, 21, 46, 0.08);
   }
 }
+@media (min-width: 640px) {
+  .lab .v2b .listing .row,
+  .lab .v2b .listing .spec { grid-column: 1 / -1; }
+}
