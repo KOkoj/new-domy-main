@@ -775,7 +775,7 @@
 .lab .story {
   max-width: 65ch;
   white-space: pre-line;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.85;
 }
 .lab .detail :is(ul, .story) {
@@ -1110,7 +1110,7 @@
 }
 .lab .v2b .listing h3 {
   font-weight: 500;
-  font-size: 17px;
+  font-size: 19px;
 }
 .lab .v2b .listing h3 {
   display: -webkit-box;
