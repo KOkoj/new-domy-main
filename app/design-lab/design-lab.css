@@ -1141,3 +1141,9 @@
   padding: 0 6px;
   margin-top: 15px;
 }
+.lab .v2b .listing .photo .tag {
+  border-radius: 999px;
+  padding-inline: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
