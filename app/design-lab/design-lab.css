@@ -1299,3 +1299,9 @@
 .lab .v2b .peel-map { background: #DDE4EA; }
 .lab .v2b .listing .back { align-items: stretch; }
 .lab .v2b .listing .back-text { width: 100%; justify-content: space-between; }
+.lab .v2b .listing .peel .peel-map svg {
+  width: 600px;
+  height: 712px;
+  max-width: none;
+  max-height: none;
+}
