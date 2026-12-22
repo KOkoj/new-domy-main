@@ -1058,3 +1058,26 @@
     display: none;
   }
 }
+
+@media (min-width: 640px) {
+  .lab .v2b .listing .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 5px;
+    align-items: start;
+  }
+  .lab .v2b .listing h3 { grid-column: 1; grid-row: 1; }
+  .lab .v2b .listing .row { grid-column: 1; grid-row: 2; }
+  .lab .v2b .listing .spec { grid-column: 1; grid-row: 3; }
+  .lab .v2b .listing strong {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    justify-self: end;
+    text-align: right;
+    line-height: 1.3;
+  }
+}
+
