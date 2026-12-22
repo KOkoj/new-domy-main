@@ -1155,9 +1155,9 @@
   color: #0E152E;
 }
 .lab .v2b .listing .photo .tag[data-tag="Novinka"] {
-  background: rgba(226, 242, 231, 0.85);
-  border-color: rgba(31, 107, 69, 0.18);
-  color: #1F6B45;
+  background: color-mix(in srgb, #8E5636 90%, transparent);
+  border-color: transparent;
+  color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
   .lab .v2b .cards {
@@ -1188,6 +1188,8 @@
 }
 .lab .v2b .peel {
   --t: 0;
+  /* Resting lift of the corner, before it is peeled. */
+  --peek: 0.21;
   --s: calc(var(--t) * 100%);
   position: absolute;
   right: 0;
@@ -1197,7 +1199,7 @@
   aspect-ratio: 260 / 187.2;
   z-index: 3;
   pointer-events: none;
-  transition: --t 400ms ease-in-out;
+  transition: --t 300ms ease-in-out;
 }
 .lab .v2b .peel-map {
   position: absolute;
@@ -1205,7 +1207,18 @@
   overflow: hidden;
   clip-path: polygon(calc(100% - var(--s)) 100%, 100% calc(100% - var(--s)), 100% 100%);
   border-bottom-right-radius: 18px;
-  background: #D5E0E7 url("./_components/italy-map.svg") 0 0 / 100% 100% no-repeat;
+  background: #D5E0E7;
+}
+/* While the corner is only lifted, the map is shifted so the pin sits in the
+   revealed triangle; it slides to its true position as the corner peels. */
+.lab .v2b .peel-land {
+  --shift: clamp(0, (1 - var(--t)) / (1 - var(--peek)), 1);
+  position: absolute;
+  left: calc((100% - var(--peek) * 34% - var(--mx)) * var(--shift));
+  top: calc((100% - var(--peek) * 36% - var(--my)) * var(--shift));
+  width: 100%;
+  height: 100%;
+  background: url("./_components/italy-map.svg") 0 0 / 100% 100% no-repeat;
 }
 /* Shade the curl casts on the map; follows the fold line. */
 .lab .v2b .peel-map::after {
@@ -1215,7 +1228,7 @@
   bottom: 0;
   width: var(--s);
   height: var(--s);
-  background: linear-gradient(to bottom right, rgba(14, 21, 46, 0.34) 50%, rgba(14, 21, 46, 0.1) 56%, transparent 63%);
+  background: linear-gradient(to bottom right, rgba(14, 21, 46, 0.18) 50%, rgba(14, 21, 46, 0.06) 57%, transparent 66%);
 }
 .lab .v2b .peel-marker {
   position: absolute;
@@ -1241,6 +1254,8 @@
   font-weight: 500;
   line-height: 1.3;
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
+  /* No clipped town name in the lifted corner. */
+  opacity: clamp(0, (var(--t) - 0.5) * 2.5, 1);
 }
 .lab .v2b .peel-town.below { transform: translate(-50%, 8px); text-align: center; }
 .lab .v2b .peel-town.right { transform: translate(10px, -50%); max-width: 66px; }
@@ -1253,7 +1268,7 @@
   height: var(--s);
   max-width: none;
   overflow: visible;
-  filter: drop-shadow(0 calc(var(--t) * 5px) calc(var(--t) * 9px) rgba(14, 21, 46, 0.28));
+  filter: drop-shadow(0 calc(1px + var(--t) * 2px) calc(3px + var(--t) * 9px) rgba(14, 21, 46, 0.16));
 }
 .lab .v2b .peel-hit {
   position: absolute;
@@ -1272,17 +1287,57 @@
   );
 }
 .lab .v2b .peel:has(.peel-hit:focus-visible) .peel-flap path { stroke: #0E152E; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+/* Sits above the lifted corner, between the price and the place line. */
+.lab .v2b .peel-label {
+  position: absolute;
+  right: 6px;
+  bottom: 61px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: rgba(14, 21, 46, 0.75);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  /* visibility holds the hover until the peeled corner is under the pointer. */
+  transition: opacity 250ms ease-in-out, visibility 250ms;
+}
 @media (hover: hover) and (pointer: fine) {
   .lab .v2b button.peel-hit { display: none; }
-  .lab .v2b .listing:is(:hover, :focus-within) .peel { --t: 0.15; }
+  .lab .v2b .listing:is(:hover, :focus-within) .peel { --t: var(--peek); }
   .lab .v2b .listing .peel:is(:hover, :has(:focus-visible)) { --t: 1; }
+  .lab .v2b .listing:not(:hover, :focus-within) .peel-label,
+  .lab .v2b .peel:is(:hover, :has(:focus-visible)) .peel-label { opacity: 0; visibility: hidden; }
 }
 @media not all and (hover: hover) and (pointer: fine) {
   .lab .v2b a.peel-hit { display: none; }
-  .lab .v2b .peel { --t: 0.13; }
+  .lab .v2b .peel { --t: var(--peek); }
   .lab .v2b .peel.open { --t: 1; }
   /* 44px tap target while the corner is small. */
   .lab .v2b .peel:not(.open) .peel-hit { clip-path: none; inset: auto 0 0 auto; width: 44px; height: 44px; }
+  .lab .v2b .peel.open .peel-label { opacity: 0; visibility: hidden; }
+  /* No card padding on touch. */
+  .lab .v2b .peel-label { right: 0; bottom: 49px; }
+}
+/* Stacked card: the price is on the bottom line, so the label goes beside the corner. */
+@media (max-width: 639px) {
+  .lab .v2b .peel { --peek: 0.18; }
+  .lab .v2b .peel-label { right: calc(var(--peek) * 100% + 2px); bottom: 14px; }
+}
+/* No room next to a long price: only the corner with the pin stays. */
+@media (max-width: 389px) {
+  .lab .v2b .peel.tight .peel-label { display: none; }
+}
+@media (max-width: 359px) {
+  .lab .v2b .peel-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lab .v2b .peel { transition: none; }

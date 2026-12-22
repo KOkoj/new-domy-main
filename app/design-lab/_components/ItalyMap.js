@@ -48,8 +48,10 @@ export function ItalyMap({ p }) {
       className="peel-map"
       style={{ "--mx": x.toFixed(1) + "%", "--my": y.toFixed(1) + "%" }}
     >
-      <span className="peel-marker" />
-      <span className={"peel-town " + labelSide(at)}>{p.city || p.region}</span>
+      <span className="peel-land">
+        <span className="peel-marker" />
+        <span className={"peel-town " + labelSide(at)}>{p.city || p.region}</span>
+      </span>
     </span>
   );
 }

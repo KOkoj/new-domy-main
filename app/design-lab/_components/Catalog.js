@@ -105,21 +105,19 @@ function PhotoStrip({ p, href, scroller, index, setIndex }) {
 
 // Sticker corner. Hover devices peel on hover and follow the link on click;
 // touch devices get a button that toggles the peel (see design-lab.css).
-function Peel({ p, href }) {
+function Peel({ p, href, tight }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className={"peel" + (open ? " open" : "")}>
+    <div className={"peel" + (open ? " open" : "") + (tight ? " tight" : "")}>
       <ItalyMap p={p} />
       <svg className="peel-flap" viewBox="0 0 260 187.2" aria-hidden="true">
         <defs>
           <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="132.2" y1="9.7" x2="176.6" y2="71.3">
-            <stop offset="0" stopColor="#F3EEE5" />
-            <stop offset=".3" stopColor="#FBF9F5" />
-            <stop offset=".52" stopColor="#FFFFFF" />
-            <stop offset=".72" stopColor="#EFE9DF" />
-            <stop offset=".9" stopColor="#D3CABB" />
-            <stop offset="1" stopColor="#E6DFD3" />
+            <stop offset="0" stopColor="#F2EDE4" />
+            <stop offset=".55" stopColor="#EFE9DF" />
+            <stop offset=".9" stopColor="#E6DFD3" />
+            <stop offset="1" stopColor="#F0EBE2" />
           </linearGradient>
         </defs>
         <path
@@ -135,6 +133,10 @@ function Peel({ p, href }) {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       />
+      <span className="peel-label" aria-hidden="true" onClick={() => setOpen(true)}>
+        <MapPin size={14} />
+        Ukázat na mapě
+      </span>
     </div>
   );
 }
@@ -204,7 +206,7 @@ function Card({ p, variant, layout, cz, save }) {
             .join("  ·  ")}
         </div>
       </div>
-      {variant === "v2b" && <Peel p={p} href={href} />}
+      {variant === "v2b" && <Peel p={p} href={href} tight={price(p, cz).length > 11} />}
     </article>
   );
 }
