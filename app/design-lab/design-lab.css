@@ -1177,3 +1177,6 @@
   .lab .v2b .listing .row,
   .lab .v2b .listing .spec { grid-column: 1 / -1; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .lab .v2b .cards { gap: 28px 8px; }
+}
