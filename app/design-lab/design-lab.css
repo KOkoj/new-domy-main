@@ -1154,3 +1154,8 @@
   border: 1px solid rgba(255, 255, 255, 0.6);
   color: #0E152E;
 }
+.lab .v2b .listing .photo .tag[data-tag="Novinka"] {
+  background: rgba(226, 242, 231, 0.85);
+  border-color: rgba(31, 107, 69, 0.18);
+  color: #1F6B45;
+}

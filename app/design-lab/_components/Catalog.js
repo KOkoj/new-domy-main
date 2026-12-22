@@ -127,7 +127,7 @@ function Card({ p, variant, layout, cz, save }) {
           <img alt="" loading="lazy" src={p.images[index]} />
         )}
         {(layout === "v1" || variant === "v2b") && p.tag && (
-          <span className="tag">{p.tag}</span>
+          <span className="tag" data-tag={p.tag}>{p.tag}</span>
         )}
         {layout === "v2" && total > 1 && (
           <>
