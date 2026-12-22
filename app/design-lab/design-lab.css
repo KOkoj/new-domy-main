@@ -1159,3 +1159,17 @@
   border-color: rgba(31, 107, 69, 0.18);
   color: #1F6B45;
 }
+@media (hover: hover) and (pointer: fine) {
+  .lab .v2b .cards {
+    margin-inline: -8px;
+  }
+  .lab .v2b .listing {
+    padding: 8px 8px 12px;
+    border-radius: 18px;
+    transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  }
+  .lab .v2b .listing:hover {
+    background: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(14, 21, 46, 0.08);
+  }
+}
