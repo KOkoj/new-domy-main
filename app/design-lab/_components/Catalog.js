@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Heart,
@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import Gallery from "./Gallery";
 import Advisor from "./Advisor";
-import { ItalyMap, project, coords as coordsOf } from "./ItalyMap";
+import { ItalyMap } from "./ItalyMap";
 
 const sorts = {
   Nejnovější: (a, b) => b.date.localeCompare(a.date),
@@ -103,30 +103,46 @@ function PhotoStrip({ p, href, scroller, index, setIndex }) {
   );
 }
 
+// Sticker corner. Hover devices peel on hover and follow the link on click;
+// touch devices get a button that toggles the peel (see design-lab.css).
+function Peel({ p, href }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div className={"peel" + (open ? " open" : "")}>
+      <ItalyMap p={p} />
+      <svg className="peel-flap" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="28" y1="28" x2="53" y2="53">
+            <stop offset="0" stopColor="#F3EEE5" />
+            <stop offset=".3" stopColor="#FBF9F5" />
+            <stop offset=".52" stopColor="#FFFFFF" />
+            <stop offset=".72" stopColor="#EFE9DF" />
+            <stop offset=".9" stopColor="#D3CABB" />
+            <stop offset="1" stopColor="#E6DFD3" />
+          </linearGradient>
+        </defs>
+        <path
+          fill={`url(#${id})`}
+          d="M0 100Q6 100 10 95L95 10Q100 6 100 0C86 13 60 23 37 27Q28 28 27 37C23 60 13 86 0 100Z"
+        />
+      </svg>
+      <Link className="peel-hit" href={href} aria-label={p.title + ", poloha na mapě"} />
+      <button
+        type="button"
+        className="peel-hit"
+        aria-label="Poloha na mapě"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      />
+    </div>
+  );
+}
 function Card({ p, variant, layout, cz, save }) {
   const [index, set] = useState(0);
   const total = p.images.length;
   const href = "/design-lab/" + variant + "/" + p.slug;
   const scroller = useRef(null);
-  const [flipped, setFlipped] = useState(false);
-  const card = useRef(null);
-  useEffect(() => {
-    if (!flipped) return;
-    const key = (e) => e.key === "Escape" && setFlipped(false);
-    const out = (e) => card.current && !card.current.contains(e.target) && setFlipped(false);
-    document.addEventListener("keydown", key);
-    document.addEventListener("pointerdown", out);
-    return () => {
-      document.removeEventListener("keydown", key);
-      document.removeEventListener("pointerdown", out);
-    };
-  }, [flipped]);
-  const flip = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setFlipped((f) => !f);
-  };
-  const [mx, my] = variant === "v2b" ? project(coordsOf(p)) : [0, 0];
 
   function move(step) {
     const next = (index + step + total) % total;
@@ -139,10 +155,7 @@ function Card({ p, variant, layout, cz, save }) {
   }
 
   return (
-    <article
-      ref={card}
-      className={"listing" + (variant === "v2b" ? " flippable" + (flipped ? " flipped" : "") : "")}
-    >
+    <article className="listing">
       <div className="photo">
         {variant === "v2b" ? (
           <PhotoStrip {...{ p, href, scroller, index }} setIndex={set} />
@@ -191,40 +204,7 @@ function Card({ p, variant, layout, cz, save }) {
             .join("  ·  ")}
         </div>
       </div>
-      {variant === "v2b" && (
-        <>
-          <button
-            type="button"
-            className="peel"
-            aria-label="Zobrazit na mapě"
-            tabIndex={flipped ? -1 : 0}
-            onClick={flip}
-            style={{ "--mx": mx + "px", "--my": my + "px" }}
-          >
-            <span className="peel-map">
-              <ItalyMap p={p} />
-            </span>
-            <span className="peel-flap" />
-          </button>
-          <div className="back" aria-hidden={!flipped}>
-            <ItalyMap p={p} className="back-map" />
-            <div className="back-text">
-              <span>
-                <strong>{p.city}</strong>
-                <span>{p.region}</span>
-              </span>
-              <button
-                type="button"
-                aria-label="Zpět"
-                tabIndex={flipped ? 0 : -1}
-                onClick={flip}
-              >
-                <ArrowLeft size={18} />
-              </button>
-            </div>
-          </div>
-        </>
-      )}
+      {variant === "v2b" && <Peel p={p} href={href} />}
     </article>
   );
 }

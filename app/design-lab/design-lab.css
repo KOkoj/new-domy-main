@@ -1180,128 +1180,106 @@
 @media (hover: hover) and (pointer: fine) {
   .lab .v2b .cards { gap: 28px 8px; }
 }
-/* v2b: sticker-peel corner + flip to map */
-.lab .v2b .cards { perspective: 1800px; }
-.lab .v2b .listing.flippable {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 560ms ease-in-out, background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+/* v2b: sticker-peel corner over a map. --s is the length of the peeled edge. */
+@property --s {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
-.lab .v2b .listing.flipped { transform: rotateY(180deg); }
-.lab .v2b .listing.flippable > :not(.back) { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .lab .v2b .peel {
   --s: 0px;
+  --open: 200px;
   position: absolute;
   right: 0;
   bottom: 0;
-  width: var(--s);
-  height: var(--s);
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  border-bottom-right-radius: 18px;
+  width: var(--open);
+  height: var(--open);
   z-index: 3;
-  transition: width 300ms ease-in-out, height 300ms ease-in-out;
+  pointer-events: none;
+  transition: --s 350ms ease-in-out;
 }
 .lab .v2b .peel-map {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(calc(100% - var(--s)) 100%, 100% calc(100% - var(--s)), 100% 100%);
   border-bottom-right-radius: 18px;
-  background: #E9E3D8;
-  box-shadow: inset 3px 3px 8px rgba(14, 21, 46, 0.12);
+  background: #D5E0E7 url("./_components/italy-map.svg") no-repeat;
+  background-position: calc(var(--open) * 0.66 - var(--mx)) calc(var(--open) * 0.66 - var(--my));
 }
-.lab .v2b .peel-map svg {
+/* Shade the curl casts on the map; follows the fold line. */
+.lab .v2b .peel-map::after {
+  content: "";
   position: absolute;
-  width: 600px;
-  height: auto;
-  left: calc(var(--s) * 0.76 - var(--mx) * 2);
-  top: calc(var(--s) * 0.76 - var(--my) * 2);
-  transition: left 300ms ease-in-out, top 300ms ease-in-out;
+  right: 0;
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  background: linear-gradient(135deg, rgba(14, 21, 46, 0.34) 50%, rgba(14, 21, 46, 0.1) 58%, transparent 68%);
+}
+.lab .v2b .peel-marker {
+  position: absolute;
+  left: 66%;
+  top: 66%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #8E5636;
+  box-shadow: 0 1px 3px rgba(14, 21, 46, 0.35);
+}
+.lab .v2b .peel-town {
+  position: absolute;
+  left: 66%;
+  top: calc(66% + 9px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #0E152E;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
 }
 .lab .v2b .peel-flap {
   position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  border-top-left-radius: 2px;
-  background:
-    linear-gradient(135deg, #e4ddd1 0%, #efeae2 30%, #F4F1EC 52%, #ffffff 74%, #e2dbcf 100%);
-  filter: drop-shadow(2px 3px 4px rgba(14, 21, 46, 0.22));
+  right: 0;
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  max-width: none;
+  overflow: visible;
+  filter: drop-shadow(0 calc(var(--s) * 0.02) calc(var(--s) * 0.035) rgba(14, 21, 46, 0.28));
 }
-.lab .v2b .peel-flap::after {
-  content: "";
+.lab .v2b .peel-hit {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 58%, rgba(14, 21, 46, 0.10) 100%);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  /* Matches the revealed map plus the flap. */
+  clip-path: polygon(
+    calc(100% - var(--s)) 100%,
+    calc(100% - var(--s) * 0.72) calc(100% - var(--s) * 0.72),
+    100% calc(100% - var(--s)),
+    100% 100%
+  );
 }
-.lab .v2b .peel:focus-visible { outline: 2px solid #0E152E; outline-offset: 2px; }
+.lab .v2b .peel:has(.peel-hit:focus-visible) .peel-flap path { stroke: #0E152E; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 @media (hover: hover) and (pointer: fine) {
+  .lab .v2b button.peel-hit { display: none; }
   .lab .v2b .listing:is(:hover, :focus-within) .peel { --s: 34px; }
-  .lab .v2b .listing .peel:is(:hover, :focus-visible) { --s: 76px; }
+  .lab .v2b .listing .peel:is(:hover, :has(:focus-visible)) { --s: var(--open); }
 }
-@media (hover: none), (pointer: coarse) {
+@media not all and (hover: hover) and (pointer: fine) {
+  .lab .v2b a.peel-hit { display: none; }
   .lab .v2b .peel { --s: 28px; }
-}
-.lab .v2b .back {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  background: #FFFFFF;
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(14, 21, 46, 0.08);
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.lab .v2b .listing:not(.flipped) .back { pointer-events: none; }
-.lab .v2b .back-map { flex: 1; min-height: 0; width: 100%; }
-.lab .v2b .back-text { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lab .v2b .back-text > span { display: flex; flex-direction: column; gap: 2px; }
-.lab .v2b .back-text strong { color: #0E152E; font-weight: 600; font-size: 17px; }
-.lab .v2b .back-text span span { color: #5E5A55; font-size: 14px; }
-.lab .v2b .back-text button {
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid #ECE6DD;
-  background: #fff; color: #0E152E; display: grid; place-items: center; cursor: pointer;
-}
-.lab .v2b svg .pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: v2b-pulse 2.4s ease-in-out infinite;
-}
-@keyframes v2b-pulse {
-  0% { transform: scale(1); opacity: 0.45; }
-  100% { transform: scale(3); opacity: 0; }
+  .lab .v2b .peel.open { --s: var(--open); }
+  /* 44px tap target while the corner is small. */
+  .lab .v2b .peel:not(.open) .peel-hit { clip-path: none; inset: auto 0 0 auto; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab .v2b .listing.flippable, .lab .v2b .listing.flipped { transform: none; transition: none; }
-  .lab .v2b .peel, .lab .v2b .peel-map svg { transition: none; }
-  .lab .v2b .listing .peel, .lab .v2b .listing:hover .peel, .lab .v2b .listing .peel:hover { --s: 28px; }
-  .lab .v2b .back { transform: none; opacity: 0; transition: opacity 200ms ease-in-out; }
-  .lab .v2b .listing.flipped .back { opacity: 1; }
-  .lab .v2b .listing.flipped > :not(.back) { opacity: 0; }
-  .lab .v2b svg .pulse { animation: none; opacity: 0; }
-}
-.lab .v2b .listing .back {
-  box-sizing: border-box;
-  margin: 0;
-  width: auto;
-  height: auto;
-  max-width: none;
-  inset: 0;
-}
-.lab .v2b .back-text > span { align-items: flex-start; text-align: left; }
-.lab .v2b .peel-map svg path { stroke-width: 0.6; }
-.lab .v2b .peel-map { background: #DDE4EA; }
-.lab .v2b .listing .back { align-items: stretch; }
-.lab .v2b .listing .back-text { width: 100%; justify-content: space-between; }
-.lab .v2b .listing .peel .peel-map svg {
-  width: 600px;
-  height: 712px;
-  max-width: none;
-  max-height: none;
+  .lab .v2b .peel { transition: none; }
 }
