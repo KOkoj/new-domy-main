@@ -1108,3 +1108,7 @@
 .lab .v2b .listing .photo {
   aspect-ratio: 4/5;
 }
+.lab .v2b .listing h3 {
+  font-weight: 500;
+  font-size: 17px;
+}
