@@ -1209,7 +1209,7 @@
   overflow: hidden;
   clip-path: polygon(calc(100% - var(--s)) 100%, 100% calc(100% - var(--s)), 100% 100%);
   border-bottom-right-radius: 18px;
-  background: #A3B6C3;
+  background: radial-gradient(circle at 74% 62%, #A9BBC7 0%, #A0B3C0 48%, #8FA5B4 100%);
 }
 /* Fixed under the paper: only the corner moves, never the map. */
 .lab .v2b .peel-land {
@@ -1231,32 +1231,43 @@
   position: absolute;
   left: var(--mx);
   top: var(--my);
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border: 2px solid #fff;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
   border-radius: 50%;
   background: #8E5636;
-  box-shadow: 0 1px 3px rgba(14, 21, 46, 0.5);
+}
+/* Static glow; the light core lifts the copper off the navy dots. */
+.lab .v2b .peel-marker::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 246, 238, 0.9) 36%, rgba(190, 128, 92, 0.38) 54%, rgba(142, 86, 54, 0) 100%);
 }
 .lab .v2b .peel-town {
   position: absolute;
   left: var(--mx);
   top: var(--my);
   width: max-content;
-  max-width: 96px;
-  text-wrap: balance;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 1px 2px rgba(14, 21, 46, 0.12), 0 2px 8px rgba(14, 21, 46, 0.1);
   color: #0E152E;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  line-height: 1.3;
-  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
   /* No clipped town name in the lifted corner. */
   opacity: clamp(0, (var(--t) - 0.5) * 2.5, 1);
 }
-.lab .v2b .peel-town.below { transform: translate(-50%, 8px); text-align: center; }
-.lab .v2b .peel-town.right { transform: translate(10px, -50%); max-width: 66px; }
-.lab .v2b .peel-town.left { transform: translate(calc(-100% - 10px), -50%); text-align: right; }
+.lab .v2b .peel-town.below { transform: translate(-50%, 12px); }
+.lab .v2b .peel-town.right { transform: translate(-36%, 12px); }
+.lab .v2b .peel-town.left { transform: translate(calc(-100% - 12px), -50%); }
 .lab .v2b .peel-flap {
   position: absolute;
   right: 0;
