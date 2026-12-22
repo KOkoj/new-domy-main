@@ -35,8 +35,8 @@ export function project([lat, lng]) {
     ((179.2 - (lat - 36.65) * K) / H) * 100,
   ];
 }
-// Keeps the town pill inside the revealed triangle: below the marker, shifted right near
-// the fold (north-west), and left of the marker near the card edge (south-east).
+// Keeps the town name inside the revealed triangle: beside the marker near the
+// fold (north-west) and near the card edge (south-east), below it elsewhere.
 function labelSide([, lng]) {
   return lng < 10 ? "right" : lng > 14 ? "left" : "below";
 }
