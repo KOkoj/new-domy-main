@@ -1112,3 +1112,10 @@
   font-weight: 500;
   font-size: 17px;
 }
+.lab .v2b .listing h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}

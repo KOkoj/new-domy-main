@@ -154,7 +154,7 @@ function Card({ p, variant, layout, cz, save }) {
           <Place p={p} />
           {save(p)}
         </div>
-        <h3>
+        <h3 title={p.title}>
           <Link href={href}>{p.title}</Link>
         </h3>
         <strong>{price(p, cz)}</strong>
