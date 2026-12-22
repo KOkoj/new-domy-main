@@ -111,9 +111,9 @@ function Peel({ p, href }) {
   return (
     <div className={"peel" + (open ? " open" : "")}>
       <ItalyMap p={p} />
-      <svg className="peel-flap" viewBox="0 0 100 100" aria-hidden="true">
+      <svg className="peel-flap" viewBox="0 0 260 187.2" aria-hidden="true">
         <defs>
-          <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="28" y1="28" x2="53" y2="53">
+          <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="132.2" y1="9.7" x2="176.6" y2="71.3">
             <stop offset="0" stopColor="#F3EEE5" />
             <stop offset=".3" stopColor="#FBF9F5" />
             <stop offset=".52" stopColor="#FFFFFF" />
@@ -124,7 +124,7 @@ function Peel({ p, href }) {
         </defs>
         <path
           fill={`url(#${id})`}
-          d="M0 100Q6 100 10 95L95 10Q100 6 100 0C86 13 60 23 37 27Q28 28 27 37C23 60 13 86 0 100Z"
+          d="M0 187.2Q15.6 187.2 30.1 174.9L251.1 15.8Q260 11.2 260 0C235.1 16 189 19.3 148.2 13.1Q132.2 9.7 122.2 31.9C92.8 88.6 45.3 152.7 0 187.2Z"
         />
       </svg>
       <Link className="peel-hit" href={href} aria-label={p.title + ", poloha na mapě"} />

@@ -1180,23 +1180,24 @@
 @media (hover: hover) and (pointer: fine) {
   .lab .v2b .cards { gap: 28px 8px; }
 }
-/* v2b: sticker-peel corner over a map. --s is the length of the peeled edge. */
-@property --s {
-  syntax: "<length>";
+/* v2b: sticker-peel corner over a map. --t is how far it is peeled: 0 flat, 1 fully open. */
+@property --t {
+  syntax: "<number>";
   inherits: true;
-  initial-value: 0px;
+  initial-value: 0;
 }
 .lab .v2b .peel {
-  --s: 0px;
-  --open: 200px;
+  --t: 0;
+  --s: calc(var(--t) * 100%);
   position: absolute;
   right: 0;
   bottom: 0;
-  width: var(--open);
-  height: var(--open);
+  width: min(72%, 320px);
+  /* Same frame as italy-map.svg and the flap viewBox. */
+  aspect-ratio: 260 / 187.2;
   z-index: 3;
   pointer-events: none;
-  transition: --s 350ms ease-in-out;
+  transition: --t 400ms ease-in-out;
 }
 .lab .v2b .peel-map {
   position: absolute;
@@ -1204,8 +1205,7 @@
   overflow: hidden;
   clip-path: polygon(calc(100% - var(--s)) 100%, 100% calc(100% - var(--s)), 100% 100%);
   border-bottom-right-radius: 18px;
-  background: #D5E0E7 url("./_components/italy-map.svg") no-repeat;
-  background-position: calc(var(--open) * 0.66 - var(--mx)) calc(var(--open) * 0.66 - var(--my));
+  background: #D5E0E7 url("./_components/italy-map.svg") 0 0 / 100% 100% no-repeat;
 }
 /* Shade the curl casts on the map; follows the fold line. */
 .lab .v2b .peel-map::after {
@@ -1215,12 +1215,12 @@
   bottom: 0;
   width: var(--s);
   height: var(--s);
-  background: linear-gradient(135deg, rgba(14, 21, 46, 0.34) 50%, rgba(14, 21, 46, 0.1) 58%, transparent 68%);
+  background: linear-gradient(to bottom right, rgba(14, 21, 46, 0.34) 50%, rgba(14, 21, 46, 0.1) 56%, transparent 63%);
 }
 .lab .v2b .peel-marker {
   position: absolute;
-  left: 66%;
-  top: 66%;
+  left: var(--mx);
+  top: var(--my);
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
@@ -1231,16 +1231,20 @@
 }
 .lab .v2b .peel-town {
   position: absolute;
-  left: 66%;
-  top: calc(66% + 9px);
-  transform: translateX(-50%);
-  white-space: nowrap;
+  left: var(--mx);
+  top: var(--my);
+  width: max-content;
+  max-width: 96px;
+  text-wrap: balance;
   color: #0E152E;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.3;
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
 }
+.lab .v2b .peel-town.below { transform: translate(-50%, 8px); text-align: center; }
+.lab .v2b .peel-town.right { transform: translate(10px, -50%); max-width: 66px; }
+.lab .v2b .peel-town.left { transform: translate(calc(-100% - 10px), -50%); text-align: right; }
 .lab .v2b .peel-flap {
   position: absolute;
   right: 0;
@@ -1249,7 +1253,7 @@
   height: var(--s);
   max-width: none;
   overflow: visible;
-  filter: drop-shadow(0 calc(var(--s) * 0.02) calc(var(--s) * 0.035) rgba(14, 21, 46, 0.28));
+  filter: drop-shadow(0 calc(var(--t) * 5px) calc(var(--t) * 9px) rgba(14, 21, 46, 0.28));
 }
 .lab .v2b .peel-hit {
   position: absolute;
@@ -1262,7 +1266,7 @@
   /* Matches the revealed map plus the flap. */
   clip-path: polygon(
     calc(100% - var(--s)) 100%,
-    calc(100% - var(--s) * 0.72) calc(100% - var(--s) * 0.72),
+    calc(100% - var(--s) * 0.49) calc(100% - var(--s) * 0.95),
     100% calc(100% - var(--s)),
     100% 100%
   );
@@ -1270,13 +1274,13 @@
 .lab .v2b .peel:has(.peel-hit:focus-visible) .peel-flap path { stroke: #0E152E; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 @media (hover: hover) and (pointer: fine) {
   .lab .v2b button.peel-hit { display: none; }
-  .lab .v2b .listing:is(:hover, :focus-within) .peel { --s: 34px; }
-  .lab .v2b .listing .peel:is(:hover, :has(:focus-visible)) { --s: var(--open); }
+  .lab .v2b .listing:is(:hover, :focus-within) .peel { --t: 0.15; }
+  .lab .v2b .listing .peel:is(:hover, :has(:focus-visible)) { --t: 1; }
 }
 @media not all and (hover: hover) and (pointer: fine) {
   .lab .v2b a.peel-hit { display: none; }
-  .lab .v2b .peel { --s: 28px; }
-  .lab .v2b .peel.open { --s: var(--open); }
+  .lab .v2b .peel { --t: 0.13; }
+  .lab .v2b .peel.open { --t: 1; }
   /* 44px tap target while the corner is small. */
   .lab .v2b .peel:not(.open) .peel-hit { clip-path: none; inset: auto 0 0 auto; width: 44px; height: 44px; }
 }
