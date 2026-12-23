@@ -39,6 +39,8 @@ export default function PropertySlider({ language = 'en', initialProperties = []
     dragFree: !home,
     containScroll: 'trimSnaps',
     slidesToScroll: 1,
+    // Leave multi-photo touch gestures to the native scroll-snap strip.
+    watchDrag: (_, event) => event.type !== 'touchstart' || !event.target.closest('[data-swipe="true"]'),
   })
 
   const [canPrev, setCanPrev] = useState(false)
@@ -116,7 +118,7 @@ export default function PropertySlider({ language = 'en', initialProperties = []
           style={home ? { '--d': '90ms' } : { overflow: 'clip', overflowClipMargin: '40px' }}
           className={home ? '-my-4 overflow-hidden py-4' : '-m-[40px] p-[40px]'}
         >
-          <div className="flex gap-5">
+          <div data-property-slider className="flex gap-5">
             {properties.map((property) => (
               <div
                 key={property.id}
@@ -124,7 +126,7 @@ export default function PropertySlider({ language = 'en', initialProperties = []
                   ? 'min-w-0 flex-[0_0_100%] sm:flex-[0_0_calc((100%-1.25rem)/2)] lg:flex-[0_0_calc((100%-2.5rem)/3)]'
                   : 'min-w-0 flex-[0_0_280px] sm:flex-[0_0_300px] lg:flex-[0_0_320px]'}
               >
-                <PropertyPreviewCard property={property} language={language} currency={currency} swipe={false} />
+                <PropertyPreviewCard property={property} language={language} currency={currency} />
               </div>
             ))}
           </div>

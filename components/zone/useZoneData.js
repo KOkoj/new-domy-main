@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { getUserRealName, loadSiteAuthUser } from '@/lib/siteAuthUser'
 import { PROPERTY_TYPE_LABELS } from '@/lib/propertyDisplay'
@@ -79,6 +79,9 @@ let lastZoneData = null
 
 export function useZoneData() {
   const [state, setState] = useState(() => lastZoneData || EMPTY)
+  // Local changes made while the background refresh is still running; its
+  // response may predate them, so they win over it.
+  const localPatch = useRef({})
 
   useEffect(() => {
     let cancelled = false
@@ -113,7 +116,7 @@ export function useZoneData() {
       if (cancelled) return
       const fullName = user ? pickFullName(user, profile) : ''
       const next = user
-        ? { loading: false, user, firstName: pickFirstName(fullName), fullName, savedHouses, savedSearch, hasPurchases }
+        ? { loading: false, user, firstName: pickFirstName(fullName), fullName, savedHouses, savedSearch, hasPurchases, ...localPatch.current }
         : { ...EMPTY, loading: false }
       lastZoneData = user ? next : null
       setState(next)
@@ -126,9 +129,12 @@ export function useZoneData() {
 
   // Local update after a save on a zone page (Nastavit hledání, jméno), so the
   // sidebar and greeting change at once without another round trip.
+  // Accepts a patch or a function of the current state, like setState.
   const update = useCallback((patch) => {
     setState((previous) => {
-      const next = { ...previous, ...patch }
+      const changes = typeof patch === 'function' ? patch(previous) : patch
+      localPatch.current = { ...localPatch.current, ...changes }
+      const next = { ...previous, ...changes }
       if (next.user) lastZoneData = next
       return next
     })

@@ -103,7 +103,7 @@ function PhotoStrip({ photos, alt, href, labels, swipe, children }) {
   return (
     <div
       className="dvi-card-photo"
-      data-swipe={swipe}
+      data-swipe={swipe && total > 1}
       data-testid="property-image-container"
       onPointerEnter={mountNeighbours}
       onTouchStart={mountNeighbours}

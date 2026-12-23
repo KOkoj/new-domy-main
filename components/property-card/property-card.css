@@ -54,8 +54,9 @@
   touch-action: pan-x pan-y;
   scrollbar-width: none;
 }
-/* Inside a carousel a swipe belongs to the carousel, not to the photos. */
+/* Leave horizontal gestures to the parent when the strip cannot swipe. */
 .dvi-card [data-swipe="false"] .dvi-card-strip {
+  touch-action: pan-y;
   overflow-x: hidden;
 }
 .dvi-card .dvi-card-strip::-webkit-scrollbar {
@@ -391,7 +392,7 @@
     box-shadow: 0 10px 30px rgba(14, 21, 46, 0.08);
   }
   /* The carousel viewport would cut the shadow off with a hard edge. */
-  .dvi-card:has([data-swipe="false"]):hover { box-shadow: none; }
+  [data-property-slider] .dvi-card:hover { box-shadow: none; }
   .dvi-card:hover h3 a { color: #8E5636; }
   .dvi-card:hover .dvi-card-strip img { transform: scale(1.03); }
 
@@ -418,7 +419,8 @@
 /* ---- Touch ---- */
 @media not all and (hover: hover) and (pointer: fine) {
   .dvi-card .dvi-card-arrow { display: none; }
-  /* No dots where the photos cannot be swiped. */
+  /* Keep slider cards free of dots on touch. */
+  [data-property-slider] .dvi-card .dvi-card-dots,
   .dvi-card [data-swipe="false"] .dvi-card-dots { display: none; }
 
   .dvi-card a.dvi-card-hit { display: none; }
