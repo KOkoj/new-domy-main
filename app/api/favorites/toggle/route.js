@@ -20,6 +20,9 @@ export async function POST(request) {
   // action 'add' never removes: used when saving favorites picked before
   // sign-in, so a repeated or concurrent flush cannot toggle one off.
   const addOnly = action === 'add'
+  // action 'remove' never adds: a favorite already removed in another tab must
+  // not come back.
+  const removeOnly = action === 'remove'
   if (!listingId) {
     return applyCookies(NextResponse.json({ error: 'listingId is required' }, { status: 400 }))
   }
@@ -52,6 +55,10 @@ export async function POST(request) {
       return applyCookies(NextResponse.json({ error: error.message }, { status: 500 }))
     }
 
+    return applyCookies(NextResponse.json({ favorited: false }))
+  }
+
+  if (removeOnly) {
     return applyCookies(NextResponse.json({ favorited: false }))
   }
 

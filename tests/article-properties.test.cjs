@@ -99,5 +99,7 @@ test('extracted preview card keeps the original working property URL resolver', 
   assert.equal(href({ slug: 'actual-slug' }), '/properties/actual-slug')
   assert.equal(href({ _id: 'actual-id' }), '/properties/actual-id')
   assert.equal(href({}), '/properties')
-  assert.match(read('components/PropertySlider.jsx'), /PropertyPreviewCard, \{ getPropertyHref \}/)
+  // The slider's own SlideCard was replaced by the shared card, which resolves the URL itself.
+  assert.match(source, /href=\{getPropertyHref\(property\)\}/)
+  assert.doesNotMatch(read('components/PropertySlider.jsx'), /SlideCard/)
 })

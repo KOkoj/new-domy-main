@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import PropertyImage from '@/components/PropertyImage'
+import PropertyCardV2b from '@/components/property-card/PropertyCardV2b'
 import { getPropertyImage } from '@/lib/getPropertyImage'
 import { resolvePropertyId } from '@/lib/propertyAliases'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -112,7 +113,8 @@ export default function FavoritesManagement() {
                 locationI18n: mapped.regionI18n,
                 image: mapped.image,
                 slug: { current: mapped.slug },
-                featured: mapped.featured
+                featured: mapped.featured,
+                card: mapped
               }
             })
           }
@@ -222,24 +224,69 @@ export default function FavoritesManagement() {
     return formatPriceUtil(price, currency, language)
   }
 
+  const shareProperty = async (property) => {
+    const url = `${window.location.origin}/properties/${property.slug?.current || property._id}`
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: localizedField(property.titleI18n || property.title, language, 'Property'), url })
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          await navigator.clipboard.writeText(url)
+        }
+      }
+    } else {
+      await navigator.clipboard.writeText(url)
+    }
+  }
+
+  // A plain function, not a nested component: a nested one would remount on every
+  // selection and reset the photo the visitor swiped to.
+  const renderGridCard = (favorite) => {
+    const { property } = favorite
+    const selected = selectedProperties.has(property._id)
+
+    return (
+      <div key={favorite.id} className="flex min-w-0 flex-col">
+        <div className="flex-1">
+          <PropertyCardV2b
+            property={property.card}
+            href={`/properties/${property.slug?.current || property._id}`}
+            language={language}
+            currency={currency}
+            onFavorite={() => removeFavorite(favorite.id, property._id)}
+            isFavorited
+            isHighlighted={selected}
+          />
+        </div>
+        <div className="mt-3 flex items-center gap-2 px-2 text-xs text-gray-500">
+          <span className="mr-auto flex items-center">
+            <Calendar className="h-3 w-3 mr-1" />
+            Saved: {new Date(favorite.createdAt).toLocaleDateString()}
+          </span>
+          <Button
+            variant={selected ? 'default' : 'outline'}
+            size="sm"
+            aria-label="Compare"
+            aria-pressed={selected}
+            onClick={() => toggleSelection(property._id)}
+          >
+            <GitCompare className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="sm" aria-label="Share" onClick={() => shareProperty(property)}>
+            <Share2 className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="sm" aria-label="Remove" onClick={() => removeFavorite(favorite.id, property._id)}>
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  // List view row. Also used in the grid for a favorite whose listing no longer exists.
   const PropertyCard = ({ favorite, isGrid = true }) => {
     const { property } = favorite
 
-    const handleShare = async () => {
-      const url = `${window.location.origin}/properties/${property.slug?.current || property._id}`
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: localizedField(property.titleI18n || property.title, language, 'Property'), url })
-        } catch (err) {
-          if (err.name !== 'AbortError') {
-            await navigator.clipboard.writeText(url)
-          }
-        }
-      } else {
-        await navigator.clipboard.writeText(url)
-      }
-    }
-    
     return (
       <Card className={`hover:shadow-lg transition-all duration-300 ${selectedProperties.has(property._id) ? 'ring-2 ring-blue-500' : ''}`}>
         <div className={`${isGrid ? 'block' : 'flex flex-col sm:flex-row'}`}>
@@ -321,7 +368,7 @@ export default function FavoritesManagement() {
               <Button variant="outline" size="sm" onClick={() => removeFavorite(favorite.id, property._id)}>
                 <Trash2 className="h-4 w-4" />
               </Button>
-              <Button variant="outline" size="sm" onClick={handleShare}>
+              <Button variant="outline" size="sm" onClick={() => shareProperty(property)}>
                 <Share2 className="h-4 w-4" />
               </Button>
             </div>
@@ -435,7 +482,7 @@ export default function FavoritesManagement() {
           ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
           : 'space-y-4'
         }>
-          {filteredFavorites.map((favorite) => (
+          {filteredFavorites.map((favorite) => viewMode === 'grid' && favorite.property.card ? renderGridCard(favorite) : (
             <PropertyCard 
               key={favorite.id} 
               favorite={favorite} 

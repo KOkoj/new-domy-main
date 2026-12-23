@@ -1,5 +1,6 @@
 import { Manrope, Sora } from 'next/font/google'
 import './globals.css'
+import { ItalyLand } from '@/components/property-card/ItalyMap'
 import ScrollToTop from '@/components/ScrollToTop'
 import NavigationProgress from '@/components/NavigationProgress'
 import { PUBLIC_SITE_STANDBY } from '@/lib/featureFlags'
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body className="antialiased overflow-x-hidden">
+        <ItalyLand />
         <NavigationProgress />
         {children}
         <ScrollToTop />

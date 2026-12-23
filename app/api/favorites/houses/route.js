@@ -37,12 +37,19 @@ export async function GET() {
   const houseById = await resolveZoneHouses(rows.map((row) => row.listing_id))
 
   const houses = []
-  const seen = new Set()
+  const seen = new Map()
   for (const row of rows) {
     const house = houseById.get(row.listing_id)
-    if (!house || seen.has(house.id)) continue
-    seen.add(house.id)
-    houses.push({ ...house, savedAt: row.created_at })
+    if (!house) continue
+    // One house can be saved under several ids (slug, alias of a duplicate);
+    // removing it has to delete every one of those rows.
+    if (seen.has(house.id)) {
+      seen.get(house.id).listingIds.push(row.listing_id)
+      continue
+    }
+    const saved = { ...house, savedAt: row.created_at, listingIds: [row.listing_id] }
+    seen.set(house.id, saved)
+    houses.push(saved)
   }
 
   return applyCookies(NextResponse.json(houses, { headers: { 'Cache-Control': 'no-store' } }))
