@@ -8,7 +8,7 @@
   --focus: var(--peach);
   /* Surface of the dropdowns and the mobile menu. */
   --surface: #17203f;
-  --surface-hover: rgba(248, 192, 138, 0.09);
+  --surface-hover: rgba(255, 255, 255, 0.09);
   --surface-shadow: 0 18px 48px rgba(8, 12, 28, 0.45);
   /* Shared with the video widget, so the CTA and the circle line up with it. */
   --widget-w: 108px;
@@ -45,6 +45,9 @@
   --hero-photo-position: 66% center;
   /* Reach of the navy glow under the headline, from the bottom-left corner. */
   --ground: 78% 85%;
+  /* Where the house sits on screen, and the size of the clear spot around it. */
+  --house: 60% 40%;
+  --spot: 60% 42%;
   position: absolute;
   inset: 0;
   background: var(--navy);
@@ -81,6 +84,16 @@
   inset: 0;
   z-index: 10;
   background:
+    /* Everything darker except the house: a clear spot around it that fades into a navy dim. */
+    radial-gradient(
+      ellipse var(--spot) at var(--house),
+      rgba(14, 21, 46, 0) 0%,
+      rgba(14, 21, 46, 0) 38%,
+      rgba(14, 21, 46, 0.08) 52%,
+      rgba(14, 21, 46, 0.2) 66%,
+      rgba(14, 21, 46, 0.38) 82%,
+      rgba(14, 21, 46, 0.48) 100%
+    ),
     radial-gradient(
       ellipse var(--ground) at 0% 100%,
       rgba(14, 21, 46, 0.7) 0%,
@@ -149,7 +162,7 @@
   margin-left: auto;
   /* Optical: the icons at the end carry their own inner space. */
   margin-right: -12px;
-  color: #f8c08a;
+  color: #fff;
 }
 
 .nav { display: none; }
@@ -162,7 +175,7 @@
   min-height: 44px;
   padding: 0 12px;
   background: transparent;
-  color: rgba(248, 192, 138, 0.92);
+  color: rgba(255, 255, 255, 0.92);
   font-size: var(--nav-size);
   font-weight: 400;
   text-decoration: underline 1px transparent;
@@ -170,8 +183,8 @@
   transition: color 250ms ease-in-out, text-decoration-color 250ms ease-in-out;
 }
 .hero .nav > a:hover, .hero .nav > div > button:is(:hover, [aria-expanded='true']), .hero .quiet button[aria-haspopup]:is(:hover, [aria-expanded='true']) {
-  color: #f8c08a;
-  text-decoration-color: rgba(248, 192, 138, 0.7);
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.7);
 }
 .hero .bar :is(.nav, .quiet) button[aria-haspopup] svg { width: 14px; height: 14px; stroke-width: 1.75; opacity: 0.75; }
 
@@ -183,13 +196,13 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: rgba(248, 192, 138, 0.92);
+  color: rgba(255, 255, 255, 0.92);
   transition: color 250ms ease-in-out, background-color 250ms ease-in-out;
 }
 .iconButton svg { width: 20px; height: 20px; stroke-width: 1.6; }
-.hero .iconButton[aria-expanded='true'] { background: rgba(248, 192, 138, 0.1); color: #f8c08a; }
+.hero .iconButton[aria-expanded='true'] { background: rgba(255, 255, 255, 0.1); color: #fff; }
 @media (hover: hover) {
-  .hero .iconButton:hover { background: rgba(248, 192, 138, 0.1); color: #f8c08a; }
+  .hero .iconButton:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 }
 
 /* Secondary on purpose: an outline, so it never competes with the main CTA. */
@@ -201,8 +214,8 @@
   margin-left: 10px;
   padding: 0 20px;
   border-radius: 99px;
-  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.36);
-  color: #f8c08a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  color: #fff;
   font-size: var(--nav-size, 16px);
   font-weight: 400;
   /* Same as the links beside it, so all of them share one baseline. */
@@ -210,12 +223,12 @@
   white-space: nowrap;
   transition: background-color 250ms ease-in-out, box-shadow 250ms ease-in-out;
 }
-.hero .consult:hover { background: rgba(248, 192, 138, 0.1); box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.7); }
+.hero .consult:hover { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
 
 /* Dropdowns and the mobile menu share one navy surface. */
 .bar :is(.nav > div, .quiet) > div { padding-top: 8px; }
 .hero .bar :is([role='menu'], [role='listbox']) { border-radius: 16px; background: var(--surface); box-shadow: var(--surface-shadow); }
-.hero .bar :is([role='menuitem'], [role='option']) { color: #f8c08a; font-size: var(--nav-size); transition: background-color 250ms ease-in-out; }
+.hero .bar :is([role='menuitem'], [role='option']) { color: #fff; font-size: var(--nav-size); transition: background-color 250ms ease-in-out; }
 .hero .bar :is([role='menuitem'], [role='option']):is(:hover, [aria-current='page'], [aria-selected='true']) { background: var(--surface-hover); box-shadow: none; }
 
 /* An open menu stays above the expanded video. */
@@ -242,7 +255,7 @@
   display: block;
   width: 100%;
   padding: 11px 14px;
-  color: #f8c08a;
+  color: #fff;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
@@ -251,8 +264,8 @@
 }
 .menuLink:hover, .menuLink[aria-current='page'] { background: var(--surface-hover); }
 .menu .consult { display: flex; flex-shrink: 0; min-height: 52px; margin: 8px 4px 4px; }
-.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(248, 192, 138, 0.14); }
-.hero .menuSocial a { background: transparent; color: #f8c08a; }
+.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.hero .menuSocial a { background: transparent; color: #fff; }
 .hero .menuSocial a:hover { background: var(--surface-hover); }
 
 /* Copy */
@@ -495,7 +508,7 @@
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
-  .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
+  .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; --house: 70% 40%; --spot: 42% 48%; }
   /* Two columns: headline and paragraph on the left, the two buttons stacked on the right, then the video. */
   .copy { --cta-col: clamp(250px, 17.5vw, 340px); --col-gap: clamp(32px, 3vw, 56px); }
   /* Text, buttons and video share one row with equal gaps: the row runs up to the video's left edge. */
