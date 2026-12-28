@@ -324,7 +324,7 @@
 .hero .cta {
   --focus: #fff;
   /* Width of the longest label in em, so on phones it always fits on one line. */
-  --label-em: 8.95;
+  --label-em: 9.6;
   /* The disc keeps the same distance from three edges, so it is concentric with the end of the pill. */
   --disc-inset: calc(var(--cta-h) * 0.11);
   display: inline-flex;
@@ -338,8 +338,8 @@
   white-space: nowrap;
   transition: background-color 250ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
 }
-.cta[data-language='it'] { --label-em: 11.45; }
-.cta[data-language='en'] { --label-em: 9.95; }
+.cta[data-language='it'] { --label-em: 8.95; }
+.cta[data-language='en'] { --label-em: 8.95; }
 .ctaText { display: block; }
 .ctaLabel { display: block; font-weight: 700; line-height: 1.2; letter-spacing: -0.012em; }
 .ctaNote { display: block; font-weight: 500; line-height: 1.35; }
@@ -357,6 +357,26 @@
 .hero .cta:hover { background: var(--peach-hover); }
 .hero .cta:hover .ctaArrow svg { transform: translateX(3px); }
 .hero .cta:active { background: var(--peach-logo); }
+
+/* Second hero action: outlined, so the filled pill stays the main path (to the listings). */
+.ctaWrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.hero .ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 99px;
+  background: rgba(14, 21, 46, 0.25);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: background-color 250ms ease-in-out, border-color 250ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
+}
+.hero .ctaSecondary:hover { background: rgba(14, 21, 46, 0.5); border-color: #fff; }
+.card:has([data-testid='hero-video-widget'][data-expanded='true']) .ctaSecondary { opacity: 0; visibility: hidden; }
 
 /* Secondary link: navy glass inside the same hairline ring as the video. Below 1024px there is no room for it beside the main CTA. */
 .hero .circle {
@@ -484,6 +504,8 @@
     bottom: var(--pad);
   }
   .hero .cta { margin-top: 0; }
+  .ctaWrap { flex-direction: column; align-items: flex-end; gap: 12px; }
+  .hero .ctaSecondary { min-height: calc(var(--cta-h) * 0.7); font-size: clamp(15px, 1.1vw, 18px); padding: 0 clamp(20px, 1.8vw, 30px); }
   .ctaLabel { font-size: clamp(20px, 1.8vw, 32px); }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
   .hero .circle { display: flex; bottom: calc(var(--pad) + var(--cta-h) + var(--gap)); }

@@ -896,17 +896,6 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               <HeroTitle language={language} />
               <HeroCta language={language} />
             </div>
-
-            <Link
-              href="/properties"
-              className={`${heroStyles.circle} ${heroStyles.enter}`}
-              style={{ '--d': '200ms' }}
-              data-testid="hero-properties-link"
-            >
-              <span>{heroCopy.circle[0]}</span>{' '}
-              <span>{heroCopy.circle[1]}</span>
-              <ArrowRight strokeWidth={2} aria-hidden="true" />
-            </Link>
           </div>
           <HeroVideoWidget language={language} />
         </div>

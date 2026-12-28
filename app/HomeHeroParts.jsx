@@ -14,9 +14,9 @@ const HERO_TITLE = {
 }
 
 const HERO_CTA = {
-  cs: { label: 'Najdeme vám dům', note: 'První konzultace zdarma' },
-  it: { label: 'Troviamo la vostra casa', note: 'Prima consulenza gratuita' },
-  en: { label: 'We’ll find your home', note: 'Free first consultation' },
+  cs: { label: 'Prohlédnout domy', note: 'Nabídka z celé Itálie', second: 'Konzultace zdarma' },
+  it: { label: 'Vedi le case', note: 'Immobili in tutta Italia', second: 'Consulenza gratuita' },
+  en: { label: 'Browse homes', note: 'Properties across Italy', second: 'Free consultation' },
 }
 
 const HERO_IMAGES = [
@@ -70,7 +70,8 @@ export function HeroCta({ language }) {
   return (
     // The wrapper carries the entrance animation, which would otherwise override the CTA's own transitions.
     <div className={`${heroStyles.enter} ${heroStyles.ctaWrap}`} style={{ '--d': '120ms' }}>
-      <Link href="/contact" className={heroStyles.cta} data-language={language} data-testid="hero-cta">
+      <Link href="/contact" className={heroStyles.ctaSecondary} data-testid="hero-cta-secondary">{copy.second}</Link>
+      <Link href="/properties" className={heroStyles.cta} data-language={language} data-testid="hero-cta">
         <span className={heroStyles.ctaText}>
           <span className={heroStyles.ctaLabel}>{copy.label}</span>{' '}
           <span className={heroStyles.ctaNote}>{copy.note}</span>
