@@ -62,7 +62,7 @@ export function HeroTitle({ language }) {
 export function HeroCta({ language }) {
   return (
     // The wrapper carries the entrance animation, which would otherwise override the hover lift.
-    <div className={heroStyles.enter} style={{ '--d': '120ms' }}>
+    <div className={`${heroStyles.enter} ${heroStyles.ctaWrap}`} style={{ '--d': '120ms' }}>
       <Link href="/contact" className={heroStyles.cta} data-testid="hero-cta">
         {HERO_CTA[language] || HERO_CTA.cs}
         <ArrowRight strokeWidth={2} aria-hidden="true" />

@@ -330,6 +330,30 @@
   }
 }
 
+/* Desktop: the main CTA leaves the left column and sits in the bottom-right corner,
+   its bottom level with the bottom of the last headline line. */
+@media (min-width: 1024px) {
+  .ctaWrap { position: absolute; right: var(--pad); bottom: var(--pad); z-index: 1; }
+  .hero .ctaWrap .cta { margin-top: 0; }
+  /* Homepage below 1140px: the contact card leaves no room beside the headline, so the CTA stays under it. */
+  .hero:not(.standalone) .ctaWrap { position: static; }
+  .hero:not(.standalone) .ctaWrap .cta { margin-top: 36px; }
+}
+
+/* Homepage from 1140px: the CTA sits left of the contact card, the circle moves above it. */
+@media (min-width: 1140px) {
+  .hero:not(.standalone) .ctaWrap {
+    position: absolute;
+    right: calc(308px + clamp(20px, 2vw, 32px));
+  }
+  .hero:not(.standalone) .ctaWrap .cta { margin-top: 0; }
+  .hero:not(.standalone) .circle {
+    position: absolute;
+    right: calc(308px + clamp(20px, 2vw, 32px));
+    bottom: calc(var(--pad) + 56px + clamp(16px, 1.6vw, 24px));
+  }
+}
+
 @media (min-width: 1280px) {
   .nav { display: flex; align-items: center; gap: 2px; margin-inline: auto; }
   .actions { margin-left: 0; }
