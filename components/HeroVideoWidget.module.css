@@ -15,7 +15,7 @@
   height: calc(var(--vw) * 16 / 9);
   padding: var(--ring-gap);
   border-radius: var(--r);
-  color: #fff;
+  color: #f8c08a;
   font-family: var(--font-manrope), sans-serif;
   box-shadow: inset 0 0 0 1px var(--ring), 0 28px 80px rgba(8, 12, 28, 0);
   transition:
@@ -71,7 +71,7 @@
   padding: 0 0 calc(var(--ring-gap) + 12px);
   border: 0;
   background: transparent;
-  color: #fff;
+  color: #f8c08a;
   cursor: pointer;
 }
 .play {
@@ -85,7 +85,7 @@
   margin: -21px 0 0 -21px;
   border-radius: 50%;
   background: rgba(14, 21, 46, 0.46);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.8);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
@@ -105,7 +105,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(248, 192, 138, 0.88);
   cursor: pointer;
   transition: color 250ms ease-in-out;
 }
@@ -119,12 +119,12 @@
   transition: opacity 250ms ease-in-out;
 }
 .closeSmall svg { position: relative; width: 16px; height: 16px; }
-.closeSmall:is(:hover, :focus-visible) { color: #fff; }
+.closeSmall:is(:hover, :focus-visible) { color: #f8c08a; }
 .closeSmall:is(:hover, :focus-visible)::before { opacity: 1; }
 
 @media (hover: hover) {
-  .widget:not(.expanded):hover { box-shadow: inset 0 0 0 1px #fff, 0 28px 80px rgba(8, 12, 28, 0); }
-  .openArea:hover .play { background: #fff; color: #0e152e; }
+  .widget:not(.expanded):hover { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
+  .openArea:hover .play { background: #f8c08a; color: #0e152e; }
   .widget:not(.expanded):hover .video { transform: scale(1.04); }
 }
 
@@ -136,7 +136,7 @@
   z-index: 60;
   width: min(calc(100vw - 24px), calc((100dvh - 24px) * 9 / 16));
   height: min(calc(100dvh - 24px), calc((100vw - 24px) * 16 / 9));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0), 0 28px 80px rgba(8, 12, 28, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0), 0 28px 80px rgba(8, 12, 28, 0.55);
 }
 .expanded .video { filter: saturate(0.85); }
 .expanded .clip::after { opacity: 0; }
@@ -166,7 +166,7 @@
   padding: 0;
   border: 0;
   background: rgba(14, 21, 46, 0.46);
-  color: #fff;
+  color: #f8c08a;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   cursor: pointer;
