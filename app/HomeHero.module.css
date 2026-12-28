@@ -496,23 +496,31 @@
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
-  .title {
-    /* Leaves room for the circle and the video widget, which reach up to the first line. */
-    --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap));
+  /* Two columns: headline and paragraph on the left, the two buttons stacked on the right, then the video. */
+  .copy { --cta-col: clamp(220px, 15vw, 270px); --col-gap: clamp(32px, 3vw, 56px); }
+  .copy > div { display: grid; grid-template-columns: auto var(--cta-col); column-gap: var(--col-gap); align-items: end; }
+  .title, .titleSupport { grid-column: 1; }
+  .title, .titleSupport {
+    --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap) - var(--cta-col) - var(--col-gap));
     --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
+  /* The paragraph's longer line is as wide as the headline: --support-em is that line's width in em. */
+  .titleSupport { --lead-em: 5; --support-em: 27.1; }
+  .titleSupport[data-language='it'] { --lead-em: 5.85; --support-em: 28.6; }
+  .titleSupport[data-language='en'] { --lead-em: 6.65; --support-em: 31.6; }
   .hero .circle {
     position: absolute;
     right: calc(var(--pad) + var(--widget-w) + var(--gap));
     bottom: var(--pad);
   }
-  /* Both actions sit in the left column under the paragraph; the video keeps its corner to itself. */
-  .ctaWrap { margin-top: clamp(20px, 1.8vw, 28px); }
+  .ctaWrap { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
   .hero .cta { margin-top: 0; }
-  .ctaWrap { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; gap: 16px; }
-  .ctaWrap > a { width: auto; }
+  .ctaWrap { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+  .ctaWrap > a { width: 100%; min-width: 0; box-sizing: border-box; }
+  .hero .cta { gap: 12px; }
   .ctaLabel, .hero .ctaSecondary { font-size: clamp(15px, 1.1vw, 18px); }
-  .titleSupport { font-size: clamp(19px, 1.45vw, 25px); }
+  .titleSupport { max-width: none; font-size: calc(var(--lead) * var(--lead-em) / var(--support-em)); }
+  .supportLine { display: block; white-space: nowrap; }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
   .hero .circle { display: flex; bottom: calc(var(--pad) + var(--cta-h) + var(--gap)); }
 }
