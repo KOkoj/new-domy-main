@@ -70,7 +70,6 @@ export function HeroCta({ language }) {
   return (
     // The wrapper carries the entrance animation, which would otherwise override the CTA's own transitions.
     <div className={`${heroStyles.enter} ${heroStyles.ctaWrap}`} style={{ '--d': '120ms' }}>
-      <Link href="/contact" className={heroStyles.ctaSecondary} data-testid="hero-cta-secondary">{copy.second}</Link>
       <Link href="/properties" className={heroStyles.cta} data-language={language} data-testid="hero-cta">
         <span className={heroStyles.ctaText}>
           <span className={heroStyles.ctaLabel}>{copy.label}</span>{' '}
@@ -78,6 +77,7 @@ export function HeroCta({ language }) {
         </span>
         <span className={heroStyles.ctaArrow}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
       </Link>
+      <Link href="/contact" className={heroStyles.ctaSecondary} data-testid="hero-cta-secondary">{copy.second}</Link>
     </div>
   )
 }

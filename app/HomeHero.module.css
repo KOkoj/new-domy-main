@@ -495,16 +495,18 @@
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
   .title {
     /* Leaves room for the circle and the video widget, which reach up to the first line. */
-    --room: calc(100vw - 2 * var(--pad) - var(--circle) - var(--widget-w) - 2 * var(--gap));
-    --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
+    --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap));
+    --lead: min(var(--room) / var(--lead-em), 7.6vw, 15vh, 168px);
   }
-  .ctaWrap, .hero .circle {
+  .hero .circle {
     position: absolute;
     right: calc(var(--pad) + var(--widget-w) + var(--gap));
     bottom: var(--pad);
   }
+  /* Both actions sit in the left column under the paragraph; the video keeps its corner to itself. */
+  .ctaWrap { margin-top: clamp(24px, 2.2vw, 36px); }
   .hero .cta { margin-top: 0; }
-  .ctaWrap { flex-direction: column; align-items: flex-end; gap: 12px; }
+  .ctaWrap { flex-direction: row; align-items: center; gap: 16px; }
   .hero .ctaSecondary { min-height: calc(var(--cta-h) * 0.7); font-size: clamp(15px, 1.1vw, 18px); padding: 0 clamp(20px, 1.8vw, 30px); }
   .ctaLabel { font-size: clamp(20px, 1.8vw, 32px); }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
