@@ -498,10 +498,17 @@
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
   /* Two columns: headline and paragraph on the left, the two buttons stacked on the right, then the video. */
   .copy { --cta-col: clamp(220px, 15vw, 270px); --col-gap: clamp(32px, 3vw, 56px); }
-  .copy > div { display: grid; grid-template-columns: auto var(--cta-col); column-gap: var(--col-gap); align-items: end; }
+  /* Text, buttons and video share one row with equal gaps: the row runs up to the video's left edge. */
+  .copy > div {
+    display: grid;
+    width: calc(100vw - 2 * var(--pad) - var(--widget-w));
+    grid-template-columns: auto minmax(var(--col-gap), 1fr) var(--cta-col) minmax(var(--col-gap), 1fr);
+    column-gap: 0;
+    align-items: end;
+  }
   .title, .titleSupport { grid-column: 1; }
   .title, .titleSupport {
-    --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap) - var(--cta-col) - var(--col-gap));
+    --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap) - var(--cta-col) - 2 * var(--col-gap));
     --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
   /* The paragraph's longer line is as wide as the headline: --support-em is that line's width in em. */
@@ -513,7 +520,7 @@
     right: calc(var(--pad) + var(--widget-w) + var(--gap));
     bottom: var(--pad);
   }
-  .ctaWrap { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; }
+  .ctaWrap { grid-column: 3; grid-row: 1 / span 2; align-self: end; margin: 0; }
   .hero .cta { margin-top: 0; }
   .ctaWrap { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
   .ctaWrap > a { width: 100%; min-width: 0; box-sizing: border-box; }
