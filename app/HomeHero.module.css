@@ -1,7 +1,7 @@
 /* Homepage hero: a full-bleed photo with the headline bottom-left. */
 .hero {
-  --peach: #f2b57c;
-  --peach-logo: #d99562;
+  --peach: #f8c08a;
+  --peach-logo: #f4b57e;
   --navy: #0e152e;
   /* Distance of the logo and headline from the viewport edges. */
   --pad: clamp(22px, 3.35vw, 64px);
@@ -27,20 +27,63 @@
 .photo {
   --hero-photo-transform: translate(0, -9%) scale(1.2);
   --hero-photo-position: 66% center;
+  /* Reach of the navy glow under the headline, from the bottom-left corner. */
+  --ground: 78% 86%;
   position: absolute;
   inset: 0;
   background: var(--navy);
   pointer-events: none;
 }
 
+.photo img { filter: saturate(1.08) contrast(1.03); }
+
+/* Sky: a multiplied dusk blue behind the logo and nav. It keeps the clouds and lets the horizon glow. */
 .shade {
   position: absolute;
   inset: 0;
   z-index: 10;
   background:
-    radial-gradient(ellipse 75% 70% at 0% 100%, rgba(14, 21, 46, 0.62) 0%, rgba(14, 21, 46, 0) 100%),
-    linear-gradient(180deg, rgba(14, 21, 46, 0.44) 0%, rgba(14, 21, 46, 0) 30%),
-    rgba(22, 31, 62, 0.56);
+    linear-gradient(
+      180deg,
+      rgba(52, 70, 120, 0.82) 0%,
+      rgba(52, 70, 120, 0.81) 20%,
+      rgba(52, 70, 120, 0.77) 40%,
+      rgba(52, 70, 120, 0.64) 52%,
+      rgba(52, 70, 120, 0.46) 62%,
+      rgba(52, 70, 120, 0.28) 72%,
+      rgba(52, 70, 120, 0.13) 82%,
+      rgba(52, 70, 120, 0.04) 92%,
+      rgba(52, 70, 120, 0) 100%
+    ) top / 100% max(37%, 290px) no-repeat;
+  mix-blend-mode: multiply;
+}
+
+/* Ground: deep navy under the headline, eased out toward the top right. */
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background:
+    radial-gradient(
+      ellipse var(--ground) at 0% 100%,
+      rgba(14, 21, 46, 0.62) 0%,
+      rgba(14, 21, 46, 0.59) 20%,
+      rgba(14, 21, 46, 0.5) 38%,
+      rgba(14, 21, 46, 0.35) 55%,
+      rgba(14, 21, 46, 0.18) 70%,
+      rgba(14, 21, 46, 0.06) 85%,
+      rgba(14, 21, 46, 0) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(14, 21, 46, 0.38) 0%,
+      rgba(14, 21, 46, 0.33) 12%,
+      rgba(14, 21, 46, 0.22) 25%,
+      rgba(14, 21, 46, 0.1) 38%,
+      rgba(14, 21, 46, 0.03) 50%,
+      rgba(14, 21, 46, 0) 60%
+    );
 }
 
 /* Header */
@@ -103,7 +146,7 @@
   white-space: nowrap;
   transition: background-color 250ms ease-in-out;
 }
-.hero .consult:hover { background: #f8cda3; }
+.hero .consult:hover { background: #fcd5ae; }
 
 /* Mobile menu */
 .menu {
@@ -200,7 +243,7 @@
 }
 .circle span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
 .circle svg { width: 1.15em; height: 1.15em; margin-top: 0.35em; }
-.hero .circle:hover { background: rgba(242, 181, 124, 0.16); }
+.hero .circle:hover { background: rgba(248, 192, 138, 0.16); }
 
 .hero :is(a, button):focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
 
@@ -246,6 +289,7 @@
 .standalone .card { min-height: 100dvh; }
 /* Phones in landscape: shrink the headline so the page still fits without scrolling. */
 @media (max-height: 480px) {
+  .photo { --ground: 100% 140%; }
   .standalone .title { --lead: min(var(--room) / var(--lead-em), 9.75vw, 23vh); --line: calc(var(--lead) * 0.44); }
   .standalone .titleLead > span { display: inline; }
 }
