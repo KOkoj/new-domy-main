@@ -300,8 +300,19 @@
   text-shadow: 0 2px 24px rgba(14, 21, 46, 0.35), 0 0 72px rgba(14, 21, 46, 0.3);
 }
 .titleLead > span { display: block; }
-.titleLine { display: block; white-space: nowrap; }
-.title strong { font-weight: 700; }
+/* Lead paragraph under the headline: smaller, light, two to three lines. */
+.titleSupport {
+  max-width: 36ch;
+  margin: clamp(14px, 1.4vw, 22px) 0 0;
+  color: var(--peach);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: clamp(20px, 1.55vw, 24px);
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  text-shadow: 0 1px 14px rgba(14, 21, 46, 0.45), 0 0 40px rgba(14, 21, 46, 0.35);
+}
 
 /* Main CTA: the only filled peach shape in the hero. */
 .hero .cta {
@@ -379,6 +390,8 @@
 /* The homepage adds copper rings, borders and squircle corners globally; the hero keeps its own on both pages. */
 .hero .card button:focus { box-shadow: none !important; }
 .hero .card :is(a, button):focus-visible { outline-color: var(--focus) !important; }
+/* It also lifts this link by 2px on hover; the CTA beside it does not move, so neither does the circle. */
+.hero .card .circle:hover { transform: none; }
 .hero .card .menu .menuSocial { border-color: rgba(255, 255, 255, 0.14) !important; }
 .hero .card .menu .menuSocial a { border-color: rgba(255, 255, 255, 0.3) !important; }
 .hero .bar :is([role='menu'], [role='listbox'], [role='menu'] a, [role='listbox'] button) { corner-shape: round; }
@@ -395,7 +408,13 @@
 @media (max-width: 639px) {
   .hero { --above-widget: 20px; }
   .copy { padding-top: 12px; }
-  .hero .title { margin-bottom: calc(var(--widget-w) * 16 / 9 - var(--cta-h) + var(--above-widget)); }
+  .hero .titleSupport {
+    max-width: 34ch;
+    margin-top: 12px;
+    margin-bottom: calc(var(--widget-w) * 16 / 9 - var(--cta-h) + var(--above-widget));
+    font-size: clamp(17px, 4.6vw, 18px);
+    line-height: 1.45;
+  }
   /* Here the first line crosses the bright mist, so its glow is a little stronger. */
   .titleLead { text-shadow: 0 2px 20px rgba(14, 21, 46, 0.52), 0 0 64px rgba(14, 21, 46, 0.66); }
   /* On a short screen the first line gets smaller, so the CTA stays in view. 327px is everything around the headline. */
@@ -498,7 +517,7 @@
 @media (prefers-reduced-motion: reduce) {
   .menu { animation: none; }
   .hero .cta, .ctaArrow svg, .hero .circle, .circle::before, .circle svg { transition: none; }
-  .hero :is(.cta, .circle):hover svg { transform: none; }
+  .hero .cta:hover .ctaArrow svg, .hero .circle:hover svg { transform: none; }
 }
 
 @keyframes heroFade {

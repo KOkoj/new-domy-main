@@ -187,9 +187,9 @@
   --focus: #fff;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
   min-height: 56px;
-  padding: 0 26px 0 30px;
+  padding: 0 6px 0 26px;
   background: var(--peach, #f8c08a);
   color: #0e152e;
   font-size: 17px;
@@ -198,9 +198,20 @@
   white-space: nowrap;
   transition: background-color 250ms ease-in-out;
 }
-.cta svg { width: 21px; height: 21px; transition: transform 250ms ease-in-out; }
+/* The same navy disc as the main CTA, which this button stands in for while the video is open. */
+.ctaArrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0e152e;
+  color: var(--peach, #f8c08a);
+}
+.ctaArrow svg { width: 19px; height: 19px; transition: transform 250ms ease-in-out; }
 .cta:hover { background: var(--peach-hover, #fcd5ae); }
-.cta:hover svg { transform: translateX(3px); }
+.cta:hover .ctaArrow svg { transform: translateX(3px); }
 .cta:active { background: var(--peach-logo, #f4b57e); }
 
 .widget :is(button, a):focus-visible { outline: 2px solid var(--focus, #f8c08a); outline-offset: 3px; }
@@ -238,6 +249,6 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .widget, .video, .clip::after, .closeSmall, .closeSmall::before, .cta svg { transition: none; }
-  .widget:not(.expanded):hover .video, .cta:hover svg { transform: none; }
+  .widget, .video, .clip::after, .closeSmall, .closeSmall::before, .ctaArrow svg { transition: none; }
+  .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg { transform: none; }
 }

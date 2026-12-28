@@ -6,10 +6,11 @@ import heroStyles from './HomeHero.module.css'
 // Hero pieces shared by the homepage and the isolated /hero review page.
 
 // `lead` is one line, except on phones, where it breaks between its two parts.
+// `support` is the lead paragraph under the headline.
 const HERO_TITLE = {
-  cs: { lead: ['Dům v', 'Itálii?'], second: 'Italská pohoda pro vás,', before: 'italská ', bold: 'razítka', after: ' pro nás.' },
-  it: { lead: ['Casa in', 'Italia?'], second: 'Dolce vita per voi,', before: 'la ', bold: 'burocrazia', after: ' per noi.' },
-  en: { lead: ['A home', 'in Italy?'], second: 'Italian ease for you,', before: 'Italian ', bold: 'stamps', after: ' for us.' },
+  cs: { lead: ['Dům v', 'Itálii?'], support: 'Pomáháme Čechům koupit dům v Itálii. Právní, technická i praktická podpora během celého procesu.' },
+  it: { lead: ['Casa in', 'Italia?'], support: 'Aiutiamo i cechi ad acquistare casa in Italia. Supporto legale, tecnico e pratico durante tutto il processo.' },
+  en: { lead: ['A home', 'in Italy?'], support: 'We help Czechs buy a home in Italy. Legal, technical and practical support throughout the whole process.' },
 }
 
 const HERO_CTA = {
@@ -49,13 +50,16 @@ export function HeroPhoto() {
 export function HeroTitle({ language }) {
   const copy = HERO_TITLE[language] || HERO_TITLE.cs
   return (
-    <h1 className={`${heroStyles.title} ${heroStyles.enter}`} data-language={language} data-testid="hero-title">
-      <span className={heroStyles.titleLead}>
-        <span>{copy.lead[0]}</span> <span>{copy.lead[1]}</span>
-      </span>{' '}
-      <span className={heroStyles.titleLine}>{copy.second}</span>{' '}
-      <span className={heroStyles.titleLine}>{copy.before}<strong>{copy.bold}</strong>{copy.after}</span>
-    </h1>
+    <>
+      <h1 className={`${heroStyles.title} ${heroStyles.enter}`} data-language={language} data-testid="hero-title">
+        <span className={heroStyles.titleLead}>
+          <span>{copy.lead[0]}</span> <span>{copy.lead[1]}</span>
+        </span>
+      </h1>
+      <p className={`${heroStyles.titleSupport} ${heroStyles.enter}`} style={{ '--d': '60ms' }} data-testid="hero-support">
+        {copy.support}
+      </p>
+    </>
   )
 }
 

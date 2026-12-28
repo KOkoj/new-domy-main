@@ -136,7 +136,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
           <div className={styles.bottomBar}>
             <Link href="/contact" className={styles.cta} data-testid="hero-video-cta">
               {t.cta}
-              <ArrowRight strokeWidth={2} aria-hidden="true" />
+              <span className={styles.ctaArrow}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
             </Link>
           </div>
         </div>
