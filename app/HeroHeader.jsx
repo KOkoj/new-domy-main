@@ -71,61 +71,63 @@ export default function HeroHeader() {
           <span className={heroStyles.logoMark} data-testid="hero-logo" />
         </Link>
 
-        <SiteNavMenu
-          language={language}
-          isActive={(href) => href === '/'}
-          tone="hero"
-          testIdPrefix="hero-nav-"
-          className={heroStyles.nav}
-        />
-
-        <div className={heroStyles.actions}>
-          <LanguageMenu
+        <div className={heroStyles.bar}>
+          <SiteNavMenu
             language={language}
-            onChange={changeLanguage}
-            testIdPrefix="hero-language-"
-            className={heroStyles.quiet}
+            isActive={(href) => href === '/'}
+            tone="hero"
+            testIdPrefix="hero-nav-"
+            className={heroStyles.nav}
           />
 
-          {user ? (
-            <Link
-              href="/dashboard"
-              className={heroStyles.iconButton}
-              aria-label={copy.account}
-              title={user.user_metadata?.name || getUserDisplayName(user, null) || user.email}
-              data-testid="hero-account-link"
-            >
-              <User className="h-5 w-5" />
+          <div className={heroStyles.actions}>
+            <LanguageMenu
+              language={language}
+              onChange={changeLanguage}
+              testIdPrefix="hero-language-"
+              className={heroStyles.quiet}
+            />
+
+            {user ? (
+              <Link
+                href="/dashboard"
+                className={heroStyles.iconButton}
+                aria-label={copy.account}
+                title={user.user_metadata?.name || getUserDisplayName(user, null) || user.email}
+                data-testid="hero-account-link"
+              >
+                <User strokeWidth={2} aria-hidden="true" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={openLogin}
+                className={heroStyles.iconButton}
+                aria-label={copy.login}
+                title={copy.login}
+                data-testid="hero-login-button"
+              >
+                <User strokeWidth={2} aria-hidden="true" />
+              </button>
+            )}
+
+            <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
+              {copy.consult}
             </Link>
-          ) : (
+
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={openLogin}
-              className={heroStyles.iconButton}
-              aria-label={copy.login}
-              title={copy.login}
-              data-testid="hero-login-button"
+              className={`${heroStyles.iconButton} ${heroStyles.menuButton}`}
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
+              aria-expanded={menuOpen}
+              aria-controls={menuOpen ? 'hero-mobile-menu' : undefined}
+              data-testid="hero-menu-button"
             >
-              <User className="h-5 w-5" />
+              {menuOpen ? <X strokeWidth={2} aria-hidden="true" /> : <Menu strokeWidth={2} aria-hidden="true" />}
             </button>
-          )}
-
-          <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
-            {copy.consult}
-          </Link>
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={`${heroStyles.iconButton} ${heroStyles.menuButton}`}
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
-            aria-expanded={menuOpen}
-            aria-controls={menuOpen ? 'hero-mobile-menu' : undefined}
-            data-testid="hero-menu-button"
-          >
-            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          </div>
         </div>
 
         {menuOpen && (
@@ -150,7 +152,7 @@ export default function HeroHeader() {
               {copy.consult}
             </Link>
             <div className={heroStyles.menuSocial}>
-              <SocialLinks tone="hero" testIdPrefix="hero-menu-social" />
+              <SocialLinks tone="light" testIdPrefix="hero-menu-social" />
             </div>
           </nav>
         )}

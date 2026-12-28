@@ -2,7 +2,17 @@
 .hero {
   --peach: #f8c08a;
   --peach-logo: #f4b57e;
+  --peach-hover: #fcd5ae;
   --navy: #0e152e;
+  /* One surface for the nav bar, the circle and the video frame. */
+  --surface: #fff;
+  --surface-hover: #f6f1ea;
+  --surface-shadow: 0 14px 36px rgba(8, 12, 28, 0.28);
+  --radius: 20px;
+  /* Every main button is --control high; round icon buttons are 44px. */
+  --control: 52px;
+  /* Shared with the video widget, so the CTA and the circle line up with it. */
+  --widget-w: 96px;
   /* Distance of the logo and headline from the viewport edges. */
   --pad: clamp(22px, 3.35vw, 64px);
   /* Room the open contact card needs, measured from the right edge. */
@@ -125,18 +135,43 @@
   mask: url('/solo logo.svg') center / contain no-repeat;
 }
 
+/* White bar that holds the navigation and the controls; its right edge matches the video widget. */
+.bar {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--surface-shadow);
+}
+
 .nav { display: none; }
 /* The logo already links home. */
-.nav [data-testid='hero-nav-home-link'] { display: none; }
-.hero .nav > a, .hero .nav > div > button { color: rgba(255, 255, 255, 0.92); }
-.hero .nav > a:hover, .hero .nav > div > button:hover { color: var(--peach); }
-.nav svg { width: 18px; height: 18px; }
+.hero .nav > [data-testid='hero-nav-home-link'] { display: none; }
+.hero .nav > a, .hero .nav > div > button, .hero .quiet button[aria-haspopup] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 250ms ease-in-out;
+}
+.hero .nav > a:hover, .hero .nav > div > button:hover, .hero .quiet button[aria-haspopup]:hover { background: var(--surface-hover); }
+.hero .bar :is(.nav, .quiet) button[aria-haspopup] svg { width: 16px; height: 16px; }
+/* Dropdowns open just below the bar and share its surface. */
+.bar :is(.nav > div, .quiet) > div { padding-top: 20px; }
+.bar :is([role='menu'], [role='listbox']) { border-radius: var(--radius); box-shadow: var(--surface-shadow); }
 
-.actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+/* An open menu stays above the expanded video. */
+.header:has([role='menu'], [role='listbox'], .menu) { z-index: 70; }
 
-.hero .quiet button[aria-haspopup] { background: transparent; color: rgba(255, 255, 255, 0.85); padding-inline: 10px; min-height: 44px; }
-.hero .quiet button[aria-haspopup]:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
-.quiet button[aria-haspopup] svg { width: 16px; height: 16px; }
+.actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 
 .hero .iconButton {
   display: inline-grid;
@@ -144,17 +179,18 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: rgba(255, 255, 255, 0.85);
-  transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
+  color: var(--navy);
+  transition: background-color 250ms ease-in-out;
 }
-.hero .iconButton:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.iconButton svg { width: 20px; height: 20px; }
+.hero .iconButton:hover { background: var(--surface-hover); }
 
 .hero .consult {
   display: none;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  margin-left: 8px;
+  min-height: var(--control);
+  margin-left: 6px;
   padding: 0 24px;
   border-radius: 99px;
   background: var(--peach);
@@ -165,39 +201,39 @@
   white-space: nowrap;
   transition: background-color 250ms ease-in-out;
 }
-.hero .consult:hover { background: #fcd5ae; }
+.hero .consult:hover { background: var(--peach-hover); }
 
 /* Mobile menu */
 .menu {
   position: absolute;
   top: calc(100% + 10px);
-  left: 10px;
-  right: 10px;
+  left: var(--pad);
+  right: var(--pad);
   display: flex;
   flex-direction: column;
   max-height: calc(100svh - 150px);
   padding: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 16px;
-  background: #16203f;
-  box-shadow: 0 18px 40px rgba(8, 14, 32, 0.4);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
   animation: menuIn 250ms ease-in-out both;
 }
 .menuLink {
   display: block;
   width: 100%;
   padding: 11px 14px;
-  border-radius: 10px;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 17px;
+  color: var(--navy);
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.4;
   text-align: left;
+  transition: background-color 250ms ease-in-out;
 }
-.menuLink:hover { background: rgba(255, 255, 255, 0.08); }
-.menu .consult { display: flex; margin: 8px 4px 4px; }
-.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.menuLink:hover, .menuLink[aria-current='page'] { background: var(--surface-hover); }
+.menu .consult { display: flex; flex-shrink: 0; margin: 8px 4px 4px; }
+.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(14, 21, 46, 0.12); }
 
 /* Copy */
 .copy {
@@ -252,22 +288,22 @@
 .hero .cta {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-height: 54px;
+  gap: 10px;
+  min-height: var(--control);
   margin-top: 28px;
-  padding: 0 26px 0 28px;
+  padding: 0 24px 0 28px;
   border-radius: 99px;
   background: var(--peach);
   color: var(--navy);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.01em;
   white-space: nowrap;
+  box-shadow: var(--surface-shadow);
   transition: background-color 250ms ease-in-out, transform 250ms ease-in-out;
 }
 .cta svg { flex-shrink: 0; width: 20px; height: 20px; }
-.hero .cta:hover { background: #fcd5ae; transform: translateY(-2px); }
+.hero .cta:hover { background: var(--peach-hover); transform: translateY(-2px); }
 .hero .cta:focus-visible { outline: 3px solid #fff; }
 
 /* Secondary link. Below 1024px there is no room for it beside the main CTA. */
@@ -277,22 +313,32 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: clamp(132px, 9.7vw, 194px);
+  width: var(--circle);
   aspect-ratio: 1;
-  box-shadow: inset 0 0 0 2px var(--peach);
   border-radius: 50%;
-  color: var(--peach);
-  font-size: clamp(16px, 1.25vw, 25px);
-  font-weight: 400;
-  line-height: 1.38;
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--surface-shadow);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
   text-align: center;
   transition: background-color 300ms ease-in-out;
 }
-.circle span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
-.circle svg { width: 1.15em; height: 1.15em; margin-top: 0.35em; }
-.hero .circle:hover { background: rgba(248, 192, 138, 0.16); }
+.circle svg { width: 20px; height: 20px; margin-top: 8px; }
+.hero .circle:hover { background: var(--surface-hover); }
 
 .hero :is(a, button):focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
+/* Peach is too faint on white, so focus inside white surfaces is navy. */
+.hero :is(.bar, .menu) :is(a, button):focus-visible { outline-color: var(--navy) !important; outline-offset: -2px; }
+/* The homepage adds copper rings, borders and squircle corners globally; the hero keeps its own on both pages. */
+.hero .card button:focus { box-shadow: none !important; }
+.hero .card .menu .menuSocial { border-color: rgba(14, 21, 46, 0.12) !important; }
+.hero .bar :is([role='menu'], [role='listbox'], [role='menu'] a, [role='listbox'] button) { corner-shape: round; }
+
+/* Same plain easing on the homepage, where a global rule sets a different curve. */
+.hero .card :is(a, button) { transition-timing-function: ease-in-out; }
+.menu .menuLink { border-radius: 12px; }
 
 /* Small phones: a tighter pill keeps clear of the floating contact button. */
 @media (max-width: 374px) {
@@ -307,18 +353,25 @@
     --lead: min(var(--room) / var(--lead-em), 14vw, 19vh);
     --line: calc(var(--lead) * 0.44);
   }
-  .hero .cta { min-height: 56px; margin-top: 36px; padding: 0 28px 0 32px; font-size: 18px; }
+  .hero .cta { margin-top: 36px; }
+  .bar { padding: 6px; }
+  .menu { left: auto; width: 340px; }
 }
 
 @media (min-width: 768px) {
+  .hero { --widget-w: 132px; }
   .photo { --hero-photo-transform: translate(0, -11%) scale(1.25); }
   /* The open contact card stands beside the headline on tablets. */
   .title { --room: calc(100vw - var(--pad) - 312px - 24px); }
-  .standalone .title { --room: calc(100vw - 2 * var(--pad)); }
+  .standalone .title { --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 24px); }
 }
 
 @media (min-width: 1024px) {
-  .hero { --contact-w: 312px; }
+  .hero {
+    --contact-w: 312px;
+    /* Fills the space above the CTA, so the circle's top meets the widget's top. */
+    --circle: calc(var(--widget-w) * 16 / 9 - var(--control) - 24px);
+  }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
   .hero .circle { display: flex; }
   .copy {
@@ -329,9 +382,10 @@
   }
   /* On the homepage the headline shares its row with the circle and the contact card. */
   .title {
-    --room: calc(100vw - var(--pad) - var(--contact-w) - clamp(24px, 4.2vw, 92px) - clamp(132px, 9.7vw, 194px) - 28px);
+    --room: calc(100vw - var(--pad) - var(--contact-w) - clamp(24px, 4.2vw, 92px) - var(--circle) - 28px);
     --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
+  .standalone .title { --room: calc(100vw - 2 * var(--pad)); }
 }
 
 /* Desktop: the main CTA leaves the left column and sits left of the video widget,
@@ -339,21 +393,21 @@
 @media (min-width: 1024px) {
   .ctaWrap {
     position: absolute;
-    right: calc(var(--pad) + 132px + clamp(20px, 1.8vw, 28px));
+    right: calc(var(--pad) + var(--widget-w) + 24px);
     bottom: var(--pad);
     z-index: 1;
   }
   .hero .ctaWrap .cta { margin-top: 0; }
   .circle {
     position: absolute;
-    right: calc(var(--pad) + 132px + clamp(20px, 1.8vw, 28px));
-    bottom: calc(var(--pad) + 56px + clamp(16px, 1.6vw, 24px));
+    right: calc(var(--pad) + var(--widget-w) + 24px);
+    bottom: calc(var(--pad) + var(--control) + 24px);
   }
 }
 
 @media (min-width: 1280px) {
-  .nav { display: flex; align-items: center; gap: 2px; margin-inline: auto; }
-  .actions { margin-left: 0; }
+  .bar { flex: 0 1 min(77vw, 1240px); padding-left: 18px; }
+  .nav { display: flex; align-items: center; gap: 0; }
   .hero .menuButton, .menu { display: none; }
 }
 

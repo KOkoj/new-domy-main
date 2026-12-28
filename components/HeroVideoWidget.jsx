@@ -100,7 +100,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
             <span className={styles.label}>{t.label}</span>
           </button>
           <button type="button" className={styles.closeSmall} onClick={close} aria-label={t.close} data-testid="hero-video-close">
-            <X strokeWidth={2.2} aria-hidden="true" />
+            <X strokeWidth={2} aria-hidden="true" />
           </button>
         </>
       )}
