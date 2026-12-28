@@ -12,7 +12,7 @@ test('homepage hero leads to the contact page through one main CTA and a dismiss
   assert.match(home, /<HeroCta language=\{language\} \/>/)
   assert.match(home, /<HeroVideoWidget language=\{language\} \/>/)
   assert.ok(!home.includes('ConciergeContact'), 'the video widget replaced the contact card on the homepage')
-  assert.match(read('app/HomeHeroParts.jsx'), /href="\/contact"[^>]*data-testid="hero-cta"/)
+  assert.match(read('app/HomeHeroParts.jsx'), /href="\/properties"[^>]*data-testid="hero-cta"/)
   const widget = read('components/HeroVideoWidget.jsx')
   assert.match(widget, /href="\/contact"[^>]*data-testid="hero-video-cta"/)
   assert.match(widget, /sessionStorage\.setItem\(STORAGE_KEY, '1'\)/)
