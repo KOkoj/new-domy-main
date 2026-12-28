@@ -28,7 +28,7 @@
   --hero-photo-transform: translate(0, -9%) scale(1.2);
   --hero-photo-position: 66% center;
   /* Reach of the navy glow under the headline, from the bottom-left corner. */
-  --ground: 78% 86%;
+  --ground: 78% 85%;
   position: absolute;
   inset: 0;
   background: var(--navy);
@@ -58,7 +58,7 @@
   mix-blend-mode: multiply;
 }
 
-/* Ground: deep navy under the headline, eased out toward the top right. */
+/* Ground: deep navy that holds up to the big headline line, then eases out before the horizon and the house. */
 .photo::after {
   content: '';
   position: absolute;
@@ -67,12 +67,15 @@
   background:
     radial-gradient(
       ellipse var(--ground) at 0% 100%,
-      rgba(14, 21, 46, 0.62) 0%,
-      rgba(14, 21, 46, 0.59) 20%,
-      rgba(14, 21, 46, 0.5) 38%,
-      rgba(14, 21, 46, 0.35) 55%,
-      rgba(14, 21, 46, 0.18) 70%,
-      rgba(14, 21, 46, 0.06) 85%,
+      rgba(14, 21, 46, 0.7) 0%,
+      rgba(14, 21, 46, 0.69) 24%,
+      rgba(14, 21, 46, 0.66) 38%,
+      rgba(14, 21, 46, 0.6) 50%,
+      rgba(14, 21, 46, 0.5) 61%,
+      rgba(14, 21, 46, 0.36) 71%,
+      rgba(14, 21, 46, 0.21) 80%,
+      rgba(14, 21, 46, 0.09) 89%,
+      rgba(14, 21, 46, 0.02) 96%,
       rgba(14, 21, 46, 0) 100%
     ),
     linear-gradient(
@@ -203,11 +206,15 @@
   --line: min(var(--room) / var(--line-em), 2.75rem);
   margin: 0;
   color: var(--peach);
-  font-family: var(--font-hero-light), var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   font-size: var(--line);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.02em;
+  font-kerning: normal;
+  font-feature-settings: 'kern';
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
 }
 .title[data-language='it'] { --lead-em: 5.85; --half-em: 3.2; --line-em: 9.5; }
 .title[data-language='en'] { --lead-em: 6.65; --half-em: 3.3; --line-em: 9.3; }
@@ -218,14 +225,38 @@
   line-height: 1;
   letter-spacing: -0.03em;
   white-space: nowrap;
+  /* A wide, faint glow that calms the mist behind the letters. */
+  text-shadow: 0 2px 24px rgba(14, 21, 46, 0.35), 0 0 72px rgba(14, 21, 46, 0.3);
 }
 .titleLead > span { display: block; }
 .titleLine { display: block; white-space: nowrap; }
-/* The light face ships only weight 300, so the bold word uses the site font. */
-.title strong { font-family: var(--font-manrope), sans-serif; font-weight: 700; }
+.title strong { font-weight: 700; }
 
+/* Main CTA */
+.hero .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  margin-top: 28px;
+  padding: 0 26px 0 28px;
+  border-radius: 99px;
+  background: var(--peach);
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background-color 250ms ease-in-out, transform 250ms ease-in-out;
+}
+.cta svg { flex-shrink: 0; width: 20px; height: 20px; }
+.hero .cta:hover { background: #fcd5ae; transform: translateY(-2px); }
+.hero .cta:focus-visible { outline: 3px solid #fff; }
+
+/* Secondary link. Below 1024px there is no room for it beside the main CTA. */
 .hero .circle {
-  display: flex;
+  display: none;
   flex-direction: column;
   flex-shrink: 0;
   align-items: center;
@@ -247,6 +278,12 @@
 
 .hero :is(a, button):focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
 
+/* Small phones: a tighter pill keeps clear of the floating contact button. */
+@media (max-width: 374px) {
+  .hero .cta { gap: 8px; padding: 0 16px; font-size: 15px; }
+  .cta svg { width: 18px; height: 18px; }
+}
+
 @media (min-width: 640px) {
   .header .consult { display: inline-flex; }
   .titleLead > span { display: inline; }
@@ -254,6 +291,7 @@
     --lead: min(var(--room) / var(--lead-em), 14vw, 19vh);
     --line: calc(var(--lead) * 0.44);
   }
+  .hero .cta { min-height: 56px; margin-top: 36px; padding: 0 28px 0 32px; font-size: 18px; }
 }
 
 @media (min-width: 768px) {
@@ -266,6 +304,7 @@
 @media (min-width: 1024px) {
   .hero { --contact-w: 312px; }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
+  .hero .circle { display: flex; }
   .copy {
     flex-direction: row;
     align-items: flex-end;
@@ -289,8 +328,9 @@
 .standalone .card { min-height: 100dvh; }
 /* Phones in landscape: shrink the headline so the page still fits without scrolling. */
 @media (max-height: 480px) {
-  .photo { --ground: 100% 140%; }
-  .standalone .title { --lead: min(var(--room) / var(--lead-em), 9.75vw, 23vh); --line: calc(var(--lead) * 0.44); }
+  .photo { --ground: 100% 125%; }
+  .standalone .title { --lead: min(var(--room) / var(--lead-em), 9.75vw, 20vh); --line: calc(var(--lead) * 0.44); }
+  .hero .cta { min-height: 48px; margin-top: 18px; }
   .standalone .titleLead > span { display: inline; }
 }
 :global(body):has(> .standalone) > :not(.standalone) { display: none !important; }
@@ -300,6 +340,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .menu { animation: none; }
+  .hero .cta { transition: none; }
+  .hero .cta:hover { transform: none; }
 }
 
 @keyframes heroFade {

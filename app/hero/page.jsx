@@ -1,7 +1,7 @@
 import heroStyles from '../HomeHero.module.css'
-import { HeroPhoto, HeroTitle, heroLight } from '../HomeHeroParts'
+import { HeroCta, HeroPhoto, HeroTitle } from '../HomeHeroParts'
 
-// Isolated review page: photo, logo, and headline only.
+// Isolated review page: photo, logo, headline, and main CTA only.
 export const metadata = {
   title: 'Hero – náhled | Domy v Itálii',
   alternates: { canonical: '/hero' },
@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function HeroReviewPage() {
   return (
-    <main className={`${heroStyles.hero} ${heroStyles.standalone} ${heroLight.variable}`} lang="cs" data-testid="hero-section">
+    <main className={`${heroStyles.hero} ${heroStyles.standalone}`} lang="cs" data-testid="hero-section">
       <div className={heroStyles.card}>
         <div className={heroStyles.photo} data-testid="hero-background">
           <HeroPhoto />
@@ -21,7 +21,10 @@ export default function HeroReviewPage() {
           </span>
         </div>
         <div className={heroStyles.copy} data-testid="hero-copy">
-          <HeroTitle language="cs" />
+          <div>
+            <HeroTitle language="cs" />
+            <HeroCta language="cs" />
+          </div>
         </div>
       </div>
     </main>

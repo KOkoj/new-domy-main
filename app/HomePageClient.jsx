@@ -21,7 +21,7 @@ import Navigation from '../components/Navigation'
 import { LanguageMenu, SiteNavMenu, getSiteNav } from '../components/SiteNavControls'
 import { supabase } from '../lib/supabase'
 import heroStyles from './HomeHero.module.css'
-import { HeroPhoto, HeroTitle, heroLight } from './HomeHeroParts'
+import { HeroCta, HeroPhoto, HeroTitle } from './HomeHeroParts'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName } from '../lib/siteAuthUser'
 import { t } from '../lib/translations'
 import { readLanguageFromBrowser, readCurrencyFromBrowser, persistLanguage, persistCurrency, DEFAULT_LANGUAGE, DEFAULT_CURRENCY, getInitialLanguage, getInitialCurrency } from '../lib/userPreferences'
@@ -792,7 +792,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       <Navigation appearAfterHero />
 
       {/* Hero Section */}
-      <section ref={heroRef} className={`${heroStyles.hero} ${heroLight.variable}`} data-testid="hero-section">
+      <section ref={heroRef} className={heroStyles.hero} data-testid="hero-section">
         <div className={heroStyles.card}>
           {/* Photo stays locked to the viewport; the hero clips it as it scrolls away. */}
           <div ref={heroBgRef} className={heroStyles.photo} data-testid="hero-background">
@@ -890,7 +890,10 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
           </header>
 
           <div className={heroStyles.copy} data-testid="hero-copy">
-            <HeroTitle language={language} />
+            <div>
+              <HeroTitle language={language} />
+              <HeroCta language={language} />
+            </div>
 
             <Link
               href="/properties"

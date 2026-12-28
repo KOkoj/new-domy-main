@@ -1,22 +1,21 @@
-import { Manrope } from 'next/font/google'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import BackgroundImageTransition from '@/components/BackgroundImageTransition'
 import heroStyles from './HomeHero.module.css'
 
 // Hero pieces shared by the homepage and the isolated /hero review page.
-
-// Light weight for the hero headline only; the shared site font starts at 400.
-export const heroLight = Manrope({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-hero-light',
-  weight: ['300'],
-})
 
 // `lead` is one line, except on phones, where it breaks between its two parts.
 const HERO_TITLE = {
   cs: { lead: ['Dům v', 'Itálii?'], second: 'Italská pohoda pro vás,', before: 'italská ', bold: 'razítka', after: ' pro nás.' },
   it: { lead: ['Casa in', 'Italia?'], second: 'Dolce vita per voi,', before: 'la ', bold: 'burocrazia', after: ' per noi.' },
   en: { lead: ['A home', 'in Italy?'], second: 'Italian ease for you,', before: 'Italian ', bold: 'stamps', after: ' for us.' },
+}
+
+const HERO_CTA = {
+  cs: 'Najdeme vám dům',
+  it: 'Troviamo la vostra casa',
+  en: 'We’ll find your home',
 }
 
 const HERO_IMAGES = [
@@ -57,5 +56,17 @@ export function HeroTitle({ language }) {
       <span className={heroStyles.titleLine}>{copy.second}</span>{' '}
       <span className={heroStyles.titleLine}>{copy.before}<strong>{copy.bold}</strong>{copy.after}</span>
     </h1>
+  )
+}
+
+export function HeroCta({ language }) {
+  return (
+    // The wrapper carries the entrance animation, which would otherwise override the hover lift.
+    <div className={heroStyles.enter} style={{ '--d': '120ms' }}>
+      <Link href="/contact" className={heroStyles.cta} data-testid="hero-cta">
+        {HERO_CTA[language] || HERO_CTA.cs}
+        <ArrowRight strokeWidth={2} aria-hidden="true" />
+      </Link>
+    </div>
   )
 }
