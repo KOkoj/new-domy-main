@@ -12,10 +12,11 @@ export const heroLight = Manrope({
   weight: ['300'],
 })
 
+// `lead` is one line, except on phones, where it breaks between its two parts.
 const HERO_TITLE = {
-  cs: { context: 'Dům v Itálii: ', lead: 'Italská', second: 'pohoda pro vás,', bold: 'razítka', rest: ' pro nás.' },
-  it: { context: 'Casa in Italia: ', lead: 'Relax', second: 'italiano per voi,', bold: 'burocrazia', rest: ' per noi.' },
-  en: { context: 'A home in Italy: ', lead: 'Italian', second: 'ease for you,', bold: 'paperwork', rest: ' for us.' },
+  cs: { lead: ['Dům v', 'Itálii?'], second: 'Italská pohoda pro vás,', before: 'italská ', bold: 'razítka', after: ' pro nás.' },
+  it: { lead: ['Casa in', 'Italia?'], second: 'Dolce vita per voi,', before: 'la ', bold: 'burocrazia', after: ' per noi.' },
+  en: { lead: ['A home', 'in Italy?'], second: 'Italian ease for you,', before: 'Italian ', bold: 'stamps', after: ' for us.' },
 }
 
 const HERO_IMAGES = [
@@ -50,10 +51,11 @@ export function HeroTitle({ language }) {
   const copy = HERO_TITLE[language] || HERO_TITLE.cs
   return (
     <h1 className={`${heroStyles.title} ${heroStyles.enter}`} data-language={language} data-testid="hero-title">
-      <span className="sr-only">{copy.context}</span>
-      <span className={heroStyles.titleLead}>{copy.lead}</span>{' '}
+      <span className={heroStyles.titleLead}>
+        <span>{copy.lead[0]}</span> <span>{copy.lead[1]}</span>
+      </span>{' '}
       <span className={heroStyles.titleLine}>{copy.second}</span>{' '}
-      <span className={heroStyles.titleLine}><strong>{copy.bold}</strong>{copy.rest}</span>
+      <span className={heroStyles.titleLine}>{copy.before}<strong>{copy.bold}</strong>{copy.after}</span>
     </h1>
   )
 }

@@ -156,25 +156,32 @@
 }
 
 .title {
+  /* Free width for the headline, and the em widths of its longest lines, so it always fits. */
+  --room: calc(100vw - 2 * var(--gap) - 2 * var(--pad));
+  --lead-em: 5;
+  --half-em: 2.85;
+  --line-em: 10;
+  --lead: min(var(--room) / var(--half-em), 7.5rem);
+  --line: min(var(--room) / var(--line-em), 2.75rem);
   margin: 0;
   color: var(--peach);
   font-family: var(--font-hero-light), var(--font-manrope), sans-serif;
-  /* --fit scales the longer Italian and English lines to the same column. */
-  --fit: 1;
-  font-size: calc(clamp(2.3rem, 11.2vw, 3.5rem) * var(--fit));
+  font-size: var(--line);
   font-weight: 300;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
-.title[data-language='it'] { --fit: 0.83; }
-.title[data-language='en'] { --fit: 0.88; }
+.title[data-language='it'] { --lead-em: 5.85; --half-em: 3.2; --line-em: 9.5; }
+.title[data-language='en'] { --lead-em: 6.65; --half-em: 3.3; --line-em: 9.3; }
 .titleLead {
   display: block;
-  margin: 0 0 0.16em -0.05em;
-  font-size: 2.4em;
+  margin: 0 0 0.2em -0.05em;
+  font-size: var(--lead);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
+.titleLead > span { display: block; }
 .titleLine { display: block; white-space: nowrap; }
 /* The light face ships only weight 300, so the bold word uses the site font. */
 .title strong { font-family: var(--font-manrope), sans-serif; font-weight: 700; }
@@ -208,12 +215,19 @@
 @media (min-width: 640px) {
   .header .consult { display: inline-flex; }
   .copy { padding-bottom: 44px; }
+  .titleLead > span { display: inline; }
+  .title {
+    --lead: min(var(--room) / var(--lead-em), 14vw, 19vh);
+    --line: calc(var(--lead) * 0.44);
+  }
 }
 
 @media (min-width: 768px) {
   .hero { --gap: 12px; --radius: 20px; --corner: 96px; }
   .photo { --hero-photo-transform: translate(0, -11%) scale(1.25); }
-  .title { font-size: calc(3.2rem * var(--fit)); }
+  /* The open contact card stands beside the headline on tablets. */
+  .title { --room: calc(100vw - 2 * var(--gap) - var(--pad) - 312px - 24px); }
+  .standalone .title { --room: calc(100vw - 2 * var(--gap) - 2 * var(--pad)); }
 }
 
 @media (min-width: 1024px) {
@@ -226,7 +240,11 @@
     padding-right: calc(var(--notch-w) + clamp(24px, 4.2vw, 92px));
     padding-bottom: clamp(36px, 4vw, 72px);
   }
-  .title { font-size: min(4.4vw, 9vh, 104px); }
+  /* On the homepage the headline shares its row with the circle and the contact card. */
+  .title {
+    --room: calc(100vw - 2 * var(--gap) - var(--pad) - var(--notch-w) - clamp(24px, 4.2vw, 92px) - clamp(132px, 9.7vw, 194px) - 28px);
+    --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
+  }
 }
 
 @media (min-width: 1280px) {
@@ -280,7 +298,8 @@
 }
 /* Phones in landscape: shrink the headline so the page still fits without scrolling. */
 @media (max-height: 480px) {
-  .standalone .title { font-size: min(3.2rem, 9.5vh); }
+  .standalone .title { --lead: min(var(--room) / var(--lead-em), 9.75vw, 23vh); --line: calc(var(--lead) * 0.44); }
+  .standalone .titleLead > span { display: inline; }
 }
 :global(body):has(> .standalone) > :not(.standalone) { display: none !important; }
 
