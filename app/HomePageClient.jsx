@@ -794,11 +794,10 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       {/* Hero Section */}
       <section ref={heroRef} className={`${heroStyles.hero} ${heroLight.variable}`} data-testid="hero-section">
         <div className={heroStyles.card}>
-          {/* Photo stays locked to the viewport; the card clips it as it scrolls away. */}
+          {/* Photo stays locked to the viewport; the hero clips it as it scrolls away. */}
           <div ref={heroBgRef} className={heroStyles.photo} data-testid="hero-background">
             <HeroPhoto />
           </div>
-          <div className={heroStyles.notch} aria-hidden="true" />
 
           <header className={heroStyles.header}>
             <Link href="/" className={heroStyles.logo} aria-label="Domy v Itálii" data-testid="hero-logo-link">

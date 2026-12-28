@@ -1,29 +1,24 @@
-/* Homepage hero: an inset rounded photo card with the headline bottom-left. */
+/* Homepage hero: a full-bleed photo with the headline bottom-left. */
 .hero {
   --peach: #f2b57c;
   --peach-logo: #d99562;
   --navy: #0e152e;
-  --page: #f7f4ed;
-  --gap: 10px;
-  --radius: 18px;
-  --corner: 72px;
-  --pad: clamp(20px, 3.8vw, 76px);
-  /* Room the open contact card needs, measured from the photo card's corner. */
-  --notch-w: 0px;
+  /* Distance of the logo and headline from the viewport edges. */
+  --pad: clamp(22px, 3.35vw, 64px);
+  /* Room the open contact card needs, measured from the right edge. */
+  --contact-w: 0px;
   position: relative;
   width: 100%;
-  padding: var(--gap);
-  background: var(--page);
+  background: var(--navy);
 }
 
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 2 * var(--gap));
-  min-height: calc(100svh - 2 * var(--gap));
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
-  border-radius: var(--radius) var(--radius) var(--corner) var(--radius);
   color: #fff;
   isolation: isolate;
 }
@@ -55,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: clamp(18px, 2.6vw, 48px) var(--pad) 0;
+  padding: var(--pad) var(--pad) 0;
 }
 
 .logo { display: block; flex-shrink: 0; border-radius: 4px; }
@@ -114,8 +109,8 @@
 .menu {
   position: absolute;
   top: calc(100% + 10px);
-  left: var(--gap);
-  right: var(--gap);
+  left: 10px;
+  right: 10px;
   display: flex;
   flex-direction: column;
   max-height: calc(100svh - 150px);
@@ -152,12 +147,12 @@
   align-items: flex-start;
   justify-content: flex-end;
   gap: 28px;
-  padding: 32px var(--pad) 28px;
+  padding: 32px var(--pad) var(--pad);
 }
 
 .title {
   /* Free width for the headline, and the em widths of its longest lines, so it always fits. */
-  --room: calc(100vw - 2 * var(--gap) - 2 * var(--pad));
+  --room: calc(100vw - 2 * var(--pad));
   --lead-em: 5;
   --half-em: 2.85;
   --line-em: 10;
@@ -209,12 +204,8 @@
 
 .hero :is(a, button):focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
 
-/* The cut-out that frames the open contact card, as in the design. */
-.notch { display: none; }
-
 @media (min-width: 640px) {
   .header .consult { display: inline-flex; }
-  .copy { padding-bottom: 44px; }
   .titleLead > span { display: inline; }
   .title {
     --lead: min(var(--room) / var(--lead-em), 14vw, 19vh);
@@ -223,26 +214,24 @@
 }
 
 @media (min-width: 768px) {
-  .hero { --gap: 12px; --radius: 20px; --corner: 96px; }
   .photo { --hero-photo-transform: translate(0, -11%) scale(1.25); }
   /* The open contact card stands beside the headline on tablets. */
-  .title { --room: calc(100vw - 2 * var(--gap) - var(--pad) - 312px - 24px); }
-  .standalone .title { --room: calc(100vw - 2 * var(--gap) - 2 * var(--pad)); }
+  .title { --room: calc(100vw - var(--pad) - 312px - 24px); }
+  .standalone .title { --room: calc(100vw - 2 * var(--pad)); }
 }
 
 @media (min-width: 1024px) {
-  .hero { --notch-w: 312px; }
+  .hero { --contact-w: 312px; }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
   .copy {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-    padding-right: calc(var(--notch-w) + clamp(24px, 4.2vw, 92px));
-    padding-bottom: clamp(36px, 4vw, 72px);
+    padding-right: calc(var(--contact-w) + clamp(24px, 4.2vw, 92px));
   }
   /* On the homepage the headline shares its row with the circle and the contact card. */
   .title {
-    --room: calc(100vw - 2 * var(--gap) - var(--pad) - var(--notch-w) - clamp(24px, 4.2vw, 92px) - clamp(132px, 9.7vw, 194px) - 28px);
+    --room: calc(100vw - var(--pad) - var(--contact-w) - clamp(24px, 4.2vw, 92px) - clamp(132px, 9.7vw, 194px) - 28px);
     --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
 }
@@ -253,49 +242,8 @@
   .hero .menuButton, .menu { display: none; }
 }
 
-@media (min-width: 768px) and (min-height: 680px) {
-  .notch {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 15;
-    display: block;
-    width: 312px;
-    height: 500px;
-    border-top-left-radius: var(--radius);
-    background: var(--page);
-    pointer-events: none;
-    transform: translate(calc(100% + var(--corner)), calc(100% + var(--radius)));
-    transition: transform 600ms ease-in-out;
-  }
-  .notch::before, .notch::after { content: ''; position: absolute; }
-  .notch::before {
-    right: 0;
-    bottom: 100%;
-    width: var(--radius);
-    height: var(--radius);
-    background: radial-gradient(circle at 0 0, transparent calc(var(--radius) - 0.5px), var(--page) var(--radius));
-  }
-  .notch::after {
-    right: 100%;
-    bottom: 0;
-    width: var(--corner);
-    height: var(--corner);
-    background: radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), var(--page) var(--corner));
-  }
-  :global(body):has(:global([data-testid='concierge-panel'])) .notch { transform: none; }
-  /* Square the covered corner once the cut-out is in place; its rounded edge would show as a hairline. */
-  :global(body):has(:global([data-testid='concierge-panel'])) .card {
-    border-bottom-right-radius: 0;
-    transition: border-bottom-right-radius 0s 600ms;
-  }
-}
-
-/* Isolated /hero review page: plain corners, full viewport, no global overlays. */
-.standalone .card {
-  min-height: calc(100dvh - 2 * var(--gap));
-  border-radius: var(--radius);
-}
+/* Isolated /hero review page: full viewport, no global overlays. */
+.standalone .card { min-height: 100dvh; }
 /* Phones in landscape: shrink the headline so the page still fits without scrolling. */
 @media (max-height: 480px) {
   .standalone .title { --lead: min(var(--room) / var(--lead-em), 9.75vw, 23vh); --line: calc(var(--lead) * 0.44); }
@@ -307,7 +255,6 @@
   .enter { animation: heroFade 800ms ease-in-out both; animation-delay: var(--d, 0ms); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .notch { transition: none; }
   .menu { animation: none; }
 }
 
