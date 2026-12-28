@@ -14,9 +14,9 @@ const HERO_TITLE = {
 }
 
 const HERO_CTA = {
-  cs: { label: 'Prohlédnout domy', note: 'Nabídka z celé Itálie', second: 'Konzultace zdarma' },
-  it: { label: 'Vedi le case', note: 'Immobili in tutta Italia', second: 'Consulenza gratuita' },
-  en: { label: 'Browse homes', note: 'Properties across Italy', second: 'Free consultation' },
+  cs: { label: 'Prohlédnout domy', second: 'Konzultace zdarma' },
+  it: { label: 'Vedi le case', second: 'Consulenza gratuita' },
+  en: { label: 'Browse homes', second: 'Free consultation' },
 }
 
 const HERO_IMAGES = [
@@ -72,8 +72,7 @@ export function HeroCta({ language }) {
     <div className={`${heroStyles.enter} ${heroStyles.ctaWrap}`} style={{ '--d': '120ms' }}>
       <Link href="/properties" className={heroStyles.cta} data-language={language} data-testid="hero-cta">
         <span className={heroStyles.ctaText}>
-          <span className={heroStyles.ctaLabel}>{copy.label}</span>{' '}
-          <span className={heroStyles.ctaNote}>{copy.note}</span>
+          <span className={heroStyles.ctaLabel}>{copy.label}</span>
         </span>
         <span className={heroStyles.ctaArrow}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
       </Link>
