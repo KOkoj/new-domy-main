@@ -491,13 +491,13 @@
 /* Desktop: the headline has the left side to itself. The CTA closes the bottom row between it and the video widget. */
 @media (min-width: 1024px) {
   .hero {
-    --cta-h: clamp(50px, 3.5vw, 60px);
+    --cta-h: clamp(56px, 3.9vw, 74px);
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
   /* Two columns: headline and paragraph on the left, the two buttons stacked on the right, then the video. */
-  .copy { --cta-col: clamp(220px, 15vw, 270px); --col-gap: clamp(32px, 3vw, 56px); }
+  .copy { --cta-col: clamp(250px, 17.5vw, 340px); --col-gap: clamp(32px, 3vw, 56px); }
   /* Text, buttons and video share one row with equal gaps: the row runs up to the video's left edge. */
   .copy > div {
     display: grid;
@@ -525,7 +525,7 @@
   .ctaWrap { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
   .ctaWrap > a { width: 100%; min-width: 0; box-sizing: border-box; }
   .hero .cta { gap: 12px; }
-  .ctaLabel, .hero .ctaSecondary { font-size: clamp(15px, 1.1vw, 18px); }
+  .ctaLabel, .hero .ctaSecondary { font-size: clamp(16px, 1.2vw, 22px); }
   .titleSupport { max-width: none; font-size: calc(var(--lead) * var(--lead-em) / var(--support-em)); }
   .supportLine { display: block; white-space: nowrap; }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
