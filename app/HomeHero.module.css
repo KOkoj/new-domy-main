@@ -1,0 +1,291 @@
+/* Homepage hero: an inset rounded photo card with the headline bottom-left. */
+.hero {
+  --peach: #f2b57c;
+  --peach-logo: #d99562;
+  --navy: #0e152e;
+  --page: #f7f4ed;
+  --gap: 10px;
+  --radius: 18px;
+  --corner: 72px;
+  --pad: clamp(20px, 3.8vw, 76px);
+  /* Room the open contact card needs, measured from the photo card's corner. */
+  --notch-w: 0px;
+  position: relative;
+  width: 100%;
+  padding: var(--gap);
+  background: var(--page);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 2 * var(--gap));
+  min-height: calc(100svh - 2 * var(--gap));
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) var(--corner) var(--radius);
+  color: #fff;
+  isolation: isolate;
+}
+
+/* Photo framing. Percentages are relative to the card. */
+.photo {
+  --hero-photo-transform: translate(0, -9%) scale(1.2);
+  --hero-photo-position: 66% center;
+  position: absolute;
+  inset: 0;
+  background: var(--navy);
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background:
+    radial-gradient(ellipse 75% 70% at 0% 100%, rgba(14, 21, 46, 0.62) 0%, rgba(14, 21, 46, 0) 100%),
+    linear-gradient(180deg, rgba(14, 21, 46, 0.44) 0%, rgba(14, 21, 46, 0) 30%),
+    rgba(22, 31, 62, 0.56);
+}
+
+/* Header */
+.header {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(18px, 2.6vw, 48px) var(--pad) 0;
+}
+
+.logo { display: block; flex-shrink: 0; border-radius: 4px; }
+.logoMark {
+  display: block;
+  width: clamp(84px, 7vw, 124px);
+  aspect-ratio: 416.25 / 323.72;
+  background: var(--peach-logo);
+  -webkit-mask: url('/solo logo.svg') center / contain no-repeat;
+  mask: url('/solo logo.svg') center / contain no-repeat;
+}
+
+.nav { display: none; }
+/* The logo already links home. */
+.nav [data-testid='hero-nav-home-link'] { display: none; }
+.hero .nav > a, .hero .nav > div > button { color: rgba(255, 255, 255, 0.92); }
+.hero .nav > a:hover, .hero .nav > div > button:hover { color: var(--peach); }
+.nav svg { width: 18px; height: 18px; }
+
+.actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+
+.hero .quiet button[aria-haspopup] { background: transparent; color: rgba(255, 255, 255, 0.85); padding-inline: 10px; min-height: 44px; }
+.hero .quiet button[aria-haspopup]:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.quiet button[aria-haspopup] svg { width: 16px; height: 16px; }
+
+.hero .iconButton {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
+}
+.hero .iconButton:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.hero .consult {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-left: 8px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--peach);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 250ms ease-in-out;
+}
+.hero .consult:hover { background: #f8cda3; }
+
+/* Mobile menu */
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: var(--gap);
+  right: var(--gap);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 150px);
+  padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: #16203f;
+  box-shadow: 0 18px 40px rgba(8, 14, 32, 0.4);
+  animation: menuIn 250ms ease-in-out both;
+}
+.menuLink {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+.menuLink:hover { background: rgba(255, 255, 255, 0.08); }
+.menu .consult { display: flex; margin: 8px 4px 4px; }
+.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+
+/* Copy */
+.copy {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 28px;
+  padding: 32px var(--pad) 28px;
+}
+
+.title {
+  margin: 0;
+  color: var(--peach);
+  font-family: var(--font-hero-light), var(--font-manrope), sans-serif;
+  /* --fit scales the longer Italian and English lines to the same column. */
+  --fit: 1;
+  font-size: calc(clamp(2.3rem, 11.2vw, 3.5rem) * var(--fit));
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.title[data-language='it'] { --fit: 0.83; }
+.title[data-language='en'] { --fit: 0.88; }
+.titleLead {
+  display: block;
+  margin: 0 0 0.16em -0.05em;
+  font-size: 2.4em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.titleLine { display: block; white-space: nowrap; }
+/* The light face ships only weight 300, so the bold word uses the site font. */
+.title strong { font-family: var(--font-manrope), sans-serif; font-weight: 700; }
+
+.hero .circle {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: clamp(132px, 9.7vw, 194px);
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 0 2px var(--peach);
+  border-radius: 50%;
+  color: var(--peach);
+  font-size: clamp(16px, 1.25vw, 25px);
+  font-weight: 400;
+  line-height: 1.38;
+  text-align: center;
+  transition: background-color 300ms ease-in-out;
+}
+.circle span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
+.circle svg { width: 1.15em; height: 1.15em; margin-top: 0.35em; }
+.hero .circle:hover { background: rgba(242, 181, 124, 0.16); }
+
+.hero :is(a, button):focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
+
+/* The cut-out that frames the open contact card, as in the design. */
+.notch { display: none; }
+
+@media (min-width: 640px) {
+  .header .consult { display: inline-flex; }
+  .copy { padding-bottom: 44px; }
+}
+
+@media (min-width: 768px) {
+  .hero { --gap: 12px; --radius: 20px; --corner: 96px; }
+  .photo { --hero-photo-transform: translate(0, -11%) scale(1.25); }
+  .title { font-size: calc(3.2rem * var(--fit)); }
+}
+
+@media (min-width: 1024px) {
+  .hero { --notch-w: 312px; }
+  .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
+  .copy {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-right: calc(var(--notch-w) + clamp(24px, 4.2vw, 92px));
+    padding-bottom: clamp(36px, 4vw, 72px);
+  }
+  .title { font-size: min(4.4vw, 9vh, 104px); }
+}
+
+@media (min-width: 1280px) {
+  .nav { display: flex; align-items: center; gap: 2px; margin-inline: auto; }
+  .actions { margin-left: 0; }
+  .hero .menuButton, .menu { display: none; }
+}
+
+@media (min-width: 768px) and (min-height: 680px) {
+  .notch {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 15;
+    display: block;
+    width: 312px;
+    height: 500px;
+    border-top-left-radius: var(--radius);
+    background: var(--page);
+    pointer-events: none;
+    transform: translate(calc(100% + var(--corner)), calc(100% + var(--radius)));
+    transition: transform 600ms ease-in-out;
+  }
+  .notch::before, .notch::after { content: ''; position: absolute; }
+  .notch::before {
+    right: 0;
+    bottom: 100%;
+    width: var(--radius);
+    height: var(--radius);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--radius) - 0.5px), var(--page) var(--radius));
+  }
+  .notch::after {
+    right: 100%;
+    bottom: 0;
+    width: var(--corner);
+    height: var(--corner);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), var(--page) var(--corner));
+  }
+  :global(body):has(:global([data-testid='concierge-panel'])) .notch { transform: none; }
+  /* Square the covered corner once the cut-out is in place; its rounded edge would show as a hairline. */
+  :global(body):has(:global([data-testid='concierge-panel'])) .card {
+    border-bottom-right-radius: 0;
+    transition: border-bottom-right-radius 0s 600ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: heroFade 800ms ease-in-out both; animation-delay: var(--d, 0ms); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notch { transition: none; }
+  .menu { animation: none; }
+}
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 1; transform: none; }
+}

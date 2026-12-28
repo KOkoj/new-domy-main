@@ -4,8 +4,9 @@ import { useState, useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Manrope } from 'next/font/google'
 import Lenis from 'lenis'
-import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, Search, User, Menu, X } from 'lucide-react'
+import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, ArrowRight, User, Menu, X } from 'lucide-react'
 import BackgroundImageTransition from '@/components/BackgroundImageTransition'
 import ConciergeContact from '@/components/ConciergeContact'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
@@ -19,11 +20,44 @@ import { trackClientEvent } from '@/lib/trackClientEvent'
 import { flushPendingFavorites, rememberPendingFavorite } from '@/lib/pendingFavorites'
 import FormPrivacyNotice from '@/components/legal/FormPrivacyNotice'
 import Navigation from '../components/Navigation'
-import { LanguageMenu, SiteNavMenu } from '../components/SiteNavControls'
+import { LanguageMenu, SiteNavMenu, getSiteNav } from '../components/SiteNavControls'
 import { supabase } from '../lib/supabase'
+import heroStyles from './HomeHero.module.css'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName } from '../lib/siteAuthUser'
 import { t } from '../lib/translations'
 import { readLanguageFromBrowser, readCurrencyFromBrowser, persistLanguage, persistCurrency, DEFAULT_LANGUAGE, DEFAULT_CURRENCY, getInitialLanguage, getInitialCurrency } from '../lib/userPreferences'
+
+// Light weight for the hero headline only; the shared site font starts at 400.
+const heroLight = Manrope({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-hero-light',
+  weight: ['300'],
+})
+
+const HERO_COPY = {
+  cs: {
+    context: 'Dům v Itálii: ',
+    lead: 'Italská', second: 'pohoda pro vás,', bold: 'razítka', rest: ' pro nás.',
+    circle: ['vybrané', 'nemovitosti'],
+    consult: 'Konzultace zdarma', login: 'Přihlásit / Registrovat', account: 'Můj účet',
+    openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu',
+  },
+  it: {
+    context: 'Casa in Italia: ',
+    lead: 'Relax', second: 'italiano per voi,', bold: 'burocrazia', rest: ' per noi.',
+    circle: ['immobili', 'selezionati'],
+    consult: 'Consulenza gratuita', login: 'Accedi / Registrati', account: 'Il mio account',
+    openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu',
+  },
+  en: {
+    context: 'A home in Italy: ',
+    lead: 'Italian', second: 'ease for you,', bold: 'paperwork', rest: ' for us.',
+    circle: ['selected', 'properties'],
+    consult: 'Free consultation', login: 'Login / Register', account: 'My account',
+    openMenu: 'Open menu', closeMenu: 'Close menu',
+  },
+}
 
 const WEBINAR_REGION_VALUES = [
   'abruzzo', 'basilicata', 'calabria', 'campania', 'emilia-romagna',
@@ -55,7 +89,8 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       webpSrcSet: '/hero-mlha-1280.webp 1280w, /hero-mlha-1920.webp 1920w, /hero-mlha-2560.webp 2560w, /hero-mlha.webp 3840w',
       sizes: '150vw',
       alt: 'Mlha a dům v toskánské krajině',
-      transform: 'translate(-22%, 8%) scale(1.5) scaleX(-1)',
+      transform: 'var(--hero-photo-transform)',
+      objectPosition: 'var(--hero-photo-position)',
     },
   ]
   const [favorites, setFavorites] = useState(new Set())
@@ -63,6 +98,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   const { user: siteUser } = useSiteAuthUser()
   const [user, setUser] = useState(null)
   const [isHeroMenuOpen, setIsHeroMenuOpen] = useState(false)
+  const heroMenuButtonRef = useRef(null)
   const [language, setLanguage] = useState(getInitialLanguage)
   const [currency, setCurrency] = useState(getInitialCurrency)
 
@@ -123,6 +159,17 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       delete window.lenis
     }
   }, [])
+
+  useEffect(() => {
+    if (!isHeroMenuOpen) return
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return
+      setIsHeroMenuOpen(false)
+      heroMenuButtonRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [isHeroMenuOpen])
 
   // Keep the hero photo locked to the viewport while the copy scrolls away.
   // position:fixed is trapped by overflow-x:hidden on html, body, and this page.
@@ -758,51 +805,38 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
     window.location.href = '/book-call'
   }
 
+  const heroCopy = HERO_COPY[language] || HERO_COPY.cs
+  const heroMenuLinks = getSiteNav(language).flatMap((item) => (item.type === 'group' ? item.items : [item]))
+  const openLogin = () => {
+    setIsHeroMenuOpen(false)
+    setAuthModalIsFavorite(false)
+    setAuthModalTab('login')
+    setIsAuthModalOpen(true)
+  }
+
   return (
     <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-hidden" data-testid="homepage-container">
       {/* Navigation — the bar appears once the hero has scrolled away */}
       <Navigation appearAfterHero />
 
       {/* Hero Section */}
-      <section
-        ref={heroRef}
-        className="relative w-full overflow-hidden bg-[#0e152e]"
-        style={{ minHeight: '100vh' }}
-        data-testid="hero-section"
-      >
-        {/* Photo stays locked to the viewport; the section clips it as it scrolls away. */}
-        <div ref={heroBgRef} className="pointer-events-none absolute inset-x-0 top-0 h-full min-[1400px]:h-screen" data-testid="hero-background">
-          <BackgroundImageTransition
-            images={heroBackgroundImages}
-            transitionDuration={6000}
-            fadeDuration={1500}
-            className="z-0"
-          />
+      <section ref={heroRef} className={`${heroStyles.hero} ${heroLight.variable}`} data-testid="hero-section">
+        <div className={heroStyles.card}>
+          {/* Photo stays locked to the viewport; the card clips it as it scrolls away. */}
+          <div ref={heroBgRef} className={heroStyles.photo} data-testid="hero-background">
+            <BackgroundImageTransition
+              images={heroBackgroundImages}
+              transitionDuration={6000}
+              fadeDuration={1500}
+              className="z-0"
+            />
+            <div className={heroStyles.shade} />
+          </div>
+          <div className={heroStyles.notch} aria-hidden="true" />
 
-          <div
-            className="absolute inset-0 z-10"
-            style={{
-              background: [
-                'radial-gradient(ellipse 78% 58% at 50% 54%, rgba(14,21,46,0.58) 0%, rgba(14,21,46,0.12) 72%)',
-                'linear-gradient(180deg, rgba(14,21,46,0.84) 0%, rgba(14,21,46,0.58) 18%, rgba(14,21,46,0.46) 38%, rgba(14,21,46,0.52) 62%, rgba(14,21,46,0.68) 100%)',
-              ].join(', '),
-            }}
-          />
-        </div>
-
-        <div className="relative z-20 flex min-h-screen flex-col text-white">
-          <header className="hero-enter relative z-30 mx-auto flex w-full max-w-[1800px] items-center gap-3 overflow-visible px-5 pt-5 sm:px-8 sm:pt-6 xl:px-12">
-            <Link href="/" className="relative z-10 shrink-0" data-testid="hero-logo-link">
-              <Image
-                src="/solo logo.svg"
-                alt="Domy v Itálii"
-                width={124}
-                height={96}
-                priority
-                className={`absolute top-0 left-0 z-30 h-20 w-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.22)] sm:h-24 ${isHeroMenuOpen ? 'opacity-0' : ''}`}
-                data-testid="hero-logo"
-              />
-              <span className="block h-12 w-[6.5rem] sm:w-[7.75rem]" />
+          <header className={heroStyles.header}>
+            <Link href="/" className={heroStyles.logo} aria-label="Domy v Itálii" data-testid="hero-logo-link">
+              <span className={heroStyles.logoMark} data-testid="hero-logo" />
             </Link>
 
             <SiteNavMenu
@@ -810,142 +844,104 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               isActive={(href) => href === '/'}
               tone="hero"
               testIdPrefix="hero-nav-"
-              className="absolute left-1/2 top-5 z-20 hidden h-12 -translate-x-[calc(50%+4.5rem)] items-center sm:top-6 min-[1400px]:flex"
+              className={heroStyles.nav}
             />
 
-            <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+            <div className={heroStyles.actions}>
               <LanguageMenu
                 language={language}
                 onChange={handleLanguageChange}
                 testIdPrefix="hero-language-"
+                className={heroStyles.quiet}
               />
 
               {user ? (
                 <Link
                   href="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-4 py-2 text-base font-medium text-white backdrop-blur-sm"
+                  className={heroStyles.iconButton}
+                  aria-label={heroCopy.account}
+                  title={user.user_metadata?.name || getUserDisplayName(user, null) || user.email}
+                  data-testid="hero-account-link"
                 >
-                  {user.user_metadata?.name || getUserDisplayName(user, null) || user.email}
+                  <User className="h-5 w-5" />
                 </Link>
               ) : (
                 <button
                   type="button"
-                  onClick={() => { setAuthModalIsFavorite(false); setAuthModalTab('login'); setIsAuthModalOpen(true) }}
-                  className="inline-flex items-center gap-2 rounded-full border-0 bg-[#1b2642] px-6 py-3 text-base font-medium leading-none text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)] transition-colors duration-200 hover:bg-[#243056]"
+                  onClick={openLogin}
+                  className={heroStyles.iconButton}
+                  aria-label={heroCopy.login}
+                  title={heroCopy.login}
                   data-testid="hero-login-button"
                 >
-                  <User className="h-4 w-4" />
-                  <span className="hidden sm:inline">
-                    {language === 'cs' ? 'Přihlásit / Registrovat' : language === 'it' ? 'Accedi / Registrati' : 'Login / Register'}
-                  </span>
+                  <User className="h-5 w-5" />
                 </button>
               )}
 
+              <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
+                {heroCopy.consult}
+              </Link>
+
               <button
+                ref={heroMenuButtonRef}
                 type="button"
-                className="rounded-lg p-2 text-white transition-colors hover:bg-white/10 min-[1400px]:hidden"
+                className={`${heroStyles.iconButton} ${heroStyles.menuButton}`}
                 onClick={() => setIsHeroMenuOpen((open) => !open)}
-                aria-label={language === 'cs' ? 'Menu' : language === 'it' ? 'Menu' : 'Menu'}
+                aria-label={isHeroMenuOpen ? heroCopy.closeMenu : heroCopy.openMenu}
+                aria-expanded={isHeroMenuOpen}
+                aria-controls={isHeroMenuOpen ? 'hero-mobile-menu' : undefined}
                 data-testid="hero-menu-button"
               >
                 {isHeroMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </button>
             </div>
-          </header>
 
-          {isHeroMenuOpen && (
-            <div className="container relative z-40 mx-auto px-4 pt-3 min-[1400px]:hidden">
-              <div className="flex max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto rounded-xl border border-white/20 bg-[rgba(14,21,46,0.88)] p-2">
-                {[
-                  { href: '/', label: language === 'cs' ? 'Domů' : language === 'it' ? 'Casa' : 'Home' },
-                  { href: '/properties', label: language === 'cs' ? 'Nemovitosti' : language === 'it' ? 'Proprietà' : 'Properties' },
-                  { href: '/regions', label: language === 'cs' ? 'Regiony' : language === 'it' ? 'Regioni' : 'Regions' },
-                  { href: '/process', label: language === 'cs' ? 'Náš proces' : language === 'it' ? 'Il nostro processo' : 'Our Process' },
-                  { href: '/blog', label: language === 'cs' ? 'Články' : language === 'it' ? 'Articoli' : 'Articles' },
-                  { href: '/faq', label: 'FAQ' },
-                  { href: '/about', label: language === 'cs' ? 'O nás' : language === 'it' ? 'Chi siamo' : 'About' },
-                  { href: '/reference', label: language === 'cs' ? 'Reference' : language === 'it' ? 'Referenze' : 'References' },
-                  { href: '/contact', label: language === 'cs' ? 'Kontakt' : language === 'it' ? 'Contatto' : 'Contact' },
-                ].map(({ href, label }) => (
+            {isHeroMenuOpen && (
+              <nav id="hero-mobile-menu" className={heroStyles.menu} data-lenis-prevent data-testid="hero-mobile-menu">
+                {heroMenuLinks.map(({ href, label }) => (
                   <Link
                     key={href}
                     href={href}
                     onClick={() => setIsHeroMenuOpen(false)}
-                    className={`rounded-lg px-3 py-2.5 text-base transition-colors ${
-                      href === '/'
-                        ? 'bg-white/10 text-white shadow-[inset_3px_0_0_0_#c48759]'
-                        : 'text-white/90 hover:bg-white/10 hover:text-white'
-                    }`}
+                    className={heroStyles.menuLink}
                     aria-current={href === '/' ? 'page' : undefined}
                   >
                     {label}
                   </Link>
                 ))}
-                <div className="mt-2 border-t border-white/15 px-3 pt-4">
-                  <p className="mb-3 text-sm font-semibold text-white/80">
-                    {language === 'cs' ? 'Sledujte nás' : language === 'it' ? 'Seguici' : 'Follow us'}
-                  </p>
+                {user ? (
+                  <Link href="/dashboard" className={heroStyles.menuLink}>{heroCopy.account}</Link>
+                ) : (
+                  <button type="button" onClick={openLogin} className={heroStyles.menuLink}>{heroCopy.login}</button>
+                )}
+                <Link href="/contact" onClick={() => setIsHeroMenuOpen(false)} className={heroStyles.consult}>
+                  {heroCopy.consult}
+                </Link>
+                <div className={heroStyles.menuSocial}>
                   <SocialLinks tone="hero" testIdPrefix="hero-menu-social" />
                 </div>
-              </div>
-            </div>
-          )}
+              </nav>
+            )}
+          </header>
 
-          <div className="container relative z-10 mx-auto flex w-full flex-1 flex-col items-center justify-center px-4 pb-24 pt-20 text-center sm:pb-16 sm:pt-16 min-[1400px]:pt-0" data-testid="hero-copy">
-            <h1
-              className="hero-enter max-w-4xl font-bold text-white text-hero"
-              style={{
-                textShadow: '0 2px 16px rgba(0,0,0,0.35)',
-                textWrap: 'balance',
-                '--d': '140ms',
-              }}
-              data-testid="hero-title"
-            >
-              {language === 'cs' ? 'Pomáháme Čechům koupit dům v Itálii.' :
-               language === 'it' ? 'Aiutiamo i cechi a comprare casa in Italia.' :
-               'We help Czechs buy a home in Italy.'}
+          <div className={heroStyles.copy} data-testid="hero-copy">
+            <h1 className={`${heroStyles.title} ${heroStyles.enter}`} data-language={language} data-testid="hero-title">
+              <span className="sr-only">{heroCopy.context}</span>
+              <span className={heroStyles.titleLead}>{heroCopy.lead}</span>{' '}
+              <span className={heroStyles.titleLine}>{heroCopy.second}</span>{' '}
+              <span className={heroStyles.titleLine}><strong>{heroCopy.bold}</strong>{heroCopy.rest}</span>
             </h1>
 
-            <p className="hero-enter mt-5 text-xl font-normal leading-snug text-white/90 sm:text-2xl" style={{ '--d': '300ms' }}>
-              {language === 'cs' ? <>Právní, technická i praktická podpora<br />během celého procesu.</> :
-               language === 'it' ? <>Supporto legale, tecnico e pratico<br />durante tutto il processo.</> :
-               <>Legal, technical, and practical support<br />throughout the entire process.</>}
-            </p>
-
-            <div className="hero-enter-line mt-6 flex items-center justify-center" style={{ '--d': '460ms' }} aria-hidden="true" data-testid="hero-tricolor">
-              <span className="h-[3px] w-14 rounded-l-full bg-[#009246] sm:w-16" />
-              <span className="h-[3px] w-14 bg-white sm:w-16" />
-              <span className="h-[3px] w-14 rounded-r-full bg-[#CE2B37] sm:w-16" />
-            </div>
-
-            <div className="hero-enter mt-6 grid w-full max-w-md grid-cols-2 gap-5 sm:inline-grid sm:w-auto sm:max-w-none" style={{ '--d': '560ms' }}>
-              <Link
-                href="/properties"
-                className="col-span-2 inline-flex items-center justify-center gap-2 rounded-[99px] border-0 bg-white/10 px-6 py-3 text-lg font-semibold text-white shadow-[inset_0_0_0_1px_#fff] transition-colors duration-200 hover:bg-white/20"
-                data-testid="hero-properties-link"
-              >
-                <Search className="h-5 w-5" />
-                <span>
-                  {language === 'cs' ? 'Prohledat vybrané nemovitosti' :
-                   language === 'it' ? 'Sfoglia gli immobili disponibili' :
-                   'Browse available properties'}
-                </span>
-              </Link>
-              <Link
-                href="/contact"
-                data-testid="hero-consultation-link"
-                className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#c7895b] to-[#996945] px-6 py-3 text-lg font-semibold text-white shadow-[0_8px_18px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-1 hover:from-[#e8bc8a] hover:to-[#c48759] hover:shadow-[0_16px_30px_rgba(0,0,0,0.35)]"
-              >
-                {language === 'cs' ? 'Konzultace zdarma' : language === 'it' ? 'Consulenza gratuita' : 'Free consultation'}
-              </Link>
-              <Link
-                href="/process"
-                data-testid="hero-process-link"
-                className="inline-flex items-center justify-center rounded-lg border-0 bg-white px-6 py-3 text-lg font-semibold text-[#0e152e] shadow-[0_8px_18px_rgba(0,0,0,0.18)] transition duration-200 hover:-translate-y-1 hover:bg-[#1b2642] hover:text-white hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.7),0_16px_30px_rgba(0,0,0,0.35)]"
-              >
-                {language === 'cs' ? 'Náš proces' : language === 'it' ? 'Il nostro processo' : 'Our process'}
-              </Link>
-            </div>
+            <Link
+              href="/properties"
+              className={`${heroStyles.circle} ${heroStyles.enter}`}
+              style={{ '--d': '200ms' }}
+              data-testid="hero-properties-link"
+            >
+              <span>{heroCopy.circle[0]}</span>{' '}
+              <span>{heroCopy.circle[1]}</span>
+              <ArrowRight strokeWidth={1.5} aria-hidden="true" />
+            </Link>
           </div>
           <ConciergeContact language={language} />
         </div>
