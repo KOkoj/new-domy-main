@@ -57,7 +57,9 @@ export function HeroTitle({ language }) {
         </span>
       </h1>
       <p className={`${heroStyles.titleSupport} ${heroStyles.enter}`} style={{ '--d': '60ms' }} data-testid="hero-support">
-        {copy.support}
+        {copy.support.split(/(?<=\.)\s+/).map((part, i) => (
+          <span key={i} className={heroStyles.supportLine}>{part} </span>
+        ))}
       </p>
     </>
   )

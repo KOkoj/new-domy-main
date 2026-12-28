@@ -306,12 +306,18 @@
   margin: clamp(14px, 1.4vw, 22px) 0 0;
   color: var(--peach);
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(20px, 1.55vw, 24px);
+  font-size: clamp(19px, 1.7vw, 27px);
   font-weight: 300;
   line-height: 1.45;
   letter-spacing: -0.005em;
   text-wrap: pretty;
   text-shadow: 0 1px 14px rgba(14, 21, 46, 0.45), 0 0 40px rgba(14, 21, 46, 0.35);
+}
+
+/* From 1280 px the paragraph runs as two lines, one sentence per line. */
+@media (min-width: 1280px) {
+  .titleSupport { max-width: none; }
+  .supportLine { display: block; white-space: nowrap; }
 }
 
 /* Main CTA: the only filled peach shape in the hero. */
