@@ -1,5 +1,7 @@
 import heroStyles from '../HomeHero.module.css'
-import { HeroCta, HeroPhoto, HeroTitle } from '../HomeHeroParts'
+import { HeroPhoto } from '../HomeHeroParts'
+import HeroReviewContent from '../HeroReviewContent'
+import HeroHeader from '../HeroHeader'
 
 // Isolated review page: photo, logo, headline, and main CTA only.
 export const metadata = {
@@ -15,17 +17,8 @@ export default function HeroReviewPage() {
         <div className={heroStyles.photo} data-testid="hero-background">
           <HeroPhoto />
         </div>
-        <div className={heroStyles.header}>
-          <span className={heroStyles.logo} role="img" aria-label="Domy v Itálii">
-            <span className={heroStyles.logoMark} data-testid="hero-logo" />
-          </span>
-        </div>
-        <div className={heroStyles.copy} data-testid="hero-copy">
-          <div>
-            <HeroTitle language="cs" />
-            <HeroCta language="cs" />
-          </div>
-        </div>
+        <HeroHeader />
+        <HeroReviewContent />
       </div>
     </main>
   )

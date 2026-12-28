@@ -6,7 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Lenis from 'lenis'
 import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, ArrowRight, User, Menu, X } from 'lucide-react'
-import ConciergeContact from '@/components/ConciergeContact'
+import HeroVideoWidget from '@/components/HeroVideoWidget'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
 
@@ -906,7 +906,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               <ArrowRight strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-          <ConciergeContact language={language} />
+          <HeroVideoWidget language={language} />
         </div>
       </section>
 
