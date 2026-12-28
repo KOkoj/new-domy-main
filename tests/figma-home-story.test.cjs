@@ -6,9 +6,22 @@ const root = path.join(__dirname, '..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
 const story = JSON.parse(read('data/lucie-benesova-story.json'))
 
-test('homepage contact is scoped to the homepage and remains dismissible and callable', () => {
-  assert.match(read('app/HomePageClient.jsx'), /<Navigation appearAfterHero \/>/)
-  assert.match(read('app/HomePageClient.jsx'), /<ConciergeContact language=\{language\} \/>/)
+test('homepage hero leads to the contact page through one main CTA and a dismissible video widget', () => {
+  const home = read('app/HomePageClient.jsx')
+  assert.match(home, /<Navigation appearAfterHero \/>/)
+  assert.match(home, /<HeroCta language=\{language\} \/>/)
+  assert.match(home, /<HeroVideoWidget language=\{language\} \/>/)
+  assert.ok(!home.includes('ConciergeContact'), 'the video widget replaced the contact card on the homepage')
+  assert.match(read('app/HomeHeroParts.jsx'), /href="\/contact"[^>]*data-testid="hero-cta"/)
+  const widget = read('components/HeroVideoWidget.jsx')
+  assert.match(widget, /href="\/contact"[^>]*data-testid="hero-video-cta"/)
+  assert.match(widget, /sessionStorage\.setItem\(STORAGE_KEY, '1'\)/)
+  assert.match(widget, /e\.key === 'Escape'/)
+  assert.match(widget, /prefers-reduced-motion: reduce/)
+})
+
+test('contact card on the story page remains dismissible and callable', () => {
+  assert.match(read('app/blog/pribeh-lucie-benesove-1/page.jsx'), /<ConciergeContact language="cs" \/>/)
   const contact = read('components/ConciergeContact.jsx')
   assert.match(contact, /tel:\$\{CONTACT_PHONE_E164\}/)
   assert.match(contact, /role: 'konzultantka'/)

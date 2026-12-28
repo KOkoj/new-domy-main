@@ -13,9 +13,9 @@ const HERO_TITLE = {
 }
 
 const HERO_CTA = {
-  cs: 'Najdeme vám dům',
-  it: 'Troviamo la vostra casa',
-  en: 'We’ll find your home',
+  cs: { label: 'Najdeme vám dům', note: 'První konzultace zdarma' },
+  it: { label: 'Troviamo la vostra casa', note: 'Prima consulenza gratuita' },
+  en: { label: 'We’ll find your home', note: 'Free first consultation' },
 }
 
 const HERO_IMAGES = [
@@ -60,12 +60,16 @@ export function HeroTitle({ language }) {
 }
 
 export function HeroCta({ language }) {
+  const copy = HERO_CTA[language] || HERO_CTA.cs
   return (
-    // The wrapper carries the entrance animation, which would otherwise override the hover lift.
+    // The wrapper carries the entrance animation, which would otherwise override the CTA's own transitions.
     <div className={`${heroStyles.enter} ${heroStyles.ctaWrap}`} style={{ '--d': '120ms' }}>
-      <Link href="/contact" className={heroStyles.cta} data-testid="hero-cta">
-        {HERO_CTA[language] || HERO_CTA.cs}
-        <ArrowRight strokeWidth={2} aria-hidden="true" />
+      <Link href="/contact" className={heroStyles.cta} data-language={language} data-testid="hero-cta">
+        <span className={heroStyles.ctaText}>
+          <span className={heroStyles.ctaLabel}>{copy.label}</span>{' '}
+          <span className={heroStyles.ctaNote}>{copy.note}</span>
+        </span>
+        <span className={heroStyles.ctaArrow}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
       </Link>
     </div>
   )

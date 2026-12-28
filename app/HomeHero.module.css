@@ -4,19 +4,21 @@
   --peach-logo: #f4b57e;
   --peach-hover: #fcd5ae;
   --navy: #0e152e;
-  /* One surface for the nav bar, the circle and the video frame. */
-  --surface: #fff;
-  --surface-hover: #f6f1ea;
-  --surface-shadow: 0 14px 36px rgba(8, 12, 28, 0.28);
-  --radius: 20px;
-  /* Every main button is --control high; round icon buttons are 44px. */
-  --control: 52px;
+  /* Focus ring; the peach CTAs switch it to white. */
+  --focus: var(--peach);
+  /* Surface of the dropdowns and the mobile menu. */
+  --surface: #17203f;
+  --surface-hover: rgba(255, 255, 255, 0.09);
+  --surface-shadow: 0 18px 48px rgba(8, 12, 28, 0.45);
   /* Shared with the video widget, so the CTA and the circle line up with it. */
-  --widget-w: 96px;
+  --widget-w: 108px;
+  --gap: 12px;
+  --cta-h: 72px;
+  /* Hairline ring around the secondary objects: the video and the circle. The photo shows through its gap. */
+  --ring: rgba(255, 255, 255, 0.6);
+  --ring-gap: 4px;
   /* Distance of the logo and headline from the viewport edges. */
   --pad: clamp(22px, 3.35vw, 64px);
-  /* Room the open contact card needs, measured from the right edge. */
-  --contact-w: 0px;
   position: relative;
   width: 100%;
   background: var(--navy);
@@ -30,6 +32,10 @@
   min-height: 100svh;
   overflow: hidden;
   color: #fff;
+  /* Manrope's word space is narrow; at label sizes the words run together without this. */
+  word-spacing: 0.05em;
+  /* Exact letter positions: small type stays evenly spaced, and the headline fits its measured width, on every screen. */
+  text-rendering: geometricPrecision;
   isolation: isolate;
 }
 
@@ -135,16 +141,15 @@
   mask: url('/solo logo.svg') center / contain no-repeat;
 }
 
-/* White bar that holds the navigation and the controls; its right edge matches the video widget. */
+/* Navigation: thin white type straight on the sky, with no surface of its own, so the headline and the CTA lead. */
 .bar {
+  --nav-size: clamp(15px, 1.05vw, 17px);
   display: flex;
   align-items: center;
   margin-left: auto;
-  padding: 4px;
-  border-radius: 99px;
-  background: var(--surface);
-  color: var(--navy);
-  box-shadow: var(--surface-shadow);
+  /* Optical: the icons at the end carry their own inner space. */
+  margin-right: -12px;
+  color: #fff;
 }
 
 .nav { display: none; }
@@ -153,25 +158,24 @@
 .hero .nav > a, .hero .nav > div > button, .hero .quiet button[aria-haspopup] {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   min-height: 44px;
-  padding: 0 10px;
-  border-radius: 99px;
+  padding: 0 12px;
   background: transparent;
-  color: var(--navy);
-  font-size: 16px;
-  font-weight: 500;
-  transition: background-color 250ms ease-in-out;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--nav-size);
+  font-weight: 400;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 7px;
+  transition: color 250ms ease-in-out, text-decoration-color 250ms ease-in-out;
 }
-.hero .nav > a:hover, .hero .nav > div > button:hover, .hero .quiet button[aria-haspopup]:hover { background: var(--surface-hover); }
-.hero .bar :is(.nav, .quiet) button[aria-haspopup] svg { width: 16px; height: 16px; }
-/* Dropdowns open just below the bar and share its surface. */
-.bar :is(.nav > div, .quiet) > div { padding-top: 20px; }
-.bar :is([role='menu'], [role='listbox']) { border-radius: var(--radius); box-shadow: var(--surface-shadow); }
+.hero .nav > a:hover, .hero .nav > div > button:is(:hover, [aria-expanded='true']), .hero .quiet button[aria-haspopup]:is(:hover, [aria-expanded='true']) {
+  color: #fff;
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+.hero .bar :is(.nav, .quiet) button[aria-haspopup] svg { width: 14px; height: 14px; stroke-width: 1.75; opacity: 0.75; }
 
-/* An open menu stays above the expanded video. */
-.header:has([role='menu'], [role='listbox'], .menu) { z-index: 70; }
-
-.actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.actions { display: flex; align-items: center; margin-left: auto; }
 
 .hero .iconButton {
   display: inline-grid;
@@ -179,29 +183,43 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: var(--navy);
-  transition: background-color 250ms ease-in-out;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 250ms ease-in-out, background-color 250ms ease-in-out;
 }
-.iconButton svg { width: 20px; height: 20px; }
-.hero .iconButton:hover { background: var(--surface-hover); }
+.iconButton svg { width: 20px; height: 20px; stroke-width: 1.6; }
+.hero .iconButton[aria-expanded='true'] { background: rgba(255, 255, 255, 0.1); color: #fff; }
+@media (hover: hover) {
+  .hero .iconButton:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+}
 
+/* Secondary on purpose: an outline, so it never competes with the main CTA. */
 .hero .consult {
   display: none;
   align-items: center;
   justify-content: center;
-  min-height: var(--control);
-  margin-left: 6px;
-  padding: 0 24px;
+  min-height: 44px;
+  margin-left: 10px;
+  padding: 0 20px;
   border-radius: 99px;
-  background: var(--peach);
-  color: var(--navy);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  color: #fff;
+  font-size: var(--nav-size, 16px);
+  font-weight: 400;
+  /* Same as the links beside it, so all of them share one baseline. */
+  line-height: 1;
   white-space: nowrap;
-  transition: background-color 250ms ease-in-out;
+  transition: background-color 250ms ease-in-out, box-shadow 250ms ease-in-out;
 }
-.hero .consult:hover { background: var(--peach-hover); }
+.hero .consult:hover { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+
+/* Dropdowns and the mobile menu share one navy surface. */
+.bar :is(.nav > div, .quiet) > div { padding-top: 8px; }
+.hero .bar :is([role='menu'], [role='listbox']) { border-radius: 16px; background: var(--surface); box-shadow: var(--surface-shadow); }
+.hero .bar :is([role='menuitem'], [role='option']) { color: #fff; font-size: var(--nav-size); transition: background-color 250ms ease-in-out; }
+.hero .bar :is([role='menuitem'], [role='option']):is(:hover, [aria-current='page'], [aria-selected='true']) { background: var(--surface-hover); box-shadow: none; }
+
+/* An open menu stays above the expanded video. */
+.header:has([role='menu'], [role='listbox'], .menu) { z-index: 70; }
 
 /* Mobile menu */
 .menu {
@@ -211,11 +229,11 @@
   right: var(--pad);
   display: flex;
   flex-direction: column;
-  max-height: calc(100svh - 150px);
+  max-height: calc(100svh - 110px);
   padding: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: var(--radius);
+  border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--surface-shadow);
   animation: menuIn 250ms ease-in-out both;
@@ -224,16 +242,18 @@
   display: block;
   width: 100%;
   padding: 11px 14px;
-  color: var(--navy);
-  font-size: 16px;
+  color: #fff;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
   text-align: left;
   transition: background-color 250ms ease-in-out;
 }
 .menuLink:hover, .menuLink[aria-current='page'] { background: var(--surface-hover); }
-.menu .consult { display: flex; flex-shrink: 0; margin: 8px 4px 4px; }
-.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(14, 21, 46, 0.12); }
+.menu .consult { display: flex; flex-shrink: 0; min-height: 52px; margin: 8px 4px 4px; }
+.menuSocial { margin-top: 10px; padding: 14px 4px 4px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.hero .menuSocial a { background: transparent; color: #fff; }
+.hero .menuSocial a:hover { background: var(--surface-hover); }
 
 /* Copy */
 .copy {
@@ -244,7 +264,6 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: 28px;
   padding: 32px var(--pad) var(--pad);
 }
 
@@ -266,7 +285,7 @@
   font-kerning: normal;
   font-feature-settings: 'kern';
   font-optical-sizing: auto;
-  text-rendering: optimizeLegibility;
+  word-spacing: normal;
 }
 .title[data-language='it'] { --lead-em: 5.85; --half-em: 3.2; --line-em: 9.5; }
 .title[data-language='en'] { --lead-em: 6.65; --half-em: 3.3; --line-em: 9.3; }
@@ -284,151 +303,202 @@
 .titleLine { display: block; white-space: nowrap; }
 .title strong { font-weight: 700; }
 
-/* Main CTA */
+/* Main CTA: the only filled peach shape in the hero. */
 .hero .cta {
+  --focus: #fff;
+  /* Width of the longest label in em, so on phones it always fits on one line. */
+  --label-em: 8.95;
+  /* The disc keeps the same distance from three edges, so it is concentric with the end of the pill. */
+  --disc-inset: calc(var(--cta-h) * 0.11);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: var(--control);
-  margin-top: 28px;
-  padding: 0 24px 0 28px;
+  justify-content: space-between;
+  min-height: var(--cta-h);
   border-radius: 99px;
   background: var(--peach);
   color: var(--navy);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
+  box-shadow: 0 18px 44px rgba(8, 12, 28, 0.4);
   white-space: nowrap;
-  box-shadow: var(--surface-shadow);
-  transition: background-color 250ms ease-in-out, transform 250ms ease-in-out;
+  transition: background-color 250ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
 }
-.cta svg { flex-shrink: 0; width: 20px; height: 20px; }
-.hero .cta:hover { background: var(--peach-hover); transform: translateY(-2px); }
-.hero .cta:focus-visible { outline: 3px solid #fff; }
+.cta[data-language='it'] { --label-em: 11.45; }
+.cta[data-language='en'] { --label-em: 9.95; }
+.ctaText { display: block; }
+.ctaLabel { display: block; font-weight: 700; line-height: 1.2; letter-spacing: -0.012em; }
+.ctaNote { display: block; font-weight: 500; line-height: 1.35; }
+.ctaArrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: calc(var(--cta-h) - 2 * var(--disc-inset));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--peach);
+}
+.ctaArrow svg { width: 42%; height: 42%; transition: transform 250ms ease-in-out; }
+.hero .cta:hover { background: var(--peach-hover); }
+.hero .cta:hover .ctaArrow svg { transform: translateX(3px); }
+.hero .cta:active { background: var(--peach-logo); }
 
-/* Secondary link. Below 1024px there is no room for it beside the main CTA. */
+/* Secondary link: navy glass inside the same hairline ring as the video. Below 1024px there is no room for it beside the main CTA. */
 .hero .circle {
+  position: relative;
   display: none;
   flex-direction: column;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: var(--circle);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--navy);
-  box-shadow: var(--surface-shadow);
-  font-size: 16px;
-  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--ring);
+  color: #fff;
+  font-size: clamp(15px, 1.1vw, 19px);
+  font-weight: 500;
   line-height: 1.3;
   text-align: center;
-  transition: background-color 300ms ease-in-out;
+  isolation: isolate;
+  transition: box-shadow 250ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
 }
-.circle svg { width: 20px; height: 20px; margin-top: 8px; }
-.hero .circle:hover { background: var(--surface-hover); }
+.circle::before {
+  content: '';
+  position: absolute;
+  inset: var(--ring-gap);
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(14, 21, 46, 0.68);
+  transition: background-color 250ms ease-in-out;
+}
+.circle svg { width: 20px; height: 20px; margin-top: 8px; stroke-width: 1.75; transition: transform 250ms ease-in-out; }
+.hero .circle:hover { box-shadow: inset 0 0 0 1px #fff; }
+.hero .circle:hover::before { background: rgba(14, 21, 46, 0.88); }
+.hero .circle:hover svg { transform: translateX(3px); }
 
-.hero :is(a, button):focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
-/* Peach is too faint on white, so focus inside white surfaces is navy. */
-.hero :is(.bar, .menu) :is(a, button):focus-visible { outline-color: var(--navy) !important; outline-offset: -2px; }
+.hero :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.hero .cta:focus-visible { outline-width: 3px; }
 /* The homepage adds copper rings, borders and squircle corners globally; the hero keeps its own on both pages. */
 .hero .card button:focus { box-shadow: none !important; }
-.hero .card .menu .menuSocial { border-color: rgba(14, 21, 46, 0.12) !important; }
+.hero .card :is(a, button):focus-visible { outline-color: var(--focus) !important; }
+.hero .card .menu .menuSocial { border-color: rgba(255, 255, 255, 0.14) !important; }
+.hero .card .menu .menuSocial a { border-color: rgba(255, 255, 255, 0.3) !important; }
 .hero .bar :is([role='menu'], [role='listbox'], [role='menu'] a, [role='listbox'] button) { corner-shape: round; }
 
 /* Same plain easing on the homepage, where a global rule sets a different curve. */
 .hero .card :is(a, button) { transition-timing-function: ease-in-out; }
+/* Touch: no double-tap delay, and no grey tap rectangle over the rounded shapes. */
+.hero .card :is(a, button) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Browsers reset these two on buttons. */
+.hero .card button { word-spacing: inherit; text-rendering: inherit; }
 .menu .menuLink { border-radius: 12px; }
 
-/* Small phones: a tighter pill keeps clear of the floating contact button. */
-@media (max-width: 374px) {
-  .hero .cta { gap: 8px; padding: 0 16px; font-size: 15px; }
-  .cta svg { width: 18px; height: 18px; }
+/* Phones: the headline ends just above the video widget; the CTA fills the row beside it and shares its bottom edge. */
+@media (max-width: 639px) {
+  .hero { --above-widget: 20px; }
+  .copy { padding-top: 12px; }
+  .hero .title { margin-bottom: calc(var(--widget-w) * 16 / 9 - var(--cta-h) + var(--above-widget)); }
+  /* Here the first line crosses the bright mist, so its glow is a little stronger. */
+  .titleLead { text-shadow: 0 2px 20px rgba(14, 21, 46, 0.52), 0 0 64px rgba(14, 21, 46, 0.66); }
+  /* On a short screen the first line gets smaller, so the CTA stays in view. 327px is everything around the headline. */
+  @supports (height: 100svh) {
+    .title { --lead: min(var(--room) / var(--half-em), 7.5rem, max(3.25rem, (100svh - 327px - 2.24 * var(--line)) / 2.2)); }
+  }
+  /* The label gets the whole width instead of an arrow. */
+  .hero .cta {
+    --cta-w: calc(100vw - 2 * var(--pad) - var(--widget-w) - var(--gap));
+    justify-content: center;
+    width: var(--cta-w);
+    max-width: 340px;
+    text-align: center;
+  }
+  .ctaLabel { font-size: min(5.15vw, 24px, (var(--cta-w) - 32px) / var(--label-em)); }
+  .ctaNote { margin-top: 1px; font-size: min(clamp(13px, 3.35vw, 15px), (var(--cta-w) - 32px) / 12.5); }
+  .ctaArrow { display: none; }
+}
+/* The smallest phones: a narrower video keeps the CTA label readable. */
+@media (max-width: 359px) {
+  .hero { --widget-w: 88px; --gap: 10px; }
 }
 
 @media (min-width: 640px) {
+  .hero { --cta-h: 80px; --gap: 24px; }
   .header .consult { display: inline-flex; }
   .titleLead > span { display: inline; }
   .title {
     --lead: min(var(--room) / var(--lead-em), 14vw, 19vh);
     --line: calc(var(--lead) * 0.44);
   }
-  .hero .cta { margin-top: 36px; }
-  .bar { padding: 6px; }
+  .hero .cta { gap: clamp(24px, 2.2vw, 40px); margin-top: 36px; padding: 0 var(--disc-inset) 0 calc(var(--cta-h) * 0.46); }
+  .ctaLabel { font-size: 24px; }
+  .ctaNote { margin-top: 1px; font-size: 16px; }
   .menu { left: auto; width: 340px; }
 }
 
 @media (min-width: 768px) {
-  .hero { --widget-w: 132px; }
+  .hero { --widget-w: clamp(132px, 10vw, 184px); }
   .photo { --hero-photo-transform: translate(0, -11%) scale(1.25); }
-  /* The open contact card stands beside the headline on tablets. */
-  .title { --room: calc(100vw - var(--pad) - 312px - 24px); }
-  .standalone .title { --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 24px); }
+  /* The video widget stands beside the headline. */
+  .title { --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - var(--gap)); }
 }
 
+/* Desktop: the headline has the left side to itself. The CTA closes the bottom row between it and the video widget. */
 @media (min-width: 1024px) {
   .hero {
-    --contact-w: 312px;
+    --cta-h: clamp(72px, 5.8vw, 104px);
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
-    --circle: calc(var(--widget-w) * 16 / 9 - var(--control) - 24px);
+    --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; }
-  .hero .circle { display: flex; }
-  .copy {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding-right: calc(var(--contact-w) + clamp(24px, 4.2vw, 92px));
-  }
-  /* On the homepage the headline shares its row with the circle and the contact card. */
   .title {
-    --room: calc(100vw - var(--pad) - var(--contact-w) - clamp(24px, 4.2vw, 92px) - var(--circle) - 28px);
+    /* Leaves room for the circle and the video widget, which reach up to the first line. */
+    --room: calc(100vw - 2 * var(--pad) - var(--circle) - var(--widget-w) - 2 * var(--gap));
     --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
-  .standalone .title { --room: calc(100vw - 2 * var(--pad)); }
-}
-
-/* Desktop: the main CTA leaves the left column and sits left of the video widget,
-   its bottom level with the bottom of the last headline line and of the widget. */
-@media (min-width: 1024px) {
-  .ctaWrap {
+  .ctaWrap, .hero .circle {
     position: absolute;
-    right: calc(var(--pad) + var(--widget-w) + 24px);
+    right: calc(var(--pad) + var(--widget-w) + var(--gap));
     bottom: var(--pad);
-    z-index: 1;
   }
-  .hero .ctaWrap .cta { margin-top: 0; }
-  .circle {
-    position: absolute;
-    right: calc(var(--pad) + var(--widget-w) + 24px);
-    bottom: calc(var(--pad) + var(--control) + 24px);
-  }
+  .hero .cta { margin-top: 0; }
+  .ctaLabel { font-size: clamp(20px, 1.8vw, 32px); }
+  .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
+  .hero .circle { display: flex; bottom: calc(var(--pad) + var(--cta-h) + var(--gap)); }
 }
 
 @media (min-width: 1280px) {
-  .bar { flex: 0 1 min(77vw, 1240px); padding-left: 18px; }
+  .bar { margin-right: 0; }
   .nav { display: flex; align-items: center; gap: 0; }
+  .actions { margin-left: 20px; }
   .hero .menuButton, .menu { display: none; }
 }
+
+/* The open video has its own CTA in the same corner, so what it would half cover steps back. */
+.card:has([data-testid='hero-video-widget'][data-expanded='true']) :is(.cta, .circle) { opacity: 0; visibility: hidden; }
 
 /* Isolated /hero review page: full viewport, no global overlays. */
 .standalone .card { min-height: 100dvh; }
 /* Phones in landscape: shrink the headline so the page still fits without scrolling. */
 @media (max-height: 480px) {
+  .hero { --cta-h: 60px; }
   .photo { --ground: 100% 125%; }
+  .copy { padding-top: 16px; }
   .standalone .title { --lead: min(var(--room) / var(--lead-em), 9.75vw, 20vh); --line: calc(var(--lead) * 0.44); }
-  .hero .cta { min-height: 48px; margin-top: 18px; }
   .standalone .titleLead > span { display: inline; }
+}
+@media (max-height: 480px) and (min-width: 640px) {
+  .hero .cta { margin-top: 18px; }
+  .ctaLabel { font-size: 20px; }
+  .ctaNote { font-size: 14px; }
 }
 :global(body):has(> .standalone) > :not(.standalone) { display: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .enter { animation: heroFade 800ms ease-in-out both; animation-delay: var(--d, 0ms); }
+  /* Backwards only: once it has played, hover and fade states are free to apply. */
+  .enter { animation: heroFade 800ms ease-in-out backwards; animation-delay: var(--d, 0ms); }
 }
 @media (prefers-reduced-motion: reduce) {
   .menu { animation: none; }
-  .hero .cta { transition: none; }
-  .hero .cta:hover { transform: none; }
+  .hero .cta, .ctaArrow svg, .hero .circle, .circle::before, .circle svg { transition: none; }
+  .hero :is(.cta, .circle):hover svg { transform: none; }
 }
 
 @keyframes heroFade {
@@ -438,20 +508,4 @@
 @keyframes menuIn {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
   to { opacity: 1; transform: none; }
-}
-
-/* Phones: the vertical video widget rises beside the two smaller headline lines,
-   so the headline lifts above it and the main CTA stays level with the widget bottom. */
-@media (max-width: 767px) {
-  .hero .title { margin-bottom: 104px; }
-}
-
-/* Phones: the main CTA shares its row with the video widget, so a tighter pill keeps clear of it in every language. */
-@media (max-width: 767px) {
-  .hero .cta { gap: 6px; padding: 0 12px 0 16px; font-size: 14px; }
-  .hero .cta svg { width: 16px; height: 16px; }
-}
-/* Very narrow phones: smaller pill and a slightly smaller widget so they still sit side by side. */
-@media (max-width: 359px) {
-  .hero .cta { gap: 4px; padding: 0 10px 0 12px; font-size: 13px; }
 }
