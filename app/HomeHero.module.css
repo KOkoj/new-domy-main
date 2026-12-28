@@ -496,7 +496,7 @@
   .title {
     /* Leaves room for the circle and the video widget, which reach up to the first line. */
     --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap));
-    --lead: min(var(--room) / var(--lead-em), 7.6vw, 15vh, 168px);
+    --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
   .hero .circle {
     position: absolute;
