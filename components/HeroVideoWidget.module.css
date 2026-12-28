@@ -252,3 +252,15 @@
   .widget, .video, .clip::after, .closeSmall, .closeSmall::before, .ctaArrow svg { transition: none; }
   .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg { transform: none; }
 }
+
+/* Desktop: the collapsed card is larger and slides partly under the bottom edge; label and play stay in the visible part. */
+@media (min-width: 1024px) {
+  .widget:not(.expanded) { --tuck: calc(var(--vw) * 16 / 9 * 0.3); bottom: calc(-1 * var(--tuck)); --label-max: 17px; }
+  .widget:not(.expanded) .openArea { padding-bottom: calc(var(--tuck) + 18px); }
+  .widget:not(.expanded) .play { top: calc((100% - var(--tuck)) / 2); width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  .widget:not(.expanded) .clip::after {
+    background:
+      linear-gradient(to top, rgba(14, 21, 46, 0.9) 0%, rgba(14, 21, 46, 0.82) 30%, rgba(14, 21, 46, 0.45) 46%, rgba(14, 21, 46, 0) 70%),
+      linear-gradient(to bottom, rgba(24, 34, 108, 0.63) 0%, rgba(100, 90, 130, 0.55) 30%, rgba(236, 160, 104, 0.5) 50%, rgba(70, 56, 64, 0.5) 100%);
+  }
+}

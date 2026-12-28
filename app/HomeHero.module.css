@@ -504,6 +504,8 @@
 /* Desktop: the headline has the left side to itself. The CTA closes the bottom row between it and the video widget. */
 @media (min-width: 1024px) {
   .hero {
+    /* Bigger video, tucked partly below the bottom edge. */
+    --widget-w: clamp(170px, 12.5vw, 240px);
     --cta-h: clamp(56px, 3.9vw, 74px);
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
