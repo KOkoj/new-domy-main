@@ -512,7 +512,7 @@
   .ctaWrap { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; gap: 16px; }
   .ctaWrap > a { width: auto; }
   .ctaLabel, .hero .ctaSecondary { font-size: clamp(15px, 1.1vw, 18px); }
-  .titleSupport { font-size: clamp(17px, 1.3vw, 21px); }
+  .titleSupport { font-size: clamp(19px, 1.45vw, 25px); }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
   .hero .circle { display: flex; bottom: calc(var(--pad) + var(--cta-h) + var(--gap)); }
 }
