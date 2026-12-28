@@ -13,7 +13,7 @@
   /* Shared with the video widget, so the CTA and the circle line up with it. */
   --widget-w: 108px;
   --gap: 12px;
-  --cta-h: 72px;
+  --cta-h: 60px;
   /* Hairline ring around the secondary objects: the video and the circle. The photo shows through its gap. */
   --ring: rgba(255, 255, 255, 0.6);
   --ring-gap: 4px;
@@ -363,15 +363,16 @@
 .hero .ctaSecondary {
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
-  padding: 0 24px;
+  justify-content: center;
+  min-height: var(--cta-h);
+  padding: 0 calc(var(--cta-h) * 0.46);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 99px;
   background: rgba(14, 21, 46, 0.25);
   backdrop-filter: blur(6px);
   color: #fff;
-  font-weight: 600;
-  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.012em;
   white-space: nowrap;
   transition: background-color 250ms ease-in-out, border-color 250ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
 }
@@ -455,7 +456,9 @@
     max-width: 340px;
     text-align: center;
   }
-  .ctaLabel { font-size: min(5.15vw, 24px, (var(--cta-w) - 32px) / var(--label-em)); }
+  .hero .ctaSecondary { width: var(--cta-w); max-width: 340px; padding: 0 16px; }
+  .ctaLabel, .hero .ctaSecondary { font-size: min(5.15vw, 22px, (var(--cta-w) - 32px) / var(--label-em)); }
+  .hero .ctaSecondary { --label-em: 9.6; }
   .ctaNote { margin-top: 1px; font-size: min(clamp(13px, 3.35vw, 15px), (var(--cta-w) - 32px) / 12.5); }
   .ctaArrow { display: none; }
 }
@@ -465,7 +468,7 @@
 }
 
 @media (min-width: 640px) {
-  .hero { --cta-h: 80px; --gap: 24px; }
+  .hero { --cta-h: 68px; --gap: 24px; }
   .header .consult { display: inline-flex; }
   .titleLead > span { display: inline; }
   .title {
@@ -473,7 +476,7 @@
     --line: calc(var(--lead) * 0.44);
   }
   .hero .cta { gap: clamp(24px, 2.2vw, 40px); margin-top: 36px; padding: 0 var(--disc-inset) 0 calc(var(--cta-h) * 0.46); }
-  .ctaLabel { font-size: 24px; }
+  .ctaLabel, .hero .ctaSecondary { font-size: 22px; }
   .ctaNote { margin-top: 1px; font-size: 16px; }
   .menu { left: auto; width: 340px; }
 }
@@ -488,7 +491,7 @@
 /* Desktop: the headline has the left side to itself. The CTA closes the bottom row between it and the video widget. */
 @media (min-width: 1024px) {
   .hero {
-    --cta-h: clamp(72px, 5.8vw, 104px);
+    --cta-h: clamp(60px, 4.4vw, 80px);
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
@@ -507,8 +510,7 @@
   .ctaWrap { margin-top: clamp(24px, 2.2vw, 36px); }
   .hero .cta { margin-top: 0; }
   .ctaWrap { flex-direction: row; align-items: center; gap: 16px; }
-  .hero .ctaSecondary { min-height: calc(var(--cta-h) * 0.7); font-size: clamp(15px, 1.1vw, 18px); padding: 0 clamp(20px, 1.8vw, 30px); }
-  .ctaLabel { font-size: clamp(20px, 1.8vw, 32px); }
+  .ctaLabel, .hero .ctaSecondary { font-size: clamp(18px, 1.45vw, 26px); }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
   .hero .circle { display: flex; bottom: calc(var(--pad) + var(--cta-h) + var(--gap)); }
 }
@@ -535,7 +537,7 @@
 }
 @media (max-height: 480px) and (min-width: 640px) {
   .hero .cta { margin-top: 18px; }
-  .ctaLabel { font-size: 20px; }
+  .ctaLabel, .hero .ctaSecondary { font-size: 20px; }
   .ctaNote { font-size: 14px; }
 }
 :global(body):has(> .standalone) > :not(.standalone) { display: none !important; }
