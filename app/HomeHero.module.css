@@ -273,6 +273,17 @@
   }
 }
 
+/* Isolated /hero review page: plain corners, full viewport, no global overlays. */
+.standalone .card {
+  min-height: calc(100dvh - 2 * var(--gap));
+  border-radius: var(--radius);
+}
+/* Phones in landscape: shrink the headline so the page still fits without scrolling. */
+@media (max-height: 480px) {
+  .standalone .title { font-size: min(3.2rem, 9.5vh); }
+}
+:global(body):has(> .standalone) > :not(.standalone) { display: none !important; }
+
 @media (prefers-reduced-motion: no-preference) {
   .enter { animation: heroFade 800ms ease-in-out both; animation-delay: var(--d, 0ms); }
 }

@@ -4,10 +4,8 @@ import { useState, useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Manrope } from 'next/font/google'
 import Lenis from 'lenis'
 import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, ArrowRight, User, Menu, X } from 'lucide-react'
-import BackgroundImageTransition from '@/components/BackgroundImageTransition'
 import ConciergeContact from '@/components/ConciergeContact'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
@@ -23,36 +21,23 @@ import Navigation from '../components/Navigation'
 import { LanguageMenu, SiteNavMenu, getSiteNav } from '../components/SiteNavControls'
 import { supabase } from '../lib/supabase'
 import heroStyles from './HomeHero.module.css'
+import { HeroPhoto, HeroTitle, heroLight } from './HomeHeroParts'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName } from '../lib/siteAuthUser'
 import { t } from '../lib/translations'
 import { readLanguageFromBrowser, readCurrencyFromBrowser, persistLanguage, persistCurrency, DEFAULT_LANGUAGE, DEFAULT_CURRENCY, getInitialLanguage, getInitialCurrency } from '../lib/userPreferences'
 
-// Light weight for the hero headline only; the shared site font starts at 400.
-const heroLight = Manrope({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-hero-light',
-  weight: ['300'],
-})
-
 const HERO_COPY = {
   cs: {
-    context: 'Dům v Itálii: ',
-    lead: 'Italská', second: 'pohoda pro vás,', bold: 'razítka', rest: ' pro nás.',
     circle: ['vybrané', 'nemovitosti'],
     consult: 'Konzultace zdarma', login: 'Přihlásit / Registrovat', account: 'Můj účet',
     openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu',
   },
   it: {
-    context: 'Casa in Italia: ',
-    lead: 'Relax', second: 'italiano per voi,', bold: 'burocrazia', rest: ' per noi.',
     circle: ['immobili', 'selezionati'],
     consult: 'Consulenza gratuita', login: 'Accedi / Registrati', account: 'Il mio account',
     openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu',
   },
   en: {
-    context: 'A home in Italy: ',
-    lead: 'Italian', second: 'ease for you,', bold: 'paperwork', rest: ' for us.',
     circle: ['selected', 'properties'],
     consult: 'Free consultation', login: 'Login / Register', account: 'My account',
     openMenu: 'Open menu', closeMenu: 'Close menu',
@@ -80,19 +65,6 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   const SHOW_HOME_ARCHIVED_SECTIONS = false
   const properties = initialProperties
   
-  const heroBackgroundImages = [
-    {
-      src: '/hero-mlha-1920.webp',
-      avifSrc: '/hero-mlha.avif',
-      avifSrcSet: '/hero-mlha-1280.avif 1280w, /hero-mlha-1920.avif 1920w, /hero-mlha-2560.avif 2560w, /hero-mlha.avif 3840w',
-      webpSrc: '/hero-mlha.webp',
-      webpSrcSet: '/hero-mlha-1280.webp 1280w, /hero-mlha-1920.webp 1920w, /hero-mlha-2560.webp 2560w, /hero-mlha.webp 3840w',
-      sizes: '150vw',
-      alt: 'Mlha a dům v toskánské krajině',
-      transform: 'var(--hero-photo-transform)',
-      objectPosition: 'var(--hero-photo-position)',
-    },
-  ]
   const [favorites, setFavorites] = useState(new Set())
   const [filters, setFilters] = useState({})
   const { user: siteUser } = useSiteAuthUser()
@@ -824,13 +796,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
         <div className={heroStyles.card}>
           {/* Photo stays locked to the viewport; the card clips it as it scrolls away. */}
           <div ref={heroBgRef} className={heroStyles.photo} data-testid="hero-background">
-            <BackgroundImageTransition
-              images={heroBackgroundImages}
-              transitionDuration={6000}
-              fadeDuration={1500}
-              className="z-0"
-            />
-            <div className={heroStyles.shade} />
+            <HeroPhoto />
           </div>
           <div className={heroStyles.notch} aria-hidden="true" />
 
@@ -925,12 +891,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
           </header>
 
           <div className={heroStyles.copy} data-testid="hero-copy">
-            <h1 className={`${heroStyles.title} ${heroStyles.enter}`} data-language={language} data-testid="hero-title">
-              <span className="sr-only">{heroCopy.context}</span>
-              <span className={heroStyles.titleLead}>{heroCopy.lead}</span>{' '}
-              <span className={heroStyles.titleLine}>{heroCopy.second}</span>{' '}
-              <span className={heroStyles.titleLine}><strong>{heroCopy.bold}</strong>{heroCopy.rest}</span>
-            </h1>
+            <HeroTitle language={language} />
 
             <Link
               href="/properties"
