@@ -36,8 +36,8 @@
 .hours::before { content: '·'; margin-right: 7px; color: rgba(255, 255, 255, 0.45); }
 .contact .phone {
   align-self: flex-start;
-  /* Starts under the name, past the dot. */
-  margin-left: 15px;
+  /* Starts exactly under the name. */
+  margin-left: 0;
   color: #fff;
   font-size: var(--nav-size, 16px);
   font-weight: 400;
@@ -92,8 +92,8 @@
 /* With the nav links beside it, a hairline sets the contact apart from them. */
 @media (min-width: 1280px) {
   /* A pseudo-element, not a border: the homepage recolours borders globally. */
-  .contact { position: relative; margin-left: 14px; padding-left: 20px; }
-  .contact::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.24); }
+  .contact { position: relative; margin-left: 14px; }
+
 }
 
 /* Mobile menu block: name and hours, then the number and WhatsApp as two equal buttons. */
