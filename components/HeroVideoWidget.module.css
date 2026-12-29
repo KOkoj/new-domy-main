@@ -749,3 +749,25 @@
     backdrop-filter: none;
   }
 }
+
+/* Blur the page behind the enlarged player together with the existing dim.
+   Without backdrop-filter support the plain dim remains. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .backdrop {
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition:
+      opacity 360ms ease-in-out,
+      -webkit-backdrop-filter 360ms ease-in-out,
+      backdrop-filter 360ms ease-in-out,
+      visibility 0s linear 360ms;
+  }
+  .backdrop.backdropOpen {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .backdrop { transition: none; }
+  }
+}
