@@ -46,22 +46,9 @@
   height: calc(100% + 2px);
   margin: -1px;
   object-fit: cover;
-  filter: saturate(0.12) brightness(1.65) contrast(1.04);
-  transition: filter 420ms ease-in-out, transform 420ms ease-in-out;
+  filter: none;
+  transition: transform 420ms ease-in-out;
 }
-/* Collapsed, the clip takes on the dusk of the photo: navy sky, peach horizon. That also keeps the label and the expand hint legible over any footage.
-   The stops are translucent, so the clip still shows in a browser that does not blend over video. */
-.clip::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to top, rgba(14, 21, 46, 0.86) 0%, rgba(14, 21, 46, 0.6) 24%, rgba(14, 21, 46, 0) 56%),
-    linear-gradient(to bottom, rgba(24, 34, 108, 0.63) 0%, rgba(100, 90, 130, 0.55) 34%, rgba(236, 160, 104, 0.5) 58%, rgba(70, 56, 64, 0.5) 100%);
-  mix-blend-mode: multiply;
-  transition: opacity 420ms ease-in-out;
-}
-
 .openArea {
   position: absolute;
   inset: 0;
@@ -112,11 +99,8 @@
 .expandHint svg { width: 14px; height: 14px; }
 .openArea:focus-visible .expandHint { background: #f8c08a; color: #0e152e; }
 
-/* Hover preview (mouse devices): while the clip plays in the card, the play button fades away and the dusk tint eases off so the footage reads.
-   The bottom shade stays, so the label keeps its contrast. Set from the component only once playback has started. */
+/* While the clip plays in the card, the old central play icon fades away. */
 .widget[data-previewing='true'] .play { opacity: 0; transform: scale(0.85); }
-.widget[data-previewing='true'] .video { filter: saturate(0.55) brightness(1.2) contrast(1.02); }
-.widget[data-previewing='true'] .clip::after { opacity: 0.6; }
 
 @media (hover: hover) {
   .hoverZone:hover > .widget:not(.expanded) { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
@@ -143,8 +127,6 @@
   box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0), 0 28px 80px rgba(8, 12, 28, 0.55);
 }
 .widget.switching { transition: none; }
-.expanded .video { filter: saturate(0.85); }
-.expanded .clip::after { opacity: 0; }
 
 .controls {
   position: absolute;
@@ -248,7 +230,7 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .widget, .video, .clip::after, .play, .expandHint, .ctaArrow svg { transition: none; }
+  .widget, .video, .play, .expandHint, .ctaArrow svg { transition: none; }
   .hoverZone:hover > .widget:not(.expanded) .video, .cta:hover .ctaArrow svg, .hoverZone:hover > .widget:not(.expanded) .expandHint { transform: none; }
 }
 
