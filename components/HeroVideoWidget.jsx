@@ -13,7 +13,7 @@ const LABELS = {
   en: { closeMini: 'Close mini player', playCard: 'Play video with sound in the card: Lucie Benešová bought her house in Sicily with us', pauseCard: 'Pause video in the card', resumeCard: 'Resume video in the card', lead: 'bought her house in Sicily with us', leadNumbered: (n) => 'New episode ' + n, name: 'Lucie Benešová', open: 'Enlarge video: Lucie Benešová bought her house in Sicily with us', series: 'Sicilian Adventure', with: 'Lucie Benešová bought her house in Sicily with us', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', close: 'Close', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
 }
 
-const LOOP_SECONDS = 4
+const LOOP_SECONDS = 8
 // Hover-capable desktop pointers get the hover preview; touch keeps the muted loop in the card.
 const canHoverPlay = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
@@ -267,7 +267,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     if (v.currentTime >= LOOP_SECONDS) v.currentTime = 0
   }
 
-  // Check every frame while the resting card plays, so the loop restarts close to four seconds.
+  // Check every frame while the resting card plays, so the loop restarts close to eight seconds.
   useEffect(() => {
     if (expanded) return undefined
     let frame = 0
