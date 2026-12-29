@@ -179,7 +179,6 @@
 }
 .iconButton svg { width: 20px; height: 20px; }
 .iconButton:hover { background: rgba(14, 21, 46, 0.8); }
-.minimize { margin-left: auto; }
 
 .bottomBar {
   display: flex;
@@ -770,4 +769,117 @@
   @media (prefers-reduced-motion: reduce) {
     .backdrop { transition: none; }
   }
+}
+
+/* Sound toggle beside the expand button: fades in on hover, always visible on touch devices. */
+.widget .cardSound {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--ring-gap) + 8px);
+  right: calc(var(--ring-gap) + 8px + 30px + 6px);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 21, 46, 0.55);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out;
+}
+.cardSound svg { width: 15px; height: 15px; }
+@media (min-width: 768px) {
+  .widget .cardSound {
+    top: calc(var(--ring-gap) + 10px);
+    right: calc(var(--ring-gap) + 10px + 34px + 6px);
+    width: 34px;
+    height: 34px;
+  }
+  .cardSound svg { width: 17px; height: 17px; }
+}
+.widget[data-hovered='true'] .cardSound,
+.widget .cardSound[aria-pressed='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .hoverZone:hover > .widget:not(.expanded) .cardSound,
+  .hoverZone[data-return-hover='true'] > .widget:not(.expanded) .cardSound {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .widget .cardSound:hover { background: #f8c08a; color: #0e152e; }
+}
+@media (hover: none), (pointer: coarse) {
+  .widget .cardSound { opacity: 1; pointer-events: auto; }
+}
+.widget .cardSound:not(:focus-visible) { outline: none; }
+
+/* One clear way out of the enlarged player. */
+.close {
+  --ph: min(84dvh, calc(100dvh - 2 * clamp(20px, 3dvh, 32px)), calc((100vw - 2 * clamp(20px, 3dvh, 32px)) * 16 / 9));
+  position: fixed;
+  z-index: 95;
+  top: calc(50% - var(--ph) / 2 + 14px);
+  right: calc(50% - var(--ph) * 9 / 32 + 14px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 99px;
+  outline: none;
+  background: rgba(14, 21, 46, 0.88);
+  color: #fff;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
+}
+.close svg { width: 22px; height: 22px; }
+.close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.close:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+@media (hover: hover) {
+  .close:hover { background: #f8c08a; color: #0e152e; }
+}
+/* Desktop: the close button sits on the blurred backdrop, in the top-right corner of the viewport. */
+@media (min-width: 1024px) {
+  .close {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+    height: 48px;
+  }
+}
+/* Smaller screens: a round X at the top-right corner of the player. */
+@media (max-width: 1023px) {
+  .close {
+    --edge: 12px;
+    --strip: 112px;
+    --strip-gap: 12px;
+    --ph: min(calc(100dvh - 2 * var(--edge) - var(--strip) - var(--strip-gap)), calc((100vw - 2 * var(--edge)) * 16 / 9));
+    top: calc(50% - (var(--ph) + var(--strip-gap) + var(--strip)) / 2 + 14px);
+    right: calc(50% - var(--ph) * 9 / 32 + 14px);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .closeText { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .close { --edge: clamp(20px, 3dvh, 32px); --strip: 120px; --strip-gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .widget .cardSound, .close { transition: none; }
 }

@@ -16,12 +16,12 @@ test('homepage hero leads to the contact page through one main CTA and a minimis
   const widget = read('components/HeroVideoWidget.jsx')
   assert.match(widget, /href="\/contact"[^>]*data-testid="hero-video-cta"/)
   assert.ok(!widget.includes('sessionStorage'), 'the video card can no longer be dismissed for the session')
-  assert.match(widget, /data-testid="hero-video-minimize"/)
-  assert.match(widget, /Minimalizovat video/)
+  assert.match(widget, /data-testid="hero-video-close"/)
+  assert.match(widget, /Zavřít/)
   assert.ok(!read('app/HomeHero.module.css').includes("[data-expanded='true']"), 'the hero CTAs stay visible while the video is open')
   assert.match(widget, /e\.key === 'Escape'/)
   assert.match(widget, /prefers-reduced-motion: reduce/)
-  // Collapsed card: still frame at rest, muted preview only while a mouse hovers it.
+  // Collapsed card: short muted loop at rest, full muted preview while a mouse hovers it.
   assert.match(widget, /\(hover: hover\) and \(pointer: fine\)/)
   assert.match(widget, /onPointerEnter=\{onPointerEnter\}/)
   assert.match(widget, /data-previewing=/)
