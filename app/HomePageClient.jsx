@@ -144,40 +144,6 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [isHeroMenuOpen])
 
-  // Keep the hero photo locked to the viewport while the copy scrolls away.
-  // position:fixed is trapped by overflow-x:hidden on html, body, and this page.
-  const heroRef = useRef(null)
-  const heroBgRef = useRef(null)
-  useEffect(() => {
-    const bg = heroBgRef.current
-    const hero = heroRef.current
-    if (!bg || !hero) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let frame = 0
-    const apply = (scrollY) => {
-      const y = Math.max(0, Math.min(scrollY, hero.offsetHeight))
-      bg.style.transform = `translate3d(0, ${y}px, 0)`
-    }
-    const onLenis = (instance) => apply(instance.scroll)
-    const onScroll = () => {
-      if (window.lenis) return
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => apply(window.scrollY))
-    }
-
-    apply(window.scrollY || 0)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.lenis?.on('scroll', onLenis)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-      window.lenis?.off('scroll', onLenis)
-      bg.style.transform = ''
-    }
-  }, [])
-
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const root = document.querySelector('[data-testid="homepage-container"]')
@@ -793,10 +759,10 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       <Navigation appearAfterHero />
 
       {/* Hero Section */}
-      <section ref={heroRef} className={heroStyles.hero} data-testid="hero-section">
+      <section className={heroStyles.hero} data-testid="hero-section">
         <div className={heroStyles.card}>
-          {/* Photo stays locked to the viewport; the hero clips it as it scrolls away. */}
-          <div ref={heroBgRef} className={heroStyles.photo} data-testid="hero-background">
+          {/* The photo and its light effects scroll normally with the hero. */}
+          <div className={heroStyles.photo} data-testid="hero-background">
             <HeroPhoto />
           </div>
 
