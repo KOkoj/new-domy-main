@@ -8,9 +8,9 @@ import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoS
 
 // The label above the card: a short lead with the actress's name emphasised.
 const LABELS = {
-  cs: { playCard: 'Přehrát video v kartě se zvukem: Lucie Benešová s námi koupila dům na Sicílii', pauseCard: 'Pozastavit video v kartě', resumeCard: 'Pokračovat ve videu v kartě', lead: 's námi koupila dům na Sicílii', leadNumbered: (n) => 'Nový díl ' + n, name: 'Lucie Benešová', open: 'Zvětšit video: Lucie Benešová s námi koupila dům na Sicílii', series: 'Sicilské dobrodružství', with: 'Lucie Benešová s námi koupila dům na Sicílii', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', close: 'Zavřít', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
-  it: { playCard: 'Riproduci il video nella scheda con audio: Lucie Benešová ha comprato casa in Sicilia con noi', pauseCard: 'Metti in pausa il video nella scheda', resumeCard: 'Riprendi il video nella scheda', lead: 'ha comprato casa in Sicilia con noi', leadNumbered: (n) => 'Nuova puntata ' + n, name: 'Lucie Benešová', open: 'Ingrandisci il video: Lucie Benešová ha comprato casa in Sicilia con noi', series: 'Avventura siciliana', with: 'Lucie Benešová ha comprato casa in Sicilia con noi', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', close: 'Chiudi', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
-  en: { playCard: 'Play video with sound in the card: Lucie Benešová bought her house in Sicily with us', pauseCard: 'Pause video in the card', resumeCard: 'Resume video in the card', lead: 'bought her house in Sicily with us', leadNumbered: (n) => 'New episode ' + n, name: 'Lucie Benešová', open: 'Enlarge video: Lucie Benešová bought her house in Sicily with us', series: 'Sicilian Adventure', with: 'Lucie Benešová bought her house in Sicily with us', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', close: 'Close', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
+  cs: { closeMini: 'Zavřít malý přehrávač', playCard: 'Přehrát video v kartě se zvukem: Lucie Benešová s námi koupila dům na Sicílii', pauseCard: 'Pozastavit video v kartě', resumeCard: 'Pokračovat ve videu v kartě', lead: 's námi koupila dům na Sicílii', leadNumbered: (n) => 'Nový díl ' + n, name: 'Lucie Benešová', open: 'Zvětšit video: Lucie Benešová s námi koupila dům na Sicílii', series: 'Sicilské dobrodružství', with: 'Lucie Benešová s námi koupila dům na Sicílii', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', close: 'Zavřít', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
+  it: { closeMini: 'Chiudi il mini lettore', playCard: 'Riproduci il video nella scheda con audio: Lucie Benešová ha comprato casa in Sicilia con noi', pauseCard: 'Metti in pausa il video nella scheda', resumeCard: 'Riprendi il video nella scheda', lead: 'ha comprato casa in Sicilia con noi', leadNumbered: (n) => 'Nuova puntata ' + n, name: 'Lucie Benešová', open: 'Ingrandisci il video: Lucie Benešová ha comprato casa in Sicilia con noi', series: 'Avventura siciliana', with: 'Lucie Benešová ha comprato casa in Sicilia con noi', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', close: 'Chiudi', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
+  en: { closeMini: 'Close mini player', playCard: 'Play video with sound in the card: Lucie Benešová bought her house in Sicily with us', pauseCard: 'Pause video in the card', resumeCard: 'Resume video in the card', lead: 'bought her house in Sicily with us', leadNumbered: (n) => 'New episode ' + n, name: 'Lucie Benešová', open: 'Enlarge video: Lucie Benešová bought her house in Sicily with us', series: 'Sicilian Adventure', with: 'Lucie Benešová bought her house in Sicily with us', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', close: 'Close', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
 }
 
 const LOOP_SECONDS = 4
@@ -86,6 +86,119 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     v.play().catch(() => {})
   }
 
+  // Only playback started by the visitor follows the page once the card's place in the hero scrolls away.
+  const slotRef = useRef(null)
+  const outOfView = useRef(false)
+  const expandedRef = useRef(false)
+  expandedRef.current = expanded
+  const [floating, setFloating] = useState(false)
+  const mini = floating && manual && !expanded
+  const returnToMini = useRef(false)
+
+  useEffect(() => {
+    const slot = slotRef.current
+    if (!slot || !window.IntersectionObserver) return undefined
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1]
+      const out = !entry.isIntersecting || entry.intersectionRatio < 0.1
+      outOfView.current = out
+      if (!out) {
+        setFloating(false)
+        return
+      }
+      const v = videoRef.current
+      if (!expandedRef.current && manualRef.current && v && !v.paused && !v.ended) {
+        hoveredRef.current = false
+        setHovered(false)
+        setFloating(true)
+      }
+    }, { threshold: [0, 0.1, 0.25] })
+    observer.observe(slot)
+    return () => observer.disconnect()
+  }, [])
+
+  // Sit above any floating button, contact bar or cookie prompt in the bottom-right corner.
+  useLayoutEffect(() => {
+    if (!mini) return undefined
+    const el = rootRef.current
+    if (!el) return undefined
+    let candidates = []
+    let lastScan = 0
+    const hero = el.closest('[data-testid="hero-section"]')
+    const previousZ = hero?.style.zIndex || ''
+    if (hero) hero.style.zIndex = '60'
+
+    const scan = () => {
+      candidates = [...document.querySelectorAll('body *')].filter((node) => {
+        if (el.parentElement?.contains(node)) return false
+        return getComputedStyle(node).position === 'fixed'
+      })
+      lastScan = Date.now()
+    }
+
+    const visible = (node) => {
+      if (node.checkVisibility && !node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, opacityProperty: true, visibilityProperty: true })) return false
+      const cs = getComputedStyle(node)
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.05
+    }
+
+    const rectsOf = (node) => {
+      if (!visible(node)) return []
+      const cs = getComputedStyle(node)
+      if (cs.pointerEvents === 'none' && node.children.length) {
+        return [...node.children].flatMap(rectsOf)
+      }
+      const r = node.getBoundingClientRect()
+      if (!r.width || !r.height) return []
+      if (r.width > window.innerWidth * 0.95 && r.height > window.innerHeight * 0.6) return []
+      return [r]
+    }
+
+    const place = () => {
+      if (Date.now() - lastScan > 1500) scan()
+      const vw = document.documentElement.clientWidth || window.innerWidth
+      const vh = window.innerHeight
+      const width = el.offsetWidth
+      const height = el.offsetHeight
+      const mobile = window.innerWidth < 768
+      const right = mobile ? 12 : 24
+      const left = vw - right - width
+      let bottom = right
+      const obstacles = candidates
+        .filter((node) => node.isConnected && node !== backdropRef.current && node !== minimizeRef.current && node !== panelRef.current)
+        .flatMap(rectsOf)
+        .filter((r) => r.bottom > vh / 3 && r.top < vh && r.right > left && r.left < vw - right)
+        .sort((a, b) => b.bottom - a.bottom)
+      for (let i = 0; i < obstacles.length + 1; i += 1) {
+        let changed = false
+        for (const r of obstacles) {
+          const top = vh - bottom - height
+          const end = vh - bottom
+          if (r.top < end + 8 && r.bottom > top - 8) {
+            const next = vh - r.top + 12
+            if (next > bottom) {
+              bottom = next
+              changed = true
+            }
+          }
+        }
+        if (!changed) break
+      }
+      el.style.setProperty('--mini-bottom', String(Math.round(bottom)) + 'px')
+    }
+
+    scan()
+    place()
+    const interval = window.setInterval(place, 500)
+    window.addEventListener('resize', place)
+    return () => {
+      window.clearInterval(interval)
+      window.removeEventListener('resize', place)
+      el.style.removeProperty('--mini-bottom')
+      if (hero) hero.style.zIndex = previousZ
+    }
+  }, [mini])
+
   const lastPointer = useRef(null)
   const wasExpanded = useRef(false)
   useEffect(() => {
@@ -103,6 +216,17 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       return
     }
     if (closing) {
+      const restoreMini = returnToMini.current
+      returnToMini.current = false
+      if (restoreMini && outOfView.current && !v.ended) {
+        changeManual(true)
+        fullRef.current = true
+        v.loop = false
+        hoveredRef.current = false
+        setHovered(false)
+        setFloating(true)
+        return
+      }
       const pointer = lastPointer.current
       const zone = rootRef.current?.parentElement
       let over = false
@@ -177,6 +301,8 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const flipFrom = useRef(null)
   const flipAnimation = useRef(null)
   const toggleExpanded = (next, { focus = true } = {}) => {
+    if (next && !expanded) returnToMini.current = mini
+    else if (!next && episode !== HERO_SERIES_NEWEST) returnToMini.current = false
     moveFocus.current = focus
     const el = rootRef.current
     if (el && next !== expanded) {
@@ -348,7 +474,10 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   // When an episode ends in the open player, the next one follows; the newest episode simply stops at its end.
   const onEnded = () => {
     if (expanded && episode < HERO_SERIES.length - 1) goTo(episode + 1)
-    else if (!expanded) startRestingLoop(true)
+    else if (!expanded) {
+      setFloating(false)
+      startRestingLoop(true)
+    }
   }
 
   const togglePlay = () => {
@@ -383,6 +512,15 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     } else {
       v.pause()
     }
+  }
+
+  const closeMini = (e) => {
+    e.stopPropagation()
+    videoRef.current?.pause()
+    setFloating(false)
+    hoveredRef.current = false
+    setHovered(false)
+    startRestingLoop(true)
   }
 
   const toggleCardSound = (e) => {
@@ -435,13 +573,15 @@ export default function HeroVideoWidget({ language = 'cs' }) {
         if (!expanded && e.target === e.currentTarget) toggleCardPlayback(e)
         }}
       >
+    <div ref={slotRef} className={styles.cardSlot} aria-hidden="true" data-testid="hero-video-slot" />
     <div
       ref={rootRef}
-      className={`${styles.widget} ${expanded ? styles.expanded : ''}`}
+      className={`${styles.widget} ${expanded ? styles.expanded : ''} ${mini ? styles.mini : ''}`}
       data-testid="hero-video-widget"
       data-expanded={expanded ? 'true' : 'false'}
       data-hovered={hovered ? 'true' : 'false'}
       data-manual={!expanded && manual ? 'true' : 'false'}
+      data-mini={mini ? 'true' : 'false'}
       data-previewing={!expanded && playing ? 'true' : 'false'}
       data-revealed={revealed ? 'true' : 'false'}
       data-language={language}
@@ -499,6 +639,11 @@ export default function HeroVideoWidget({ language = 'cs' }) {
             <button type="button" className={styles.expandHint} onClick={(e) => { e.stopPropagation(); toggleExpanded(true) }} aria-label={t.open} data-testid="hero-video-open">
               <Maximize2 strokeWidth={2} aria-hidden="true" />
             </button>
+            {mini && (
+              <button type="button" className={styles.miniClose} onClick={closeMini} aria-label={t.closeMini} data-testid="hero-video-mini-close">
+                <X strokeWidth={2} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </>
       )}

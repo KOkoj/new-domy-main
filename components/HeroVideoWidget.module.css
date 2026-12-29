@@ -1030,3 +1030,96 @@
 @media (prefers-reduced-motion: reduce) {
   .widget .cardPlay { transition: none; }
 }
+
+/* Placeholder marks the card's own position in the hero while the same video floats over the page. */
+.cardSlot {
+  position: absolute;
+  right: var(--pad, 22px);
+  bottom: var(--pad, 22px);
+  width: var(--widget-w, 108px);
+  height: calc(var(--widget-w, 108px) * 16 / 9);
+  pointer-events: none;
+}
+
+.hoverZone > .widget.mini:not(.expanded),
+.hoverZone > .widget.mini:not(.expanded)[data-revealed='true'] {
+  --vw: 132px;
+  --ring-gap: 4px;
+  --r: 16px;
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  right: max(12px, env(safe-area-inset-right)) !important;
+  bottom: max(var(--mini-bottom, 12px), env(safe-area-inset-bottom)) !important;
+  z-index: 60;
+  width: var(--vw);
+  height: calc(var(--vw) * 16 / 9);
+  margin: 0;
+  padding: var(--ring-gap);
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(8, 12, 28, 0.38);
+  opacity: 1;
+  transition: bottom 250ms ease-in-out;
+  animation: miniIn 360ms cubic-bezier(0.22, 0.8, 0.25, 1) backwards;
+}
+.hoverZone:not(.hoverExpanded):has(> .widget.mini) { z-index: 60; }
+.hoverZone:not(.hoverExpanded):has(> .widget.mini)::before { display: none; }
+.widget.mini:not(.expanded)::after { display: none; }
+.widget.mini .label { display: none; }
+
+.widget.mini .cardControls {
+  --control: 28px;
+  top: calc(var(--ring-gap) + 6px);
+  right: calc(var(--ring-gap) + 6px);
+  left: calc(var(--ring-gap) + 6px);
+  gap: 5px;
+}
+.widget.mini .cardControls > .miniClose {
+  position: static;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 21, 46, 0.78);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
+}
+.widget.mini .miniClose svg { width: 16px; height: 16px; }
+.widget.mini .cardControls > .cardSound { opacity: 1; pointer-events: auto; }
+.widget.mini .cardPlay { width: 44px; height: 44px; }
+.widget.mini .miniClose:not(:focus-visible) { outline: none; }
+
+@media (hover: hover) {
+  .widget.mini .cardControls > .miniClose:hover { background: #f8c08a; color: #0e152e; }
+  .hoverZone:hover > .widget.mini:not(.expanded) .video { transform: none; }
+}
+@media (min-width: 768px) {
+  .hoverZone > .widget.mini:not(.expanded),
+  .hoverZone > .widget.mini:not(.expanded)[data-revealed='true'] {
+    --vw: 180px;
+    --ring-gap: 5px;
+    --r: 18px;
+    right: max(24px, env(safe-area-inset-right)) !important;
+  }
+  .widget.mini .cardControls { --control: 32px; }
+  .widget.mini .cardPlay { width: 52px; height: 52px; }
+}
+@keyframes miniIn {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hoverZone > .widget.mini:not(.expanded),
+  .hoverZone > .widget.mini:not(.expanded)[data-revealed='true'] {
+    animation: none;
+    transition: none;
+  }
+}
