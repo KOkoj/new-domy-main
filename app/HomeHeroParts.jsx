@@ -14,9 +14,9 @@ const HERO_TITLE = {
 }
 
 const HERO_CTA = {
-  cs: { label: 'Prohlédnout domy', second: 'Konzultace zdarma' },
-  it: { label: 'Vedi le case', second: 'Consulenza gratuita' },
-  en: { label: 'Browse homes', second: 'Free consultation' },
+  cs: { label: 'Prohlédnout nemovitosti', second: 'Nezávazně se poradit' },
+  it: { label: 'Vedi gli immobili', second: 'Chiedi un consiglio' },
+  en: { label: 'Browse properties', second: 'Get free advice' },
 }
 
 const HERO_IMAGES = [

@@ -337,7 +337,7 @@
 .hero .cta {
   --focus: #fff;
   /* Width of the longest label in em, so on phones it always fits on one line. */
-  --label-em: 9.6;
+  --label-em: 13.6;
   /* The disc keeps the same distance from three edges, so it is concentric with the end of the pill. */
   --disc-inset: calc(var(--cta-h) * 0.11);
   display: inline-flex;
@@ -351,8 +351,8 @@
   white-space: nowrap;
   transition: background-color 250ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
 }
-.cta[data-language='it'] { --label-em: 8.95; }
-.cta[data-language='en'] { --label-em: 8.95; }
+.cta[data-language='it'] { --label-em: 12.7; }
+.cta[data-language='en'] { --label-em: 12.7; }
 .ctaText { display: block; }
 .ctaLabel { display: block; font-weight: 700; line-height: 1.2; letter-spacing: -0.012em; }
 .ctaNote { display: block; font-weight: 500; line-height: 1.35; }
@@ -471,7 +471,7 @@
   }
   .hero .ctaSecondary { width: var(--cta-w); padding: 0 16px; }
   .ctaLabel, .hero .ctaSecondary { font-size: min(5.15vw, 22px, (var(--cta-w) - 32px) / var(--label-em)); }
-  .hero .ctaSecondary { --label-em: 9.6; }
+  .hero .ctaSecondary { --label-em: 13.6; }
   .ctaNote { margin-top: 1px; font-size: min(clamp(13px, 3.35vw, 15px), (var(--cta-w) - 32px) / 12.5); }
   .ctaArrow { display: none; }
 }
@@ -512,7 +512,7 @@
   }
   .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; --house: 70% 40%; --spot: 42% 48%; }
   /* Two columns: headline and paragraph on the left, the two buttons stacked on the right, then the video. */
-  .copy { --cta-col: clamp(250px, 17.5vw, 340px); --col-gap: clamp(32px, 3vw, 56px); }
+  .copy { --cta-col: clamp(270px, 20vw, 390px); --col-gap: clamp(32px, 3vw, 56px); }
   /* Text, buttons and video share one row with equal gaps: the row runs up to the video's left edge. */
   .copy > div {
     display: grid;
@@ -543,7 +543,7 @@
   .titleSupport { margin-top: clamp(10px, 0.9vw, 18px); }
   .ctaWrap > a { width: 100%; min-width: 0; box-sizing: border-box; }
   .hero .cta { gap: 12px; }
-  .ctaLabel, .hero .ctaSecondary { font-size: clamp(16px, 1.2vw, 22px); }
+  .ctaLabel, .hero .ctaSecondary { font-size: clamp(15px, 1.1vw, 21px); }
   .titleSupport { max-width: none; font-size: calc(var(--lead) * var(--lead-em) / var(--support-em)); }
   .supportLine { display: block; white-space: nowrap; }
   .ctaNote { font-size: clamp(15px, 1.1vw, 19px); }
