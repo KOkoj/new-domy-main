@@ -19,13 +19,14 @@ const ALT = 'Mlha a dům v toskánské krajině'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-// The far layers settle first and the foreground last. Total duration: 1.75 seconds.
+// The far layers settle first and the foreground last. Total duration: 3 seconds.
 const INTRO = [
-  { delay: 0, duration: 1250 },
-  { delay: 80, duration: 1370 },
-  { delay: 160, duration: 1470 },
-  { delay: 240, duration: 1510 },
+  { delay: 0, duration: 2250 },
+  { delay: 250, duration: 2250 },
+  { delay: 500, duration: 2250 },
+  { delay: 750, duration: 2250 },
 ]
+const INTRO_TOTAL = Math.max(...INTRO.map(({ delay, duration }) => delay + duration))
 // Module state survives client-side navigation, so the intro plays only once per full page load.
 const introSession = { claimed: false, done: false, start: null, owner: null }
 
@@ -40,6 +41,21 @@ function useReducedMotion() {
     return () => query.removeEventListener('change', update)
   }, [])
   return reduced
+}
+
+// Gentle ease-out, cubic-bezier(0.3, 0.6, 0.5, 1). The steeper expo curve would rush the opening.
+function introEase(x) {
+  if (x <= 0) return 0
+  if (x >= 1) return 1
+  const curve = (u, p1, p2) => 3 * (1 - u) * (1 - u) * u * p1 + 3 * (1 - u) * u * u * p2 + u * u * u
+  let lo = 0
+  let hi = 1
+  for (let k = 0; k < 20; k++) {
+    const mid = (lo + hi) / 2
+    if (curve(mid, 0.3, 0.5) < x) lo = mid
+    else hi = mid
+  }
+  return curve((lo + hi) / 2, 0.6, 1)
 }
 
 export default function HeroParallaxPhoto() {
@@ -90,14 +106,14 @@ export default function HeroParallaxPhoto() {
     const remaining = (n, elapsed) => {
       const { delay, duration } = INTRO[n]
       const t = Math.min(1, Math.max(0, (elapsed - delay) / duration))
-      return Math.pow(1 - t, 3)
+      return 1 - introEase(t)
     }
 
     const tick = (time) => {
       if (disposed) return
       if (introSession.start === null) introSession.start = time
       const elapsed = Math.max(0, time - introSession.start)
-      if (elapsed >= 1750) {
+      if (elapsed >= INTRO_TOTAL) {
         finish()
         return
       }
