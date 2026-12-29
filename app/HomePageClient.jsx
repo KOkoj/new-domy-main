@@ -816,6 +816,8 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               />
 
               <div className={heroStyles.actions}>
+                <HeroContact language={language} />
+
                 <LanguageMenu
                   language={language}
                   onChange={handleLanguageChange}
@@ -883,6 +885,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
                 ) : (
                   <button type="button" onClick={openLogin} className={heroStyles.menuLink}>{heroCopy.login}</button>
                 )}
+                <HeroContact language={language} variant="menu" />
                 <Link href="/contact" onClick={() => setIsHeroMenuOpen(false)} className={heroStyles.consult}>
                   {heroCopy.consult}
                 </Link>
@@ -893,7 +896,6 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
             )}
           </header>
 
-          <HeroContact language={language} className={heroStyles.enter} />
           <div className={heroStyles.copy} data-testid="hero-copy">
             <div>
               <HeroTitle language={language} />

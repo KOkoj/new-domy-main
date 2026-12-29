@@ -8,6 +8,7 @@ import SocialLinks from '@/components/SocialLinks'
 import { LanguageMenu, SiteNavMenu, getSiteNav } from '@/components/SiteNavControls'
 import { readLanguageFromBrowser, persistLanguage, getInitialLanguage } from '@/lib/userPreferences'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName } from '@/lib/siteAuthUser'
+import HeroContact from '@/components/HeroContact'
 import heroStyles from './HomeHero.module.css'
 
 const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false })
@@ -82,6 +83,8 @@ export default function HeroHeader() {
           />
 
           <div className={heroStyles.actions}>
+            <HeroContact language={language} />
+
             <LanguageMenu
               language={language}
               onChange={changeLanguage}
@@ -149,6 +152,7 @@ export default function HeroHeader() {
             ) : (
               <button type="button" onClick={openLogin} className={heroStyles.menuLink}>{copy.login}</button>
             )}
+            <HeroContact language={language} variant="menu" />
             <Link href="/contact" onClick={() => setMenuOpen(false)} className={heroStyles.consult}>
               {copy.consult}
             </Link>

@@ -15,6 +15,9 @@ const LABELS = {
   en: { label: 'How it works', open: 'Enlarge video: How it works', minimize: 'Minimise video', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
 }
 
+// Hover-capable desktop pointers get the hover preview; touch keeps the muted loop in the card.
+const canHoverPlay = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
 // Vertical (9:16) story widget in the bottom-right corner of the hero.
 export default function HeroVideoWidget({ language = 'cs' }) {
   const t = LABELS[language] || LABELS.cs
@@ -26,8 +29,12 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const [expanded, setExpanded] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
+  const [hovered, setHovered] = useState(false)
+  const hoveredRef = useRef(false)
 
   // The same <video> stays mounted in both states, so the playback position carries over.
+  // Collapsed on a mouse device, the card rests on a still frame and only plays while hovered (see the pointer handlers);
+  // on touch devices it keeps playing muted in the card, as before. Reduced motion: never plays on its own.
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
@@ -39,10 +46,29 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     } else {
       v.muted = true
       setMuted(true)
-      if (reduce) v.pause()
+      // Minimised under a resting mouse: carries on as the hover preview; otherwise back to the still frame.
+      const hoverPlay = canHoverPlay()
+      if (reduce || (hoverPlay && !hoveredRef.current)) v.pause()
       else v.play().catch(() => {})
     }
   }, [expanded])
+
+  // Hover preview on the collapsed card: muted playback while the mouse is over it, paused on the current frame when it leaves.
+  const onPointerEnter = (e) => {
+    if (e.pointerType !== 'mouse') return
+    hoveredRef.current = true
+    setHovered(true)
+    const v = videoRef.current
+    if (expanded || !v || !canHoverPlay() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    v.muted = true
+    v.play().catch(() => {})
+  }
+  const onPointerLeave = (e) => {
+    if (e.pointerType !== 'mouse') return
+    hoveredRef.current = false
+    setHovered(false)
+    if (!expanded && canHoverPlay()) videoRef.current?.pause()
+  }
 
   // The card button and the minimise button replace each other, so keyboard focus follows the switch.
   const toggleExpanded = (next, { focus = true } = {}) => {
@@ -85,6 +111,9 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       className={`${styles.widget} ${expanded ? styles.expanded : ''}`}
       data-testid="hero-video-widget"
       data-expanded={expanded ? 'true' : 'false'}
+      data-previewing={!expanded && hovered && playing ? 'true' : 'false'}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
       data-language={language}
     >
       <div className={styles.clip}>

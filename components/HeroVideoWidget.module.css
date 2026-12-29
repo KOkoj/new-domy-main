@@ -88,7 +88,7 @@
   box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.8);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  transition: background-color 250ms ease-in-out, color 250ms ease-in-out;
+  transition: background-color 250ms ease-in-out, color 250ms ease-in-out, opacity 250ms ease-in-out, transform 250ms ease-in-out;
 }
 .play svg { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; }
 .label { font-size: min(var(--label-max), var(--vw) * var(--label-fill) / var(--label-em)); font-weight: 600; line-height: 1.25; white-space: nowrap; }
@@ -113,6 +113,12 @@
 .expandHint svg { width: 14px; height: 14px; }
 .openArea:focus-visible .expandHint { background: #f8c08a; color: #0e152e; }
 
+/* Hover preview (mouse devices): while the clip plays in the card, the play button fades away and the dusk tint eases off so the footage reads.
+   The bottom shade stays, so the label keeps its contrast. Set from the component only once playback has started. */
+.widget[data-previewing='true'] .play { opacity: 0; transform: scale(0.85); }
+.widget[data-previewing='true'] .video { filter: saturate(0.55) brightness(1.2) contrast(1.02); }
+.widget[data-previewing='true'] .clip::after { opacity: 0.6; }
+
 @media (hover: hover) {
   .widget:not(.expanded):hover { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
   .widget:not(.expanded):hover .play { background: #f8c08a; color: #0e152e; }
@@ -120,13 +126,15 @@
   .widget:not(.expanded):hover .video { transform: scale(1.04); }
 }
 
-/* Open player. It rises from the card's corner but stops above the hero CTAs (--cta-stack is their height, set by the hero), so they stay visible and clickable. */
+/* Open player: anchored to the bottom-right corner, it grows over the hero CTAs (they simply sit underneath; the player has its own CTA).
+   Its top stops below the header (--header-room, set by the hero), so the navigation stays uncovered.
+   Phones: 12px from the edges, as wide as the screen allows. */
 .expanded {
   --ring-gap: 0px;
-  --lift: calc(var(--inset) + var(--cta-stack, 0px) + var(--gap, 12px));
-  --ph: min(calc(100dvh - var(--lift) - var(--top-room, 12px)), calc((100vw - 2 * var(--inset)) * 16 / 9), var(--player-max, 720px));
-  right: var(--inset);
-  bottom: var(--lift);
+  --edge: 12px;
+  --ph: min(calc(100dvh - var(--edge) - var(--header-room, 12px)), calc((100vw - 2 * var(--edge)) * 16 / 9));
+  right: var(--edge);
+  bottom: var(--edge);
   z-index: 60;
   width: calc(var(--ph) * 9 / 16);
   height: var(--ph);
@@ -226,6 +234,8 @@
   .play svg { width: 19px; height: 19px; }
   .expandHint { top: calc(var(--ring-gap) + 10px); right: calc(var(--ring-gap) + 10px); width: 34px; height: 34px; }
   .expandHint svg { width: 16px; height: 16px; }
+  /* Larger screens: in line with the hero insets, full height under the header, so it clearly covers the CTAs. */
+  .expanded { --edge: var(--inset); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -237,7 +247,7 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .widget, .video, .clip::after, .expandHint, .ctaArrow svg { transition: none; }
+  .widget, .video, .clip::after, .play, .expandHint, .ctaArrow svg { transition: none; }
   .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg, .widget:not(.expanded):hover .expandHint { transform: none; }
 }
 
@@ -255,7 +265,7 @@
     font-size: clamp(15px, 1vw, 18px);
     text-shadow: 0 1px 12px rgba(14, 21, 46, 0.55);
   }
-  .widget:not(.expanded) .play { top: calc((100% - var(--tuck)) / 2); width: 52px; height: 52px; margin: -26px 0 0 -26px; transition: top 420ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out; }
+  .widget:not(.expanded) .play { top: calc((100% - var(--tuck)) / 2); width: 52px; height: 52px; margin: -26px 0 0 -26px; transition: top 420ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out, opacity 250ms ease-in-out, transform 250ms ease-in-out; }
 }
 @media (min-width: 1024px) and (hover: hover) {
   .widget:not(.expanded):hover { bottom: var(--inset); }

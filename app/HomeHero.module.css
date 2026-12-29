@@ -14,15 +14,8 @@
   --widget-w: 108px;
   --gap: 12px;
   --cta-h: 60px;
-  /* Height of the hero CTA group; the open video player rises above it so both CTAs stay usable. */
-  --cta-row-gap: 12px;
-  --cta-stack: calc(2 * var(--cta-h) + var(--cta-row-gap));
   /* Room the open video player leaves above itself, so the header and navigation stay uncovered. */
-  --top-room: 92px;
-  /* Lucie's contact block under the logo (components/HeroContact): its fixed height and the gap above it.
-     Below 1024px the open video player would reach it, so the player starts under the block instead. */
-  --contact-h: 72px;
-  --contact-room: calc(var(--contact-h) + 12px);
+  --header-room: 92px;
   /* Hairline ring around the secondary objects: the video and the circle. The photo shows through its gap. */
   --ring: rgba(248, 192, 138, 0.6);
   --ring-gap: 4px;
@@ -402,7 +395,7 @@
 .hero .cta:active { background: var(--peach-logo); }
 
 /* Second hero action: outlined, so the filled pill stays the main path (to the listings). */
-.ctaWrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cta-row-gap) 16px; }
+.ctaWrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .hero .ctaSecondary {
   display: inline-flex;
   align-items: center;
@@ -486,10 +479,9 @@
   }
   /* Here the first line crosses the bright mist, so its glow is a little stronger. */
   .titleLead { text-shadow: 0 2px 20px rgba(14, 21, 46, 0.52), 0 0 64px rgba(14, 21, 46, 0.66); }
-  /* On a short screen the first line gets smaller, so the CTA stays in view. 327px is everything around the headline;
-     with the contact block above it, 76px more had to be reserved (measured at 360x740) on top of the block itself. */
+  /* On a short screen the first line gets smaller, so the CTA stays in view. 327px is everything around the headline. */
   @supports (height: 100svh) {
-    .title { --lead: min(var(--room) / var(--half-em), 7.5rem, max(3.25rem, (100svh - 327px - 76px - var(--contact-room) - 2.24 * var(--line)) / 2.2)); }
+    .title { --lead: min(var(--room) / var(--half-em), 7.5rem, max(3.25rem, (100svh - 327px - 2.24 * var(--line)) / 2.2)); }
   }
   /* The label gets the whole width instead of an arrow. */
   .ctaWrap { --cta-w: min(340px, calc(100vw - 2 * var(--pad) - var(--widget-w) - var(--gap))); }
@@ -531,25 +523,13 @@
   .title { --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - var(--gap)); }
 }
 
-/* Below 1024px the open video player is wide enough to reach the contact block, so it starts under it. */
-@media (max-width: 1023px) {
-  .hero { --top-room: calc(92px + var(--contact-room) + 4px); }
-}
-@media (min-width: 640px) {
-  .hero { --contact-h: 74px; --contact-room: calc(var(--contact-h) + 14px); }
-}
-@media (min-width: 1600px) {
-  .hero { --contact-h: 86px; }
-}
-
 /* Desktop: the headline has the left side to itself. The CTA closes the bottom row between it and the video widget. */
 @media (min-width: 1024px) {
   .hero {
     /* Bigger video, tucked partly below the bottom edge. */
     --widget-w: clamp(170px, 12.5vw, 240px);
     --cta-h: clamp(56px, 3.9vw, 74px);
-    --cta-row-gap: clamp(16px, 1.2vw, 22px);
-    --top-room: calc(68px + 3.5vw);
+    --header-room: calc(68px + 3.5vw);
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
@@ -580,7 +560,7 @@
   }
   .ctaWrap { grid-column: 3; grid-row: 1 / span 2; align-self: end; margin: 0; }
   .hero .cta { margin-top: 0; }
-  .ctaWrap { display: flex; flex-direction: column; align-items: stretch; gap: var(--cta-row-gap); }
+  .ctaWrap { display: flex; flex-direction: column; align-items: stretch; gap: clamp(16px, 1.2vw, 22px); }
   /* Paragraph sits closer under the headline. */
   .titleLead { margin-bottom: 0; }
   .titleSupport { margin-top: clamp(10px, 0.9vw, 18px); }

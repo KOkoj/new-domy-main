@@ -1,112 +1,143 @@
-/* Lucie's contact in the hero, under the logo. Navy glass over the photo, so the text keeps its contrast.
-   Its height is fixed by --contact-h (set by the hero): below 1024px the open video player starts under it. */
+/* Lucie's contact in the hero navigation (components/HeroContact): thin white type on the sky like the nav links,
+   with a peach WhatsApp ring. Below 768px only two icons stay in the bar; the full contact is in the mobile menu. */
 .contact {
-  --wa: #25d366;
-  --wa-hover: #4be083;
   --peach: #f8c08a;
+  --peach-hover: #fcd5ae;
   --navy: #0e152e;
-  position: relative;
-  z-index: 20;
+  --online: #5fd68e;
+  --offline: rgba(255, 255, 255, 0.42);
   display: flex;
-  align-items: center;
-  gap: 12px;
-  box-sizing: border-box;
-  height: var(--contact-h, 72px);
-  margin: 12px var(--pad, 22px) 0;
-  padding: 9px 10px 9px 9px;
-  border-radius: 20px;
-  background: rgba(14, 21, 46, 0.58);
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
-  backdrop-filter: blur(12px) saturate(1.15);
-  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.24), 0 14px 36px rgba(8, 12, 28, 0.3);
-  color: #fff;
-  font-family: var(--font-manrope), sans-serif;
-  word-spacing: normal;
-  text-align: left;
-}
-
-.portrait { position: relative; flex-shrink: 0; width: 46px; height: 46px; }
-.photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px rgba(248, 192, 138, 0.55);
-}
-/* Green while Lucie takes calls (Mon–Fri 9–16 and 18–20, Prague time), muted otherwise.
-   Hidden until the time is known on the client. */
-.dot {
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #8c93a6;
-  box-shadow: 0 0 0 2.5px var(--navy);
-  opacity: 0;
-  transition: opacity 300ms ease-in-out, background-color 300ms ease-in-out;
-}
-.dot[data-online] { opacity: 1; }
-.dot[data-online='true'] { background: var(--wa); }
-
-.text { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; }
-.who { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; line-height: 1.25; }
-.name { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap; }
-.role { color: rgba(255, 255, 255, 0.7); font-size: 13.5px; font-weight: 400; white-space: nowrap; }
-.phone {
-  align-self: flex-start;
-  color: var(--peach);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
-  white-space: nowrap;
-  text-decoration: underline 1px transparent;
-  text-underline-offset: 3px;
-  font-variant-numeric: tabular-nums;
-  border-radius: 4px;
-  transition: color 200ms ease-in-out, text-decoration-color 200ms ease-in-out;
-}
-.phone:hover { color: #fcd5ae; text-decoration-color: currentColor; }
-.hours {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 13px;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.hours svg { flex-shrink: 0; width: 13px; height: 13px; opacity: 0.85; }
-
-/* Phones: a round WhatsApp button; the label is for screen readers (aria-label on the link). */
-.whatsapp {
-  display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 46px;
-  height: 46px;
-  border-radius: 99px;
-  background: var(--wa);
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  transition: background-color 200ms ease-in-out, transform 200ms ease-in-out;
+  gap: 2px;
+  color: #fff;
+  font-family: var(--font-manrope), sans-serif;
 }
-.whatsapp svg { width: 22px; height: 22px; flex-shrink: 0; }
-.whatsappLabel { display: none; }
-.whatsapp:hover { background: var(--wa-hover); }
-.whatsapp:active { transform: scale(0.97); }
 
-.contact a:focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
-/* The global a:focus-visible rule sets a 4px radius; the pill keeps its shape. */
-.contact .whatsapp { border-radius: 99px; }
+/* Status dot: grey outside call hours, green inside. Hidden until the time is known after mount. */
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--offline, rgba(255, 255, 255, 0.42));
+  opacity: 0;
+  transition: opacity 250ms ease-in-out, background-color 250ms ease-in-out;
+}
+.dot[data-online] { opacity: 1; }
+.dot[data-online='true'] { background: var(--online, #5fd68e); box-shadow: 0 0 0 3px rgba(95, 214, 142, 0.2); }
+
+/* Two lines: name and hours over the phone number. */
+.text { display: none; flex-direction: column; justify-content: center; gap: 1px; margin-right: 8px; line-height: 1.25; }
+.who { display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 14px; }
+.name { color: rgba(255, 255, 255, 0.92); font-weight: 500; }
+.hours { color: rgba(255, 255, 255, 0.66); font-weight: 400; }
+.hours::before { content: '·'; margin-right: 7px; color: rgba(255, 255, 255, 0.45); }
+.contact .phone {
+  align-self: flex-start;
+  /* Starts under the name, past the dot. */
+  margin-left: 15px;
+  color: #fff;
+  font-size: var(--nav-size, 16px);
+  font-weight: 400;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 4px;
+  transition: color 250ms ease-in-out, text-decoration-color 250ms ease-in-out;
+}
+.contact .phone:hover { color: var(--peach-hover); text-decoration-color: currentColor; }
+
+.contact .icon {
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 250ms ease-in-out, background-color 250ms ease-in-out, box-shadow 250ms ease-in-out;
+}
+.icon svg { width: 20px; height: 20px; }
+.phoneIcon .dot { position: absolute; top: 9px; right: 9px; box-shadow: 0 0 0 2px rgba(14, 21, 46, 0.55); }
+.phoneIcon .dot[data-online='true'] { box-shadow: 0 0 0 2px rgba(14, 21, 46, 0.55); }
+@media (hover: hover) {
+  .contact .phoneIcon:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+}
+
+/* WhatsApp in our colours: a peach ring and glyph that fills peach with a navy glyph on hover. */
+.contact .whatsapp { color: var(--peach); }
+.contact .whatsapp::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.7);
+  transition: background-color 250ms ease-in-out, box-shadow 250ms ease-in-out;
+}
+.contact .whatsapp svg { position: relative; width: 18px; height: 18px; }
+@media (hover: hover) {
+  .contact .whatsapp:hover { color: var(--navy); }
+  .contact .whatsapp:hover::before { background: var(--peach); box-shadow: inset 0 0 0 1px var(--peach); }
+}
+
+/* From 768px the bar has room for the name, hours and number; the phone icon steps back. */
+@media (min-width: 768px) {
+  .text { display: flex; }
+  .contact .phoneIcon { display: none; }
+  .contact { margin-right: 6px; }
+}
+/* With the nav links beside it, a hairline sets the contact apart from them. */
+@media (min-width: 1280px) {
+  /* A pseudo-element, not a border: the homepage recolours borders globally. */
+  .contact { position: relative; margin-left: 14px; padding-left: 20px; }
+  .contact::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.24); }
+}
+
+/* Mobile menu block: name and hours, then the number and WhatsApp as two equal buttons. */
+.menuContact {
+  --peach: #f8c08a;
+  --peach-hover: #fcd5ae;
+  --navy: #0e152e;
+  --online: #5fd68e;
+  --offline: rgba(255, 255, 255, 0.42);
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding: 14px 4px 4px;
+  border-top: 1px solid rgba(248, 192, 138, 0.14);
+  color: #fff;
+  font-family: var(--font-manrope), sans-serif;
+}
+.menuWho { display: flex; align-items: center; gap: 9px; padding: 0 10px 12px; font-size: 16px; line-height: 1.3; }
+.menuName { font-weight: 600; }
+.menuHours { color: rgba(255, 255, 255, 0.66); }
+.menuHours::before { content: '·'; margin-right: 9px; color: rgba(255, 255, 255, 0.45); }
+.menuActions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.menuContact :is(.menuPhone, .menuWhatsapp) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 250ms ease-in-out, color 250ms ease-in-out, box-shadow 250ms ease-in-out;
+}
+.menuContact :is(.menuPhone, .menuWhatsapp) svg { flex-shrink: 0; width: 18px; height: 18px; }
+.menuContact .menuPhone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); color: #fff; font-variant-numeric: tabular-nums; }
+.menuContact .menuPhone:hover { background: rgba(255, 255, 255, 0.09); }
+.menuContact .menuWhatsapp { box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.7); color: var(--peach); }
+.menuContact .menuWhatsapp:hover { background: var(--peach); color: var(--navy); }
+/* Narrow phones: WhatsApp keeps its icon only, so both buttons fit on one row. */
+@media (max-width: 399px) {
+  .menuContact .menuWhatsapp { width: 48px; padding: 0; }
+  .menuWhatsappLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
 
 .srOnly {
   position: absolute;
@@ -115,56 +146,11 @@
   margin: -1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
 
-/* Narrow phones: a little tighter, so the name and role stay on one line. */
-@media (max-width: 379px) {
-  .contact { gap: 10px; padding: 8px 8px 8px 8px; }
-  .portrait { width: 42px; height: 42px; }
-  .whatsapp { width: 42px; height: 42px; }
-  .whatsapp svg { width: 20px; height: 20px; }
-  .name { font-size: 14.5px; }
-  .role { font-size: 12.75px; }
-  .phone { font-size: 14.5px; }
-}
-
-/* Tablets and up: a compact card beside the logo's left edge, with a labelled WhatsApp button. */
-@media (min-width: 640px) {
-  .contact { align-self: flex-start; gap: 14px; margin-top: 14px; padding: 10px 12px 10px 10px; }
-  .portrait { width: 52px; height: 52px; }
-  .whatsapp { width: auto; height: 44px; padding: 0 18px 0 14px; }
-  .whatsapp svg { width: 20px; height: 20px; }
-  .whatsappLabel { display: inline; }
-  .text { padding-right: 4px; }
-}
-
-@media (min-width: 1024px) {
-  .contact { margin-top: clamp(16px, 1.6vw, 30px); border-radius: 22px; }
-  .portrait { width: 54px; height: 54px; }
-  .name { font-size: 16px; }
-  .role { font-size: 14px; }
-  .phone { font-size: 16px; }
-  .hours { font-size: 13.5px; }
-}
-
-/* Large screens: a step bigger, so it keeps its weight next to the headline. */
-@media (min-width: 1600px) {
-  .contact { gap: 16px; padding: 11px 14px 11px 11px; border-radius: 26px; }
-  .portrait { width: 62px; height: 62px; }
-  .dot { width: 15px; height: 15px; }
-  .name { font-size: 17.5px; }
-  .role { font-size: 15px; }
-  .phone { font-size: 17.5px; }
-  .hours { gap: 6px; font-size: 15px; }
-  .hours svg { width: 15px; height: 15px; }
-  .whatsapp { height: 50px; padding: 0 22px 0 18px; font-size: 16.5px; }
-  .whatsapp svg { width: 22px; height: 22px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .dot, .phone, .whatsapp { transition: none; }
-  .whatsapp:active { transform: none; }
+  .dot, .contact .phone, .contact .icon, .contact .whatsapp::before, .menuContact :is(.menuPhone, .menuWhatsapp) { transition: none; }
 }

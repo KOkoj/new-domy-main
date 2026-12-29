@@ -21,7 +21,41 @@ test('homepage hero leads to the contact page through one main CTA and a minimis
   assert.ok(!read('app/HomeHero.module.css').includes("[data-expanded='true']"), 'the hero CTAs stay visible while the video is open')
   assert.match(widget, /e\.key === 'Escape'/)
   assert.match(widget, /prefers-reduced-motion: reduce/)
+  // Collapsed card: still frame at rest, muted preview only while a mouse hovers it.
+  assert.match(widget, /\(hover: hover\) and \(pointer: fine\)/)
+  assert.match(widget, /onPointerEnter=\{onPointerEnter\}/)
+  assert.match(widget, /data-previewing=/)
+  assert.match(read('components/HeroVideoWidget.module.css'), /\.widget\[data-previewing='true'\] \.play \{ opacity: 0;/)
 })
+
+test('Lucie\'s hero contact sits in the hero navigation without a photo, in brand colours, with 9–20 call hours', () => {
+  const contact = read('components/HeroContact.jsx')
+  const css = read('components/HeroContact.module.css')
+  for (const file of ['app/HomePageClient.jsx', 'app/HeroHeader.jsx']) {
+    const source = read(file)
+    assert.match(source, /<HeroContact language=\{language\} \/>/, `${file} puts the contact in the header bar`)
+    assert.match(source, /<HeroContact language=\{language\} variant="menu" \/>/, `${file} puts the contact in the mobile menu`)
+  }
+  assert.ok(!read('app/HeroReviewContent.jsx').includes('HeroContact'), 'no separate contact card in the hero body')
+  assert.ok(!contact.includes('next/image') && !contact.includes('lucie-portrait'), 'no photo')
+  assert.ok(!/#25d366/i.test(css), 'WhatsApp uses brand colours, not WhatsApp green')
+  assert.match(contact, /data-track-location="hero_contact"/)
+  assert.match(contact, /hours: '9–20 h'/)
+  const { isCallHours } = loadIsCallHours()
+  // 2026-12-29 is a Tuesday; Prague is UTC+1 in winter.
+  assert.equal(isCallHours(new Date('2026-12-29T07:59:00Z')), false)
+  assert.equal(isCallHours(new Date('2026-12-29T08:00:00Z')), true)
+  assert.equal(isCallHours(new Date('2026-12-29T18:59:00Z')), true)
+  assert.equal(isCallHours(new Date('2026-12-29T19:00:00Z')), false)
+  assert.equal(isCallHours(new Date('2027-01-02T10:00:00Z')), false, 'Saturday')
+})
+
+function loadIsCallHours() {
+  const { getPragueParts } = require(path.join(root, 'lib/zoneSchedule'))
+  const source = read('components/HeroContact.jsx')
+  const body = source.slice(source.indexOf('const CALL_START'), source.indexOf('// Unknown until mounted'))
+  return new Function('getPragueParts', body.replace('export function', 'function') + 'return { isCallHours }')(getPragueParts)
+}
 
 test('contact card on the story page remains dismissible and callable', () => {
   assert.match(read('app/blog/pribeh-lucie-benesove-1/page.jsx'), /<ConciergeContact language="cs" \/>/)

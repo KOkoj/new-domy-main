@@ -1,28 +1,40 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
-import { Clock } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { LABELS } from '@/components/ConciergeContact'
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, buildWhatsappUrl } from '@/lib/contactDetails'
 import { getPragueParts } from '@/lib/zoneSchedule'
 import styles from './HeroContact.module.css'
 
-// Status of the green dot, for screen readers and the hover title.
-const STATUS = {
-  cs: { online: 'Teď můžete volat', offline: 'Teď mimo hodiny volání' },
-  it: { online: 'Potete chiamare ora', offline: 'Ora fuori orario' },
-  en: { online: 'Available to call now', offline: 'Outside call hours now' },
+// Call hours as shown in the hero navigation, and the status of the dot for screen readers and the hover title.
+const COPY = {
+  cs: { hours: '9–20 h', hoursLabel: 'Volat můžete', online: 'Teď můžete volat', offline: 'Teď mimo hodiny volání' },
+  it: { hours: '9–20', hoursLabel: 'Potete chiamare', online: 'Potete chiamare ora', offline: 'Ora fuori orario' },
+  en: { hours: '9–20', hoursLabel: 'You can call', online: 'Available to call now', offline: 'Outside call hours now' },
 }
 
-// Call hours shown in the block: Mon–Fri 9:00–16:00 and 18:00–20:00, Prague time.
+// The dot is green Mon–Fri 9:00–20:00, Prague time.
 // lib/zoneSchedule's isOfficeHours (9–21) is a wider window used elsewhere.
-const CALL_WINDOWS = [[9 * 60, 16 * 60], [18 * 60, 20 * 60]]
+const CALL_START = 9 * 60
+const CALL_END = 20 * 60
 
 export function isCallHours(date = new Date()) {
   const { weekday, minutes } = getPragueParts(date)
   if (weekday < 1 || weekday > 5) return false
-  return CALL_WINDOWS.some(([start, end]) => minutes >= start && minutes < end)
+  return minutes >= CALL_START && minutes < CALL_END
+}
+
+// Unknown until mounted, so server and client render the same markup.
+function useCallHours() {
+  const [online, setOnline] = useState(null)
+  useEffect(() => {
+    const update = () => setOnline(isCallHours())
+    update()
+    const timer = window.setInterval(update, 60 * 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return online
 }
 
 function WhatsAppIcon() {
@@ -33,51 +45,88 @@ function WhatsAppIcon() {
   )
 }
 
-// Compact contact for Lucie in the hero: photo with a call-hours dot, name, phone and WhatsApp.
+// Lucie's contact in the hero navigation: status dot, name, call hours, phone and WhatsApp. No photo.
+// variant="bar" sits in the header bar (from 768px as text, below that as two icons);
+// variant="menu" is the fuller block inside the mobile menu.
 // Phone and WhatsApp clicks are counted by components/ConversionTracking (global a[href] listener);
 // data-track-location gives them the hero location, so there are no extra onClick events here.
-export default function HeroContact({ language = 'cs', className = '' }) {
+export default function HeroContact({ language = 'cs', variant = 'bar', className = '' }) {
   const labels = LABELS[language] || LABELS.cs
-  const status = STATUS[language] || STATUS.cs
-  // Unknown until mounted, so server and client render the same markup.
-  const [online, setOnline] = useState(null)
+  const copy = COPY[language] || COPY.cs
+  const online = useCallHours()
 
-  useEffect(() => {
-    const update = () => setOnline(isCallHours())
-    update()
-    const timer = window.setInterval(update, 60 * 1000)
-    return () => window.clearInterval(timer)
-  }, [])
+  const statusText = online === null ? '' : online ? copy.online : copy.offline
+  const hoursTitle = `Lucie Kučerová · ${copy.hours}${statusText ? ` · ${statusText}` : ''}`
+  const dot = (
+    <span
+      className={styles.dot}
+      data-online={online === null ? undefined : String(online)}
+      aria-hidden="true"
+    />
+  )
+  const srHours = (
+    <span className={styles.srOnly}>
+      {copy.hoursLabel}: {copy.hours}{statusText ? ` (${statusText})` : ''}
+    </span>
+  )
+  const whatsappHref = buildWhatsappUrl(labels.whatsappText)
 
-  const statusText = online === null ? '' : online ? status.online : status.offline
+  if (variant === 'menu') {
+    return (
+      <div
+        className={`${styles.menuContact} ${className}`}
+        role="group"
+        aria-label={labels.contact}
+        data-track-location="hero_contact"
+        data-testid="hero-menu-contact"
+      >
+        <div className={styles.menuWho}>
+          {dot}
+          <span className={styles.menuName}>Lucie Kučerová</span>
+          <span className={styles.menuHours} aria-hidden="true">{copy.hours}</span>
+          {srHours}
+        </div>
+        <div className={styles.menuActions}>
+          <a
+            href={`tel:${CONTACT_PHONE_E164}`}
+            className={styles.menuPhone}
+            aria-label={`${labels.call}: ${CONTACT_PHONE_DISPLAY}`}
+            data-testid="hero-menu-contact-phone"
+          >
+            <Phone aria-hidden="true" strokeWidth={1.75} />
+            {CONTACT_PHONE_DISPLAY}
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.menuWhatsapp}
+            aria-label={labels.whatsapp}
+            data-testid="hero-menu-contact-whatsapp"
+          >
+            <WhatsAppIcon />
+            <span className={styles.menuWhatsappLabel}>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <aside
+    <div
       className={`${styles.contact} ${className}`}
+      role="group"
       aria-label={labels.contact}
+      title={hoursTitle}
       data-track-location="hero_contact"
       data-testid="hero-contact"
     >
-      <span className={styles.portrait}>
-        <Image
-          src="/images/home-concierge/lucie-portrait.png"
-          alt=""
-          width={104}
-          height={104}
-          className={styles.photo}
-        />
-        <span
-          className={styles.dot}
-          data-online={online === null ? undefined : String(online)}
-          title={statusText || undefined}
-          aria-hidden="true"
-        />
-      </span>
-
       <span className={styles.text}>
         <span className={styles.who}>
+          {dot}
           <span className={styles.name}>Lucie Kučerová</span>
-          <span className={styles.role}>{labels.role}</span>
+          <span className={styles.hours} aria-hidden="true">{copy.hours}</span>
+          {srHours}
         </span>
         <a
           href={`tel:${CONTACT_PHONE_E164}`}
@@ -87,25 +136,29 @@ export default function HeroContact({ language = 'cs', className = '' }) {
         >
           {CONTACT_PHONE_DISPLAY}
         </a>
-        <span className={styles.hours}>
-          <Clock aria-hidden="true" strokeWidth={1.75} />
-          <span className={styles.srOnly}>{labels.hoursLabel} </span>
-          {labels.hours}
-          {statusText && <span className={styles.srOnly}> ({statusText})</span>}
-        </span>
       </span>
 
+      {/* Phones: the phone number becomes an icon with the status dot. */}
       <a
-        href={buildWhatsappUrl(labels.whatsappText)}
+        href={`tel:${CONTACT_PHONE_E164}`}
+        className={`${styles.icon} ${styles.phoneIcon}`}
+        aria-label={`${labels.call}: ${CONTACT_PHONE_DISPLAY}`}
+        data-testid="hero-contact-phone-icon"
+      >
+        <Phone aria-hidden="true" strokeWidth={1.6} />
+        {dot}
+      </a>
+
+      <a
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className={styles.whatsapp}
+        className={`${styles.icon} ${styles.whatsapp}`}
         aria-label={labels.whatsapp}
         data-testid="hero-contact-whatsapp"
       >
         <WhatsAppIcon />
-        <span className={styles.whatsappLabel}>WhatsApp</span>
       </a>
-    </aside>
+    </div>
   )
 }
