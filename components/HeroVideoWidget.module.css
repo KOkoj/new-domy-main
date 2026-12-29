@@ -274,3 +274,13 @@
   .widget:not(.expanded):hover .play { top: 50%; }
   .widget:not(.expanded):hover .video { transform: none; }
 }
+
+/* Solid white frame around the closed video card. */
+.widget:not(.expanded) {
+  --ring-gap: clamp(4px, 0.4vw, 8px);
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(8, 12, 28, 0.28);
+}
+@media (hover: hover) {
+  .widget:not(.expanded):hover { box-shadow: 0 16px 44px rgba(8, 12, 28, 0.36); }
+}
