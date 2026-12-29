@@ -33,22 +33,29 @@ function buildWebsiteWithSearchJsonLd() {
   }
 }
 
-const HERO_AVIF_SRCSET = '/hero-mlha-1280.avif 1280w, /hero-mlha-1920.avif 1920w, /hero-mlha-2560.avif 2560w, /hero-mlha.avif 3840w'
+// The far layer and the house layer of the hero parallax: together they carry the first impression.
+const HERO_PRELOAD_LAYERS = [0, 2].map((n) => ({
+  href: `/hero-parallax/layer-${n}-1920.avif`,
+  srcSet: [1280, 1920, 2560].map((w) => `/hero-parallax/layer-${n}-${w}.avif ${w}w`).join(', '),
+}))
 
 export default async function HomePage() {
   const properties = await fetchPropertiesSafely()
 
   return (
     <>
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        href="/hero-mlha-1920.avif"
-        imageSrcSet={HERO_AVIF_SRCSET}
-        imageSizes="150vw"
-        fetchPriority="high"
-      />
+      {HERO_PRELOAD_LAYERS.map((layer) => (
+        <link
+          key={layer.href}
+          rel="preload"
+          as="image"
+          type="image/avif"
+          href={layer.href}
+          imageSrcSet={layer.srcSet}
+          imageSizes="150vw"
+          fetchPriority="high"
+        />
+      ))}
       <JsonLd data={buildWebsiteWithSearchJsonLd()} />
       <HomePageClient sliderProperties={preparePropertySliderPreview(properties)} />
     </>

@@ -43,13 +43,48 @@
 
 /* Photo framing. Percentages are relative to the card. */
 .photo {
-  --hero-photo-transform: translate(0, -9%) scale(1.2);
+  /* Base framing, shared by every depth layer: translate(--photo-x, --photo-y) scale(--photo-scale). */
+  --photo-x: 0%;
+  --photo-y: -9%;
+  --photo-scale: 1.2;
+  --hero-photo-transform: translate(var(--photo-x), var(--photo-y)) scale(var(--photo-scale));
   --hero-photo-position: 66% center;
   /* Reach of the navy glow under the headline, from the bottom-left corner. */
   --ground: 78% 85%;
-  /* Where the house sits on screen, and the size of the clear spot around it. */
-  --house: 60% 40%;
-  --spot: 60% 42%;
+  /* Where the house sits on screen, and the size of the clear spot around it, in % of the card. */
+  --house-x: 60;
+  --house-y: 40;
+  --spot-w: 60;
+  --spot-h: 42;
+  --house: calc(var(--house-x) * 1%) calc(var(--house-y) * 1%);
+  --spot: calc(var(--spot-w) * 1%) calc(var(--spot-h) * 1%);
+
+  /* Depth parallax. HeroParallaxPhoto sets --hero-p (0 to 1 as the hero scrolls out) and
+     --hero-mx / --hero-my (-1 to 1, the eased pointer position, desktop only) on this element.
+     Defaults keep every layer at the base framing: identical to a single photo.
+     --par-N: shift of layer N at --hero-p 1, in % of the card height. Positive moves down. */
+  --hero-p: 0;
+  --hero-mx: 0;
+  --hero-my: 0;
+  /* Phones: depth gaps of 2.0 / 0.7 / -0.8 / -2.4, all moved down by 2% so the foreground stays inside the 1% bottom overscan. */
+  --par-0: 4%;
+  --par-1: 2.7%;
+  --par-2: 1.2%;
+  --par-3: -0.4%;
+  /* How far a scaled layer reaches past the card: below it, and above it.
+     Bottom overscan = (scale - 1) / 2 + photo-y; top overscan = (scale - 1) / 2 - photo-y.
+     Phones 1% / 19%, tablets 1.5% / 23.5%, desktop 6% / 34%. Every shift is clamped 1px inside these,
+     so no layer edge can ever show, whatever the viewport height. */
+  --photo-floor: calc((1 - var(--photo-scale)) * 50% - var(--photo-y) + 1px);
+  --photo-ceil: calc((var(--photo-scale) - 1) * 50% - var(--photo-y) - 1px);
+  --hero-l0-x: calc(var(--hero-mx) * -5px);
+  --hero-l1-x: calc(var(--hero-mx) * -2px);
+  --hero-l2-x: calc(var(--hero-mx) * 3px);
+  --hero-l3-x: calc(var(--hero-mx) * 9px);
+  --hero-l0-y: clamp(var(--photo-floor), calc(var(--hero-p) * var(--par-0) + var(--hero-my) * -3px), var(--photo-ceil));
+  --hero-l1-y: clamp(var(--photo-floor), calc(var(--hero-p) * var(--par-1) + var(--hero-my) * -1px), var(--photo-ceil));
+  --hero-l2-y: clamp(var(--photo-floor), calc(var(--hero-p) * var(--par-2) + var(--hero-my) * 2px), var(--photo-ceil));
+  --hero-l3-y: clamp(var(--photo-floor), calc(var(--hero-p) * var(--par-3) + var(--hero-my) * 4px), var(--photo-ceil));
   position: absolute;
   inset: 0;
   background: var(--navy);
@@ -77,6 +112,8 @@
   mix-blend-mode: soft-light;
   opacity: 0.5;
   transform-origin: var(--house);
+  /* Moves with the house layer. `translate` composes with the heroHouseSunlight transform instead of replacing it. */
+  translate: var(--hero-l2-x) var(--hero-l2-y);
 }
 
 /* Sky: a multiplied dusk blue behind the logo and nav. It keeps the clouds and lets the horizon glow. */
@@ -106,17 +143,8 @@
   position: absolute;
   inset: 0;
   z-index: 10;
+  /* The navy dim around the house (the clear spot) lives in HeroParallaxPhoto, so it can move with the house layer. */
   background:
-    /* Everything darker except the house: a clear spot around it that fades into a navy dim. */
-    radial-gradient(
-      ellipse var(--spot) at var(--house),
-      rgba(14, 21, 46, 0) 0%,
-      rgba(14, 21, 46, 0) 38%,
-      rgba(14, 21, 46, 0.08) 52%,
-      rgba(14, 21, 46, 0.2) 66%,
-      rgba(14, 21, 46, 0.38) 82%,
-      rgba(14, 21, 46, 0.48) 100%
-    ),
     radial-gradient(
       ellipse var(--ground) at 0% 100%,
       rgba(14, 21, 46, 0.7) 0%,
@@ -518,7 +546,8 @@
 
 @media (min-width: 768px) {
   .hero { --widget-w: clamp(132px, 10vw, 184px); }
-  .photo { --hero-photo-transform: translate(0, -11%) scale(1.25); }
+  /* Tablets: depth gaps of 3.5 / 1.2 / -1.4 / -4.2, all moved down by 3.4% so the foreground stays inside the 1.5% bottom overscan. */
+  .photo { --photo-y: -11%; --photo-scale: 1.25; --par-0: 6.9%; --par-1: 4.6%; --par-2: 2%; --par-3: -0.8%; }
   /* The video widget stands beside the headline. */
   .title { --room: calc(100vw - 2 * var(--pad) - var(--widget-w) - var(--gap)); }
 }
@@ -533,7 +562,12 @@
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
     --circle: calc(var(--widget-w) * 16 / 9 - var(--cta-h) - var(--gap));
   }
-  .photo { --hero-photo-transform: translate(4.5%, -14%) scale(1.4); --hero-photo-position: center; --house: 70% 40%; --spot: 42% 48%; }
+  /* Desktop: the 6% bottom overscan takes the full depth gaps as they are: 4.2% + 4px of pointer for the foreground. */
+  .photo {
+    --photo-x: 4.5%; --photo-y: -14%; --photo-scale: 1.4; --hero-photo-position: center;
+    --house-x: 70; --house-y: 40; --spot-w: 42; --spot-h: 48;
+    --par-0: 3.5%; --par-1: 1.2%; --par-2: -1.4%; --par-3: -4.2%;
+  }
   /* Two columns: headline and paragraph on the left, the two buttons stacked on the right, then the video. */
   .copy { --cta-col: clamp(270px, 20vw, 390px); --col-gap: clamp(32px, 3vw, 56px); }
   /* Text, buttons and video share one row with equal gaps: the row runs up to the video's left edge. */

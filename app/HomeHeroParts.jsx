@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import BackgroundImageTransition from '@/components/BackgroundImageTransition'
+import HeroParallaxPhoto from '@/components/HeroParallaxPhoto'
 import heroStyles from './HomeHero.module.css'
 
 // Hero pieces shared by the homepage and the isolated /hero review page.
@@ -19,29 +19,10 @@ const HERO_CTA = {
   en: { label: 'Browse properties', second: 'Get free advice' },
 }
 
-const HERO_IMAGES = [
-  {
-    src: '/hero-mlha-1920.webp',
-    avifSrc: '/hero-mlha.avif',
-    avifSrcSet: '/hero-mlha-1280.avif 1280w, /hero-mlha-1920.avif 1920w, /hero-mlha-2560.avif 2560w, /hero-mlha.avif 3840w',
-    webpSrc: '/hero-mlha.webp',
-    webpSrcSet: '/hero-mlha-1280.webp 1280w, /hero-mlha-1920.webp 1920w, /hero-mlha-2560.webp 2560w, /hero-mlha.webp 3840w',
-    sizes: '150vw',
-    alt: 'Mlha a dům v toskánské krajině',
-    transform: 'var(--hero-photo-transform)',
-    objectPosition: 'var(--hero-photo-position)',
-  },
-]
-
 export function HeroPhoto() {
   return (
     <>
-      <BackgroundImageTransition
-        images={HERO_IMAGES}
-        transitionDuration={6000}
-        fadeDuration={1500}
-        className="z-0"
-      />
+      <HeroParallaxPhoto />
       <div className={heroStyles.shade} />
     </>
   )
