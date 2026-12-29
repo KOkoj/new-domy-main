@@ -612,3 +612,140 @@
 @media (prefers-reduced-motion: reduce) {
   .episodeButton, .episodeThumb { transition: none; }
 }
+
+/* Desktop: the card rises once after the page loads and stays raised. Hover only starts the muted preview. */
+@media (min-width: 1024px) {
+  .hoverZone > .widget:not(.expanded)[data-revealed='true'] {
+    bottom: var(--inset);
+    transition:
+      width 420ms ease-in-out,
+      height 420ms ease-in-out,
+      right 420ms ease-in-out,
+      bottom 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding 420ms ease-in-out,
+      box-shadow 300ms ease-in-out;
+  }
+  .hoverZone > .widget:not(.expanded)[data-revealed='true'] .play {
+    top: 50%;
+    transition: top 850ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease-in-out, color 250ms ease-in-out, opacity 250ms ease-in-out, transform 250ms ease-in-out;
+  }
+  .widget.switching { transition: none; }
+
+  /* The episode number appears on hover by a crossfade in the same two-line label. */
+  .widget:not(.expanded) .labelLead { display: grid; }
+  .widget:not(.expanded) .labelRest,
+  .widget:not(.expanded) .labelHover {
+    grid-area: 1 / 1;
+    transition: opacity 250ms ease-in-out;
+  }
+  .widget:not(.expanded) .labelHover { opacity: 0; }
+  .hoverZone[data-return-hover='true'] > .widget:not(.expanded) .labelRest,
+  .widget:not(.expanded) .openArea:focus-visible .labelRest { opacity: 0; }
+  .hoverZone[data-return-hover='true'] > .widget:not(.expanded) .labelHover,
+  .widget:not(.expanded) .openArea:focus-visible .labelHover { opacity: 1; }
+
+  @media (hover: hover) {
+    .hoverZone:hover > .widget:not(.expanded) .labelRest { opacity: 0; }
+    .hoverZone:hover > .widget:not(.expanded) .labelHover { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hoverZone > .widget:not(.expanded),
+    .hoverZone > .widget:not(.expanded)[data-revealed='true'] { bottom: var(--inset); transition: none; }
+    .hoverZone > .widget:not(.expanded) .play,
+    .hoverZone > .widget:not(.expanded)[data-revealed='true'] .play { top: 50%; transition: none; }
+    .widget:not(.expanded) .labelRest,
+    .widget:not(.expanded) .labelHover { transition: none; }
+  }
+}
+
+/* Phones and tablets keep their current label and card position. */
+@media (max-width: 1023px) {
+  .labelHover { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (hover: hover) {
+  /* Above 767px a hovering pointer still reveals the episode number without changing the label height. */
+  .widget:not(.expanded) .labelLead { display: grid; }
+  .widget:not(.expanded) .labelRest,
+  .widget:not(.expanded) .labelHover { display: block; grid-area: 1 / 1; transition: opacity 250ms ease-in-out; }
+  .widget:not(.expanded) .labelHover { opacity: 0; }
+  .hoverZone:hover > .widget:not(.expanded) .labelRest { opacity: 0; }
+  .hoverZone:hover > .widget:not(.expanded) .labelHover { opacity: 1; }
+}
+
+@media (min-width: 1024px) {
+  .hoverZone > .widget.widget.switching { transition: none; }
+}
+
+/* Episode list sits directly on the dim backdrop; the current episode is marked by opacity and peach text. */
+@media (min-width: 1024px) {
+  .episodes { background: transparent; box-shadow: none; }
+  .episodesHead { padding-left: 12px; padding-right: 12px; }
+}
+.episodes { color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
+.episodeButton,
+.episodeActive,
+.episodeButton:hover,
+.episodeActive:hover {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  opacity: 0.58;
+  transition: opacity 250ms ease-in-out;
+}
+.episodeActive,
+.episodeActive:hover { opacity: 1; }
+.episodeNumber { color: #fff; }
+.episodeActive .episodeNumber { color: #f8c08a; }
+.episodeDate { color: rgba(255, 255, 255, 0.82); }
+.episodeThumb,
+.episodeActive .episodeThumb {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.episodeThumb img { border-radius: 10px; }
+.episodeNow { color: #1a1a1a; }
+@media (hover: hover) {
+  .episodeButton:hover { opacity: 0.88; }
+  .episodeActive:hover { opacity: 1; }
+  .episodeButton:hover .episodeThumb,
+  .episodeActive:hover .episodeThumb { background: transparent; }
+}
+.episodeList { scrollbar-color: rgba(255, 255, 255, 0.4) transparent; }
+.episodeList::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.4); }
+.episodeButton:focus { outline: none; }
+.episodeButton:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .episodeButton { transition: none; }
+}
+
+/* On phones and tablets the strip can lie over bright page content, such as the peach CTA. */
+@media (max-width: 1023px) {
+  .episodeButton,
+  .episodeActive,
+  .episodeButton:hover,
+  .episodeActive:hover {
+    background: rgba(0, 0, 0, 0.62);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+@media (max-width: 1023px) {
+  .episodeItem {
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .episodeButton,
+  .episodeActive,
+  .episodeButton:hover,
+  .episodeActive:hover {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

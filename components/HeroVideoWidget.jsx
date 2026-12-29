@@ -8,9 +8,9 @@ import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoS
 
 // The label above the card: a short lead with the actress's name emphasised.
 const LABELS = {
-  cs: { lead: 'Nový díl s', name: 'Lucií Benešovou', open: 'Zvětšit video: Nový díl seriálu Sicilské dobrodružství s Lucií Benešovou', series: 'Sicilské dobrodružství', with: 's Lucií Benešovou', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', minimize: 'Minimalizovat video', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
-  it: { lead: 'Nuova puntata con', name: 'Lucie Benešová', open: 'Ingrandisci il video: nuova puntata di Avventura siciliana con Lucie Benešová', series: 'Avventura siciliana', with: 'con Lucie Benešová', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', minimize: 'Riduci il video', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
-  en: { lead: 'New episode with', name: 'Lucie Benešová', open: 'Enlarge video: new episode of Sicilian Adventure with Lucie Benešová', series: 'Sicilian Adventure', with: 'with Lucie Benešová', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', minimize: 'Minimise video', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
+  cs: { lead: 'Nový díl s', leadNumbered: (n) => `Nový díl ${n} s`, name: 'Lucií Benešovou', open: 'Zvětšit video: Nový díl seriálu Sicilské dobrodružství s Lucií Benešovou', series: 'Sicilské dobrodružství', with: 's Lucií Benešovou', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', minimize: 'Minimalizovat video', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
+  it: { lead: 'Nuova puntata con', leadNumbered: (n) => `Nuova puntata ${n} con`, name: 'Lucie Benešová', open: 'Ingrandisci il video: nuova puntata di Avventura siciliana con Lucie Benešová', series: 'Avventura siciliana', with: 'con Lucie Benešová', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', minimize: 'Riduci il video', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
+  en: { lead: 'New episode with', leadNumbered: (n) => `New episode ${n} with`, name: 'Lucie Benešová', open: 'Enlarge video: new episode of Sicilian Adventure with Lucie Benešová', series: 'Sicilian Adventure', with: 'with Lucie Benešová', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', minimize: 'Minimise video', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
 }
 
 // Hover-capable desktop pointers get the hover preview; touch keeps the muted loop in the card.
@@ -30,6 +30,16 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const [muted, setMuted] = useState(true)
   const [hovered, setHovered] = useState(false)
   const hoveredRef = useRef(false)
+  // Shortly after load the desktop card slides up and stays up, so the person in the video is visible.
+  const [revealed, setRevealed] = useState(false)
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setRevealed(true)
+      return undefined
+    }
+    const id = window.setTimeout(() => setRevealed(true), 550)
+    return () => window.clearTimeout(id)
+  }, [])
   // Which episode of the series is loaded. The card always shows the newest one; the open player can switch.
   const [episode, setEpisode] = useState(HERO_SERIES_NEWEST)
   const current = HERO_SERIES[episode]
@@ -62,6 +72,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     if (e.pointerType !== 'mouse') return
     hoveredRef.current = true
     setHovered(true)
+    setRevealed(true)
     const v = videoRef.current
     if (expanded || !v || !canHoverPlay() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     v.muted = true
@@ -294,6 +305,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       data-testid="hero-video-widget"
       data-expanded={expanded ? 'true' : 'false'}
       data-previewing={!expanded && hovered && playing ? 'true' : 'false'}
+      data-revealed={revealed ? 'true' : 'false'}
       data-language={language}
       data-episode={current.n}
     >
@@ -319,7 +331,11 @@ export default function HeroVideoWidget({ language = 'cs' }) {
           <button ref={openRef} type="button" className={styles.openArea} onClick={() => toggleExpanded(true)} aria-label={t.open} data-testid="hero-video-open">
             <span className={styles.play}><Play strokeWidth={0} aria-hidden="true" /></span>
             <span className={styles.label} data-testid="hero-video-label">
-              {t.lead} <strong className={styles.labelName}>{t.name}</strong>
+              <span className={styles.labelLead}>
+                <span className={styles.labelRest}>{t.lead}</span>{' '}
+                <span className={styles.labelHover} aria-hidden="true">{t.leadNumbered(HERO_SERIES[HERO_SERIES_NEWEST].n)}</span>
+              </span>{' '}
+              <strong className={styles.labelName}>{t.name}</strong>
             </span>
             <span className={styles.expandHint}><Maximize2 strokeWidth={2} aria-hidden="true" /></span>
           </button>
