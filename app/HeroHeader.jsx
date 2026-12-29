@@ -14,9 +14,9 @@ const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false }
 
 // Same hero navigation as the homepage: links, language switcher, account, consultation CTA, mobile menu.
 const COPY = {
-  cs: { consult: 'Napište nám', login: 'Přihlásit / Registrovat', account: 'Můj účet', openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu' },
-  it: { consult: 'Scrivici', login: 'Accedi / Registrati', account: 'Il mio account', openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu' },
-  en: { consult: 'Contact us', login: 'Login / Register', account: 'My account', openMenu: 'Open menu', closeMenu: 'Close menu' },
+  cs: { consult: 'Kontakt', login: 'Přihlásit / Registrovat', account: 'Můj účet', openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu' },
+  it: { consult: 'Contatti', login: 'Accedi / Registrati', account: 'Il mio account', openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu' },
+  en: { consult: 'Contact', login: 'Login / Register', account: 'My account', openMenu: 'Open menu', closeMenu: 'Close menu' },
 }
 
 export default function HeroHeader() {

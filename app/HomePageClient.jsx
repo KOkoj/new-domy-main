@@ -29,17 +29,17 @@ import { readLanguageFromBrowser, readCurrencyFromBrowser, persistLanguage, pers
 const HERO_COPY = {
   cs: {
     circle: ['vybrané', 'nemovitosti'],
-    consult: 'Napište nám', login: 'Přihlásit / Registrovat', account: 'Můj účet',
+    consult: 'Kontakt', login: 'Přihlásit / Registrovat', account: 'Můj účet',
     openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu',
   },
   it: {
     circle: ['immobili', 'selezionati'],
-    consult: 'Scrivici', login: 'Accedi / Registrati', account: 'Il mio account',
+    consult: 'Contatti', login: 'Accedi / Registrati', account: 'Il mio account',
     openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu',
   },
   en: {
     circle: ['selected', 'properties'],
-    consult: 'Contact us', login: 'Login / Register', account: 'My account',
+    consult: 'Contact', login: 'Login / Register', account: 'My account',
     openMenu: 'Open menu', closeMenu: 'Close menu',
   },
 }
