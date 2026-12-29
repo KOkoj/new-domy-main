@@ -10,7 +10,7 @@ const property = () => ({
 })
 const response = (status, body = '') => ({ status, url: 'https://www.immobiliare.it/annunci/134480035/', text: async () => body })
 
-test('weekly monitor needs a second confirmed removal before marking sold', async () => {
+test('weekly monitor records repeated removal for review without marking sold', async () => {
   const { scanAllSources } = await load()
   const first = await scanAllSources([property()], {
     fetchListing: async () => response(404), now: new Date('2026-12-19T05:00:00Z')
@@ -22,8 +22,15 @@ test('weekly monitor needs a second confirmed removal before marking sold', asyn
   const second = await scanAllSources(first.properties, {
     fetchListing: async () => response(410), now: new Date('2026-12-26T05:00:00Z')
   })
-  assert.equal(second.properties[0].status, 'sold')
+  assert.equal(second.properties[0].status, 'available')
   assert.equal(second.properties[0].sourceUnavailableCount, 2)
+  assert.equal(second.changed, true)
+
+  const third = await scanAllSources(second.properties, {
+    fetchListing: async () => response(404), now: new Date('2026-12-29T05:00:00Z')
+  })
+  assert.equal(third.properties[0].status, 'available')
+  assert.equal(third.changed, false)
 })
 
 test('a portal block preserves the previous result and does not mark sold', async () => {

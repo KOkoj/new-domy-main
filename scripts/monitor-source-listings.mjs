@@ -58,7 +58,8 @@ export async function scanAllSources(properties, {
     const decision = nextMonitoredStatus(property, result, now)
     const shouldSave = result.sourceStatus === 'sold' ||
       (result.sourceStatus === 'unavailable' &&
-        (property.sourceStatus !== 'unavailable' || decision.status === 'sold')) ||
+        (property.sourceStatus !== 'unavailable' ||
+          Number(property.sourceUnavailableCount || 0) !== decision.sourceUnavailableCount)) ||
       (result.sourceStatus === 'active' && property.sourceStatus === 'unavailable')
 
     if (shouldSave) {

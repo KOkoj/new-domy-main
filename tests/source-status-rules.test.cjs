@@ -14,13 +14,26 @@ test('unsupported sources and network blocks never become sold', async () => {
   assert.equal(nextMonitoredStatus({ status: 'available' }, blocked).status, 'available')
 })
 
-test('confirmed removal requires checks separated by at least 24 hours', async () => {
+test('repeated removal is recorded without assuming a sale', async () => {
   const { inferListingState, nextMonitoredStatus } = await load()
   const gone = inferListingState({ httpStatus: 404 })
   const first = nextMonitoredStatus({ status: 'available' }, gone, new Date('2026-12-10T03:00:00Z'))
   assert.deepEqual(first, { status: 'available', sourceUnavailableCount: 1 })
   const second = nextMonitoredStatus({ status: 'available', sourceStatus: 'unavailable', sourceUnavailableCount: 1, sourceCheckedAt: '2026-12-10T03:00:00Z' }, gone, new Date('2026-12-12T03:00:00Z'))
-  assert.deepEqual(second, { status: 'sold', sourceUnavailableCount: 2 })
+  assert.deepEqual(second, { status: 'available', sourceUnavailableCount: 2 })
+  assert.deepEqual(nextMonitoredStatus({ status: 'available', sourceStatus: 'unavailable', sourceUnavailableCount: 2, sourceCheckedAt: '2026-12-12T03:00:00Z' }, gone, new Date('2026-12-14T03:00:00Z')), { status: 'available', sourceUnavailableCount: 2 })
+})
+
+test('an explicit sold notice marks an available listing sold', async () => {
+  const { inferListingState, nextMonitoredStatus } = await load()
+  const sold = inferListingState({
+    httpStatus: 200,
+    requestedUrl: 'https://www.immobiliare.it/annunci/120467710/',
+    finalUrl: 'https://www.immobiliare.it/annunci/120467710/',
+    bodyText: page('Questo immobile è stato venduto')
+  })
+  assert.equal(sold.sourceStatus, 'sold')
+  assert.equal(nextMonitoredStatus({ status: 'available' }, sold).status, 'sold')
 })
 
 test('active listing and generic sold words do not trigger sold status', async () => {
