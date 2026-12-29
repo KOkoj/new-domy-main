@@ -85,7 +85,6 @@
   margin: -21px 0 0 -21px;
   border-radius: 50%;
   background: rgba(14, 21, 46, 0.46);
-  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.8);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   transition: background-color 250ms ease-in-out, color 250ms ease-in-out, opacity 250ms ease-in-out, transform 250ms ease-in-out;
@@ -104,7 +103,7 @@
   height: 30px;
   border-radius: 50%;
   background: rgba(14, 21, 46, 0.5);
-  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.55);
+  box-shadow: none;
   color: #f8c08a;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -122,24 +121,28 @@
 @media (hover: hover) {
   .hoverZone:hover > .widget:not(.expanded) { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
   .hoverZone:hover > .widget:not(.expanded) .play { background: #f8c08a; color: #0e152e; }
-  .hoverZone:hover > .widget:not(.expanded) .expandHint { background: #f8c08a; color: #0e152e; box-shadow: inset 0 0 0 1px #f8c08a; transform: scale(1.08); }
+  .hoverZone:hover > .widget:not(.expanded) .expandHint { background: #f8c08a; color: #0e152e; box-shadow: none; transform: scale(1.08); }
   .hoverZone:hover > .widget:not(.expanded) .video { transform: scale(1.04); }
 }
 
-/* Open player: anchored to the bottom-right corner, it grows over the hero CTAs and the navigation (the player has its own CTA).
-   Its top stops a small margin below the top of the screen.
-   Phones: 12px from the edges, as wide as the screen allows. */
+/* Open player: centred in the viewport, over the hero CTAs and the navigation (the player has its own CTA).
+   Phones keep a small margin on every side. */
 .expanded {
   --ring-gap: 0px;
   --edge: 12px;
-  --ph: min(calc(100dvh - var(--edge) - 16px), calc((100vw - 2 * var(--edge)) * 16 / 9));
-  right: var(--edge);
-  bottom: var(--edge);
+  --ph: min(calc(100dvh - 2 * var(--edge)), calc((100vw - 2 * var(--edge)) * 16 / 9));
+  position: fixed;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  margin: calc(var(--ph) / -2) 0 0 calc(var(--ph) * -9 / 32);
   z-index: 90;
   width: calc(var(--ph) * 9 / 16);
   height: var(--ph);
   box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0), 0 28px 80px rgba(8, 12, 28, 0.55);
 }
+.widget.switching { transition: none; }
 .expanded .video { filter: saturate(0.85); }
 .expanded .clip::after { opacity: 0; }
 
@@ -234,8 +237,7 @@
   .play svg { width: 19px; height: 19px; }
   .expandHint { top: calc(var(--ring-gap) + 10px); right: calc(var(--ring-gap) + 10px); width: 34px; height: 34px; }
   .expandHint svg { width: 16px; height: 16px; }
-  /* Larger screens: in line with the hero insets, full height under the header, so it clearly covers the CTAs. */
-  .expanded { --edge: var(--inset); }
+  .expanded { --edge: clamp(20px, 3dvh, 32px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -332,4 +334,49 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .backdrop { transition: none; }
+}
+
+.hoverZone[data-animating='true'] { z-index: 90; }
+
+/* Controls inside the video have no decorative outlines; only keyboard focus draws one. */
+.widget .play,
+.widget .expandHint,
+.widget .iconButton,
+.widget .openArea,
+.widget .cta {
+  border: 0;
+  outline: none;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.widget .play,
+.widget .expandHint,
+.widget .iconButton {
+  background: rgba(14, 21, 46, 0.55);
+  color: #fff;
+}
+@media (hover: hover) {
+  .hoverZone:hover > .widget:not(.expanded) .play,
+  .hoverZone:hover > .widget:not(.expanded) .expandHint,
+  .widget .iconButton:hover {
+    background: rgba(14, 21, 46, 0.75);
+    box-shadow: none;
+  }
+}
+.widget :is(button, a):focus:not(:focus-visible),
+.widget[data-pointer-focus='true'] :is(button, a):focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.widget:not([data-pointer-focus='true']) :is(button, a):focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 3px;
+}
+.widget .openArea:focus-visible .expandHint {
+  background: rgba(14, 21, 46, 0.75);
+  color: #fff;
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .hoverZone[data-return-hover='true'] > .widget:not(.expanded) { bottom: var(--inset); }
 }

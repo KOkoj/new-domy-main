@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import styles from './HeroVideoWidget.module.css'
@@ -72,10 +72,122 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   }
 
   // The card button and the minimise button replace each other, so keyboard focus follows the switch.
+  const flipFrom = useRef(null)
+  const flipAnimation = useRef(null)
   const toggleExpanded = (next, { focus = true } = {}) => {
     moveFocus.current = focus
+    const el = rootRef.current
+    if (el && next !== expanded) {
+      flipFrom.current = el.getBoundingClientRect()
+      el.classList.add(styles.switching)
+    }
     setExpanded(next)
   }
+
+  // Grow from the resting or hovered card into the centre of the viewport, and shrink back into the card.
+  const previousExpanded = useRef(false)
+  const lastPointer = useRef(null)
+  useEffect(() => {
+    const track = (e) => {
+      lastPointer.current = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null
+      if (rootRef.current) rootRef.current.dataset.pointerFocus = 'true'
+    }
+    const key = (e) => {
+      if (['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape'].includes(e.key) && rootRef.current) {
+        delete rootRef.current.dataset.pointerFocus
+      }
+    }
+    const leave = () => { lastPointer.current = null }
+    window.addEventListener('pointermove', track, true)
+    window.addEventListener('pointerdown', track, true)
+    window.addEventListener('keydown', key, true)
+    document.documentElement.addEventListener('pointerleave', leave)
+    return () => {
+      window.removeEventListener('pointermove', track, true)
+      window.removeEventListener('pointerdown', track, true)
+      window.removeEventListener('keydown', key, true)
+      document.documentElement.removeEventListener('pointerleave', leave)
+    }
+  }, [])
+  const clearClosingPosition = useRef(() => {})
+  useLayoutEffect(() => {
+    if (previousExpanded.current === expanded) return
+    previousExpanded.current = expanded
+    const el = rootRef.current
+    const zone = el?.parentElement
+    const from = flipFrom.current
+    flipFrom.current = null
+    flipAnimation.current?.cancel()
+    flipAnimation.current = null
+    if (!el) return
+
+    const withoutTransitions = (fn) => {
+      el.style.transition = 'none'
+      for (const animation of el.getAnimations()) {
+        if (animation instanceof CSSTransition) animation.cancel()
+      }
+      fn?.()
+      // Apply the new position before restoring the transitions used for hovering.
+      void el.offsetWidth
+      el.style.transition = ''
+    }
+    clearClosingPosition.current = () => {
+      withoutTransitions(() => {
+        for (const property of ['position', 'top', 'right', 'bottom', 'left']) el.style[property] = ''
+      })
+    }
+    if (zone) {
+      delete zone.dataset.returnHover
+      const pointer = lastPointer.current
+      if (!expanded && pointer && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches) {
+        const area = zone.getBoundingClientRect()
+        const hit = getComputedStyle(zone, '::before')
+        const right = area.right - parseFloat(hit.right)
+        const left = right - parseFloat(hit.width)
+        const top = area.bottom - parseFloat(hit.height)
+        if (pointer.x >= left && pointer.x <= right && pointer.y >= top && pointer.y <= area.bottom) {
+          zone.dataset.returnHover = 'true'
+        }
+      }
+    }
+    withoutTransitions(() => {
+      el.classList.remove(styles.switching)
+      for (const property of ['position', 'top', 'right', 'bottom', 'left']) el.style[property] = ''
+    })
+    const to = el.getBoundingClientRect()
+    const finish = () => {
+      if (zone) {
+        delete zone.dataset.animating
+        delete zone.dataset.returnHover
+      }
+    }
+    finish()
+    if (!from || !to.width || !to.height || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    if (zone) zone.dataset.animating = 'true'
+    // Keep the closing player outside the hero's clipping until it returns to the card.
+    if (!expanded) {
+      withoutTransitions(() => {
+        el.style.position = 'fixed'
+        el.style.top = String(to.top) + 'px'
+        el.style.left = String(to.left) + 'px'
+        el.style.right = 'auto'
+        el.style.bottom = 'auto'
+      })
+    }
+    const animation = el.animate([
+      { transformOrigin: '0 0', transform: 'translate(' + (from.left - to.left) + 'px, ' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ', ' + (from.height / to.height) + ')' },
+      { transformOrigin: '0 0', transform: 'translate(0px, 0px) scale(1, 1)' },
+    ], { duration: 420, easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)' })
+    flipAnimation.current = animation
+    animation.onfinish = () => {
+      if (flipAnimation.current === animation) {
+        flipAnimation.current = null
+        if (!expanded) clearClosingPosition.current()
+        finish()
+      }
+    }
+  }, [expanded])
 
   useEffect(() => {
     if (moveFocus.current) (expanded ? minimizeRef : openRef).current?.focus({ preventScroll: true })

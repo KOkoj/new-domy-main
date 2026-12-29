@@ -699,4 +699,23 @@
 }
 
 /* Lift the whole hero above the site navigation while the video player is open. */
-.hero:has([data-video-open='true']) { z-index: 110; }
+.hero:has([data-video-open='true']), .hero:has([data-animating='true']) { z-index: 110; }
+
+/* Secondary CTA takes its width from its label, with the same text inset and height as the main CTA.
+   The main CTA's smaller right padding only holds its arrow, so the secondary text-only button uses the left inset on both sides. */
+.hero .ctaWrap > .ctaSecondary {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  height: var(--cta-h);
+  box-sizing: border-box;
+  justify-self: start;
+  align-self: center;
+  padding: 0 calc(var(--cta-h) * 0.46);
+}
+@media (max-width: 639px) {
+  .hero .ctaWrap > .ctaSecondary { padding: 0 16px; max-width: var(--cta-w); }
+}
+@media (min-width: 1024px) {
+  .hero .ctaWrap > .ctaSecondary { align-self: end; }
+}
