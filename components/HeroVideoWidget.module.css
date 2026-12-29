@@ -380,3 +380,19 @@
 @media (min-width: 1024px) and (hover: hover) {
   .hoverZone[data-return-hover='true'] > .widget:not(.expanded) { bottom: var(--inset); }
 }
+
+/* Desktop: the centred player takes up slightly less of the viewport height. */
+@media (min-width: 1024px) {
+  .expanded { --ph: min(84dvh, calc(100dvh - 2 * var(--edge)), calc((100vw - 2 * var(--edge)) * 16 / 9)); }
+}
+
+@media (hover: hover) {
+  .hoverZone:hover > .widget:not(.expanded) .play,
+  .hoverZone:hover > .widget:not(.expanded) .expandHint,
+  .widget .iconButton:hover {
+    background: #f8c08a;
+    color: #0e152e;
+    border: 0;
+    box-shadow: none;
+  }
+}
