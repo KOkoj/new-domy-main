@@ -2,17 +2,15 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import styles from './HeroVideoWidget.module.css'
+import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoSeries'
 
-// Temporary stand-in clip until a real Domy / Lucie video exists. Swap these two paths only.
-export const HERO_VIDEO_SRC = '/hero-video-italy.mp4'
-export const HERO_VIDEO_POSTER = '/hero-video-italy.jpg'
-
+// The label above the card: a short lead with the actress's name emphasised.
 const LABELS = {
-  cs: { label: 'Jak to funguje', open: 'Zvětšit video: Jak to funguje', minimize: 'Minimalizovat video', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
-  it: { label: 'Come funziona', open: 'Ingrandisci il video: Come funziona', minimize: 'Riduci il video', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
-  en: { label: 'How it works', open: 'Enlarge video: How it works', minimize: 'Minimise video', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
+  cs: { lead: 'Nový díl s', name: 'Lucií Benešovou', open: 'Zvětšit video: Nový díl seriálu Sicilské dobrodružství s Lucií Benešovou', series: 'Sicilské dobrodružství', with: 's Lucií Benešovou', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', minimize: 'Minimalizovat video', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
+  it: { lead: 'Nuova puntata con', name: 'Lucie Benešová', open: 'Ingrandisci il video: nuova puntata di Avventura siciliana con Lucie Benešová', series: 'Avventura siciliana', with: 'con Lucie Benešová', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', minimize: 'Riduci il video', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
+  en: { lead: 'New episode with', name: 'Lucie Benešová', open: 'Enlarge video: new episode of Sicilian Adventure with Lucie Benešová', series: 'Sicilian Adventure', with: 'with Lucie Benešová', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', minimize: 'Minimise video', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
 }
 
 // Hover-capable desktop pointers get the hover preview; touch keeps the muted loop in the card.
@@ -32,6 +30,11 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const [muted, setMuted] = useState(true)
   const [hovered, setHovered] = useState(false)
   const hoveredRef = useRef(false)
+  // Which episode of the series is loaded. The card always shows the newest one; the open player can switch.
+  const [episode, setEpisode] = useState(HERO_SERIES_NEWEST)
+  const current = HERO_SERIES[episode]
+  const panelRef = useRef(null)
+  const listRef = useRef(null)
 
   // The same <video> stays mounted in both states, so the playback position carries over.
   // Collapsed on a mouse device, the card rests on a still frame and only plays while hovered (see the pointer handlers);
@@ -81,6 +84,8 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       flipFrom.current = el.getBoundingClientRect()
       el.classList.add(styles.switching)
     }
+    // Back in the card, the newest episode is shown again, and opening the card starts on it.
+    if (!next) setEpisode(HERO_SERIES_NEWEST)
     setExpanded(next)
   }
 
@@ -193,11 +198,23 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     if (moveFocus.current) (expanded ? minimizeRef : openRef).current?.focus({ preventScroll: true })
     moveFocus.current = false
     if (!expanded) return
-    const onKey = (e) => { if (e.key === 'Escape') toggleExpanded(false) }
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        toggleExpanded(false)
+        return
+      }
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      // ArrowRight = next (newer) episode, ArrowLeft = previous; the page does not scroll behind the player.
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault()
+        const step = e.key === 'ArrowRight' ? 1 : -1
+        setEpisode((i) => Math.min(HERO_SERIES.length - 1, Math.max(0, i + step)))
+      }
+    }
     // A press anywhere outside the player minimises it too; the press itself still does what it was aimed at.
     const onPointer = (e) => {
       // The backdrop closes on click, so the same press cannot activate the page underneath.
-      if (backdropRef.current?.contains(e.target)) return
+      if (backdropRef.current?.contains(e.target) || panelRef.current?.contains(e.target)) return
       if (!rootRef.current?.contains(e.target)) toggleExpanded(false, { focus: false })
     }
     window.addEventListener('keydown', onKey)
@@ -207,6 +224,33 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       document.removeEventListener('pointerdown', onPointer)
     }
   }, [expanded])
+
+  // A new episode in the open player loads and plays straight away (the muted choice is kept).
+  const previousEpisode = useRef(episode)
+  useEffect(() => {
+    if (previousEpisode.current === episode) return
+    previousEpisode.current = episode
+    if (expanded) videoRef.current?.play().catch(() => {})
+  }, [episode, expanded])
+
+  // Keep the current episode in view in the list (vertical on desktop, horizontal strip on smaller screens).
+  useEffect(() => {
+    const list = listRef.current
+    if (!expanded || !list) return
+    const item = list.querySelector('[aria-current="true"]')
+    if (!item) return
+    const smooth = list.dataset.ready === 'true' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const top = item.offsetTop - (list.clientHeight - item.offsetHeight) / 2
+    const left = item.offsetLeft - (list.clientWidth - item.offsetWidth) / 2
+    list.scrollTo({ top: Math.max(0, top), left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' })
+    list.dataset.ready = 'true'
+  }, [episode, expanded])
+
+  const goTo = (index) => setEpisode(Math.min(HERO_SERIES.length - 1, Math.max(0, index)))
+  // When an episode ends in the open player, the next one follows; the newest episode simply stops at its end.
+  const onEnded = () => {
+    if (expanded && episode < HERO_SERIES.length - 1) goTo(episode + 1)
+  }
 
   const togglePlay = () => {
     const v = videoRef.current
@@ -251,19 +295,22 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       data-expanded={expanded ? 'true' : 'false'}
       data-previewing={!expanded && hovered && playing ? 'true' : 'false'}
       data-language={language}
+      data-episode={current.n}
     >
       <div className={styles.clip}>
         <video
           ref={videoRef}
           className={styles.video}
-          src={HERO_VIDEO_SRC}
-          poster={HERO_VIDEO_POSTER}
+          src={current.src}
+          poster={current.poster}
           muted
-          loop
+          loop={!expanded}
           playsInline
           preload="metadata"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
+          onEmptied={() => setPlaying(false)}
+          onEnded={onEnded}
         />
       </div>
 
@@ -271,7 +318,9 @@ export default function HeroVideoWidget({ language = 'cs' }) {
         <>
           <button ref={openRef} type="button" className={styles.openArea} onClick={() => toggleExpanded(true)} aria-label={t.open} data-testid="hero-video-open">
             <span className={styles.play}><Play strokeWidth={0} aria-hidden="true" /></span>
-            <span className={styles.label}>{t.label}</span>
+            <span className={styles.label} data-testid="hero-video-label">
+              {t.lead} <strong className={styles.labelName}>{t.name}</strong>
+            </span>
             <span className={styles.expandHint}><Maximize2 strokeWidth={2} aria-hidden="true" /></span>
           </button>
         </>
@@ -290,7 +339,17 @@ export default function HeroVideoWidget({ language = 'cs' }) {
               <Minimize2 strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
+          <button type="button" className={`${styles.iconButton} ${styles.step} ${styles.stepPrev}`} onClick={() => goTo(episode - 1)} disabled={episode === 0} aria-label={t.prev} data-testid="hero-video-prev">
+            <ChevronLeft strokeWidth={2} aria-hidden="true" />
+          </button>
+          <button type="button" className={`${styles.iconButton} ${styles.step} ${styles.stepNext}`} onClick={() => goTo(episode + 1)} disabled={episode === HERO_SERIES.length - 1} aria-label={t.next} data-testid="hero-video-next">
+            <ChevronRight strokeWidth={2} aria-hidden="true" />
+          </button>
           <div className={styles.bottomBar}>
+            <p className={styles.nowPlaying} aria-live="polite" data-testid="hero-video-now-playing">
+              <span className={styles.nowPlayingNumber}>{t.episode} {current.n}</span>
+              <span className={styles.nowPlayingTitle}>{current.title[language] || current.title.cs}</span>
+            </p>
             <Link href="/contact" className={styles.cta} data-testid="hero-video-cta">
               {t.cta}
               <span className={styles.ctaArrow}><ArrowRight strokeWidth={2} aria-hidden="true" /></span>
@@ -300,6 +359,42 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       )}
     </div>
       </div>
+      {expanded && (
+        <nav ref={panelRef} className={styles.episodes} aria-label={t.episodes} data-testid="hero-video-episodes">
+          <div className={styles.episodesHead}>
+            <p className={styles.episodesSeries}>{t.series}</p>
+            <p className={styles.episodesWith}>{t.with}</p>
+          </div>
+          <ol ref={listRef} className={styles.episodeList}>
+            {HERO_SERIES.map((item, index) => {
+              const active = index === episode
+              return (
+                <li key={item.n} className={styles.episodeItem}>
+                  <button
+                    type="button"
+                    className={`${styles.episodeButton} ${active ? styles.episodeActive : ''}`}
+                    onClick={() => (active ? videoRef.current?.play().catch(() => {}) : goTo(index))}
+                    aria-current={active ? 'true' : undefined}
+                    data-testid="hero-video-episode"
+                    data-episode={item.n}
+                  >
+                    <span className={styles.episodeThumb}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.poster} alt="" width={720} height={1280} loading="lazy" decoding="async" />
+                      {active && <span className={styles.episodeNow} aria-hidden="true"><Play strokeWidth={0} /></span>}
+                    </span>
+                    <span className={styles.episodeText}>
+                      <span className={styles.episodeNumber}>{t.episode} {item.n}</span>
+                      <span className={styles.episodeTitle}>{item.title[language] || item.title.cs}</span>
+                      <span className={styles.episodeDate}>{formatEpisodeDate(item.date, language)}</span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </nav>
+      )}
     </>
   )
 }
