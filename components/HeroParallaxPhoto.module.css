@@ -1,25 +1,55 @@
 /* Four depth layers of the hero photo, stacked in one frame.
    Every layer uses the same base framing as the old single photo, so at rest the stack is identical to it.
-   The offsets (--hero-lN-x / --hero-lN-y) come from the photo frame in app/HomeHero.module.css. */
-/* No z-index here: the clear spot below has to stack against the sky shade and the photo overlays. */
+   The shift amounts (--par-N scroll, --intro-N entrance) come from the photo frame in app/HomeHero.module.css. */
+/* No z-index here: the sunlight and the clear spot below have to stack against the sky shade and the photo overlays. */
 .root {
+  position: absolute;
+  inset: 0;
+  /* Entrance curve: a critically damped spring (omega 4, no overshoot), settled within the 1850 ms run.
+     It leaves rest gently, covers half the way by about 0.42 s, 90% by 0.96 s and lands without a creeping tail. */
+  --depth-ease: cubic-bezier(0.25, 0.3, 0.15, 1);
+}
+@supports (animation-timing-function: linear(0, 1)) {
+  .root {
+    --depth-ease: linear(0, 0.0185, 0.0649, 0.1281, 0.2002, 0.2759, 0.3512, 0.4237, 0.4918, 0.5547, 0.612, 0.6635,
+      0.7094, 0.7501, 0.7859, 0.8172, 0.8444, 0.868, 0.8884, 0.9059, 0.921, 0.9338, 0.9449, 0.9542, 0.9622, 0.969,
+      0.9747, 0.9796, 0.9837, 0.9871, 0.99, 0.9925, 0.9946, 0.9963, 0.9978, 0.999, 1);
+  }
+}
+
+/* Holds the four layers, so they fade in together without changing how the overlays stack. */
+.stack {
   position: absolute;
   inset: 0;
 }
 
-.layer {
+/* Outer box: the scroll shift, written by HeroParallaxPhoto.jsx as an inline transform. */
+.layer,
+.sunFrame,
+.spotFrame {
   position: absolute;
   inset: 0;
   transform-origin: calc(var(--zoom-x) * 1%) calc(var(--zoom-y) * 1%);
-  /* The parallax shift sits outside the base framing, so it moves in screen pixels, not scaled ones. */
-  transform: translate3d(0, var(--ly, 0px), 0) scale(var(--lz, 1));
 }
-.layer:nth-child(1) { --ly: var(--hero-l0-y); --lz: var(--hero-z0); }
-.layer:nth-child(2) { --ly: var(--hero-l1-y); --lz: var(--hero-z1); }
-.layer:nth-child(3) { --ly: var(--hero-l2-y); --lz: var(--hero-z2); }
-.layer:nth-child(4) { --ly: var(--hero-l3-y); --lz: var(--hero-z3); }
+/* Inner box: the entrance. Scaling around a point near the top extends the tighter bottom edge most efficiently. */
+.intro {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(var(--zoom-x) * 1%) calc(var(--zoom-y) * 1%);
+  --iy: var(--intro-2);
+  --iz: calc(1 + var(--cover-intro));
+  --idelay: 120ms;
+}
+/* The far layers lead by 60 ms each, so the scene settles as one piece with a little depth in time too. */
+.layer:nth-child(1) > .intro { --iy: var(--intro-0); --idelay: 0ms; }
+.layer:nth-child(2) > .intro { --iy: var(--intro-1); --idelay: 60ms; }
+.layer:nth-child(3) > .intro { --iy: var(--intro-2); --idelay: 120ms; }
+.layer:nth-child(4) > .intro { --iy: var(--intro-3); --iz: calc(1 + var(--cover-intro) + var(--intro-front-zoom)); --idelay: 180ms; }
+
 /* Only while the parallax runs: each layer gets its own compositor layer, so a shift never repaints. */
-.live .layer { will-change: transform; }
+.live .layer,
+.live .sunFrame,
+.live .spotFrame { will-change: transform; }
 
 .base {
   position: absolute;
@@ -40,17 +70,33 @@
   filter: saturate(1.08) contrast(1.03);
 }
 
+/* Sunlight on the house: a warm soft-light glow over the clear spot that slowly brightens and dims like passing clouds.
+   Sits above the photo and below the sky shade and the navy overlay, so text, nav and the video stay untouched.
+   It follows --house and --spot, so it tracks the house on every breakpoint, and it moves with the house layer.
+   The blend sits on the frame, the element that forms the stacking context, so it blends with the photo below. */
+.sunFrame {
+  z-index: 5;
+  mix-blend-mode: soft-light;
+}
+.sun {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse var(--spot) at var(--house),
+    rgba(255, 206, 140, 0.7) 0%,
+    rgba(255, 196, 128, 0.5) 22%,
+    rgba(255, 186, 118, 0.24) 44%,
+    rgba(255, 180, 110, 0.08) 62%,
+    rgba(255, 180, 110, 0) 78%
+  );
+  opacity: 0.5;
+  transform-origin: var(--house);
+}
+
 /* Everything darker except the house: a clear spot around it that fades into a navy dim.
    It moves with the house layer. It sits above the sky shade (z-index 10), as it did inside the
    photo's ::after: navy over navy blends the same in any order, so the result is unchanged. */
-.spotFrame {
-  position: absolute;
-  inset: 0;
-  z-index: 11;
-  transform-origin: calc(var(--zoom-x) * 1%) calc(var(--zoom-y) * 1%);
-  transform: translate3d(0, var(--hero-l2-y), 0) scale(var(--hero-z2));
-}
-.live .spotFrame { will-change: transform; }
+.spotFrame { z-index: 11; }
 
 /* 30% larger on every side, so a shift never uncovers an edge. The gradient is converted from card
    coordinates to this box: position (c + 30) / 1.6, size r / 1.6. Past its last stop it holds the
@@ -68,4 +114,31 @@
     rgba(14, 21, 46, 0.38) 82%,
     rgba(14, 21, 46, 0.48) 100%
   );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun { animation: heroHouseSunlight 16s ease-in-out infinite; will-change: opacity, transform; }
+
+  /* Until every layer is decoded the photo stays hidden over the navy card. If the script never gets
+     that far, it fades in on its own after 4.5 s, unmoved. */
+  .root[data-intro='pending'] > .stack { animation: heroRevealLate 700ms ease-out 4.5s backwards; }
+
+  /* The entrance: the layers fade in while the scene, slightly enlarged and with the nearer layers higher
+     (the same direction as scrolling, so the areas painted behind the house and trees stay covered),
+     settles into the original composite. Runs on the compositor; the scroll shift adds on top. */
+  .root[data-intro='running'] > .stack { animation: heroReveal 700ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+  .root[data-intro='running'] .intro { animation: heroDepthIn 1850ms var(--depth-ease) var(--idelay) backwards; }
+}
+
+@keyframes heroReveal { from { opacity: 0; } }
+@keyframes heroRevealLate { from { opacity: 0; } }
+@keyframes heroDepthIn {
+  from { transform: translate3d(0, var(--iy), 0) scale(var(--iz)); }
+}
+@keyframes heroHouseSunlight {
+  0%, 100% { opacity: 0.3; transform: translate3d(0, 0, 0) scale(1); }
+  22% { opacity: 0.85; transform: translate3d(-1.2%, 0.4%, 0) scale(1.03); }
+  38% { opacity: 0.6; transform: translate3d(-0.6%, 0.2%, 0) scale(1.015); }
+  58% { opacity: 1; transform: translate3d(1%, -0.3%, 0) scale(1.04); }
+  80% { opacity: 0.45; transform: translate3d(0.5%, 0, 0) scale(1.01); }
 }

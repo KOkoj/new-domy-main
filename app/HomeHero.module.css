@@ -59,16 +59,12 @@
   --house: calc(var(--house-x) * 1%) calc(var(--house-y) * 1%);
   --spot: calc(var(--spot-w) * 1%) calc(var(--spot-h) * 1%);
 
-  /* Depth parallax. HeroParallaxPhoto sets --hero-p (0 to 1 as the hero scrolls out),
-     --hero-iN (1 at the start of the intro, 0 at rest) on this element.
-     The intro starts with the nearer layers higher, in the same direction as scrolling,
-     so the areas painted behind the house and trees stay covered.
-     --par-N: shift of layer N at --hero-p 1, in % of the card height. Positive moves down. */
-  --hero-p: 0;
-  --hero-i0: 0;
-  --hero-i1: 0;
-  --hero-i2: 0;
-  --hero-i3: 0;
+  /* Depth parallax, read by components/HeroParallaxPhoto.
+     --par-N: shift of layer N once the hero has scrolled out, in % of the card height. Positive moves down.
+     --intro-N: where layer N starts its entrance, in % of the card height. The nearer layers start higher,
+     in the same direction as scrolling, so the areas painted behind the house and trees stay covered.
+     Every combination of scroll and entrance keeps all four layer edges out of view; recheck the
+     bottom edge on phones (the tightest) when changing these. */
 
   /* Phones: twice the previous depth separation. */
   --par-0: 4%;
@@ -83,42 +79,14 @@
 
 
   /* Extra overscan only while moving: at rest every scale is exactly 1.
-     Scaling around a point near the top extends the tighter bottom edge most efficiently. */
+     --cover-scroll: added scale once scrolled out. --cover-intro: added scale at the start of the entrance
+     (the foreground adds --intro-front-zoom). Each layer scales with its own progress.
+     Layers scale around (--zoom-x, --zoom-y) %, a point near the top. */
   --zoom-x: 50;
   --zoom-y: 20;
   --cover-scroll: 0.06;
   --cover-intro: 0.076;
-  --hero-cover: calc(
-    1 + var(--hero-p) * var(--cover-scroll)
-    + max(var(--hero-i0), var(--hero-i1), var(--hero-i2), var(--hero-i3)) * var(--cover-intro)
-  );
-  --photo-top: calc(50% + var(--photo-y) - var(--photo-scale) * 50%);
-  --photo-bottom: calc(50% + var(--photo-y) + var(--photo-scale) * 50%);
   --intro-front-zoom: 0;
-  --hero-z0: var(--hero-cover);
-  --hero-l0-y: clamp(
-    calc(100% - (var(--zoom-y) * 1% + var(--hero-z0) * (var(--photo-bottom) - var(--zoom-y) * 1%)) + 1px),
-    calc(var(--hero-p) * var(--par-0) + var(--hero-i0) * var(--intro-0)),
-    calc(-1 * (var(--zoom-y) * 1% + var(--hero-z0) * (var(--photo-top) - var(--zoom-y) * 1%)) - 1px)
-  );
-  --hero-z1: var(--hero-cover);
-  --hero-l1-y: clamp(
-    calc(100% - (var(--zoom-y) * 1% + var(--hero-z1) * (var(--photo-bottom) - var(--zoom-y) * 1%)) + 1px),
-    calc(var(--hero-p) * var(--par-1) + var(--hero-i1) * var(--intro-1)),
-    calc(-1 * (var(--zoom-y) * 1% + var(--hero-z1) * (var(--photo-top) - var(--zoom-y) * 1%)) - 1px)
-  );
-  --hero-z2: var(--hero-cover);
-  --hero-l2-y: clamp(
-    calc(100% - (var(--zoom-y) * 1% + var(--hero-z2) * (var(--photo-bottom) - var(--zoom-y) * 1%)) + 1px),
-    calc(var(--hero-p) * var(--par-2) + var(--hero-i2) * var(--intro-2)),
-    calc(-1 * (var(--zoom-y) * 1% + var(--hero-z2) * (var(--photo-top) - var(--zoom-y) * 1%)) - 1px)
-  );
-  --hero-z3: calc(var(--hero-cover) + var(--hero-i3) * var(--intro-front-zoom));
-  --hero-l3-y: clamp(
-    calc(100% - (var(--zoom-y) * 1% + var(--hero-z3) * (var(--photo-bottom) - var(--zoom-y) * 1%)) + 1px),
-    calc(var(--hero-p) * var(--par-3) + var(--hero-i3) * var(--intro-3)),
-    calc(-1 * (var(--zoom-y) * 1% + var(--hero-z3) * (var(--photo-top) - var(--zoom-y) * 1%)) - 1px)
-  );
   position: absolute;
   inset: 0;
   background: var(--navy);
@@ -127,32 +95,7 @@
 
 .photo img { filter: saturate(1.08) contrast(1.03); }
 
-/* Sunlight on the house: a warm soft-light glow over the clear spot that slowly brightens and dims like passing clouds.
-   Sits above the photo and below the sky shade and the navy overlay, so text, nav and the video stay untouched.
-   It follows --house and --spot, so it tracks the house on every breakpoint. */
-.photo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  background: radial-gradient(
-    ellipse var(--spot) at var(--house),
-    rgba(255, 206, 140, 0.7) 0%,
-    rgba(255, 196, 128, 0.5) 22%,
-    rgba(255, 186, 118, 0.24) 44%,
-    rgba(255, 180, 110, 0.08) 62%,
-    rgba(255, 180, 110, 0) 78%
-  );
-  mix-blend-mode: soft-light;
-  opacity: 0.5;
-  transform-origin: var(--house);
-  /* Moves with the house layer. `translate` composes with the heroHouseSunlight transform instead of replacing it. */
-  /* Compensate for the sunlight's own origin so its scale and position match the house layer exactly. */
-  translate:
-    calc((var(--zoom-x) - var(--house-x)) * (1 - var(--hero-z2)) * 1%)
-    calc(var(--hero-l2-y) + (var(--zoom-y) - var(--house-y)) * (1 - var(--hero-z2)) * 1%);
-  scale: var(--hero-z2);
-}
+/* The sunlight on the house lives in components/HeroParallaxPhoto, so it moves with the house layer. */
 
 /* Sky: a multiplied dusk blue behind the logo and nav. It keeps the clouds and lets the horizon glow. */
 .shade {
@@ -677,7 +620,6 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Backwards only: once it has played, hover and fade states are free to apply. */
   .enter { animation: heroFade 800ms ease-in-out backwards; animation-delay: var(--d, 0ms); }
-  .photo::before { animation: heroHouseSunlight 16s ease-in-out infinite; will-change: opacity, transform; }
 }
 @media (prefers-reduced-motion: reduce) {
   .menu { animation: none; }
@@ -690,13 +632,6 @@
   to { opacity: 1; transform: none; }
 }
 /* Uneven peaks and dips so it reads as sun between clouds, not a pulse. 0% and 100% match for a seamless loop. */
-@keyframes heroHouseSunlight {
-  0%, 100% { opacity: 0.3; transform: translate3d(0, 0, 0) scale(1); }
-  22% { opacity: 0.85; transform: translate3d(-1.2%, 0.4%, 0) scale(1.03); }
-  38% { opacity: 0.6; transform: translate3d(-0.6%, 0.2%, 0) scale(1.015); }
-  58% { opacity: 1; transform: translate3d(1%, -0.3%, 0) scale(1.04); }
-  80% { opacity: 0.45; transform: translate3d(0.5%, 0, 0) scale(1.01); }
-}
 @keyframes menuIn {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
   to { opacity: 1; transform: none; }
@@ -795,23 +730,4 @@
 }
 @media (min-width: 1024px) {
   .hero .ctaWrap > .ctaSecondary { align-self: end; }
-}
-
-/* Before hydration, show the intro's first frame immediately. Reduced motion keeps the original photo. */
-@media (prefers-reduced-motion: no-preference) {
-  .photo:has(> [data-testid='hero-parallax'][data-intro='pending']) {
-    --hero-i0: 1;
-    --hero-i1: 1;
-    --hero-i2: 1;
-    --hero-i3: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo {
-    --hero-p: 0;
-    --hero-i0: 0;
-    --hero-i1: 0;
-    --hero-i2: 0;
-    --hero-i3: 0;
-  }
 }
