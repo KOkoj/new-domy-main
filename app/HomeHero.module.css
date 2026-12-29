@@ -56,6 +56,27 @@
 
 .photo img { filter: saturate(1.08) contrast(1.03); }
 
+/* Sunlight on the house: a warm soft-light glow over the clear spot that slowly brightens and dims like passing clouds.
+   Sits above the photo and below the sky shade and the navy overlay, so text, nav and the video stay untouched.
+   It follows --house and --spot, so it tracks the house on every breakpoint. */
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: radial-gradient(
+    ellipse var(--spot) at var(--house),
+    rgba(255, 206, 140, 0.7) 0%,
+    rgba(255, 196, 128, 0.5) 22%,
+    rgba(255, 186, 118, 0.24) 44%,
+    rgba(255, 180, 110, 0.08) 62%,
+    rgba(255, 180, 110, 0) 78%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  transform-origin: var(--house);
+}
+
 /* Sky: a multiplied dusk blue behind the logo and nav. It keeps the clouds and lets the horizon glow. */
 .shade {
   position: absolute;
@@ -580,6 +601,7 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Backwards only: once it has played, hover and fade states are free to apply. */
   .enter { animation: heroFade 800ms ease-in-out backwards; animation-delay: var(--d, 0ms); }
+  .photo::before { animation: heroHouseSunlight 16s ease-in-out infinite; will-change: opacity, transform; }
 }
 @media (prefers-reduced-motion: reduce) {
   .menu { animation: none; }
@@ -590,6 +612,14 @@
 @keyframes heroFade {
   from { opacity: 0; transform: translate3d(0, 12px, 0); }
   to { opacity: 1; transform: none; }
+}
+/* Uneven peaks and dips so it reads as sun between clouds, not a pulse. 0% and 100% match for a seamless loop. */
+@keyframes heroHouseSunlight {
+  0%, 100% { opacity: 0.3; transform: translate3d(0, 0, 0) scale(1); }
+  22% { opacity: 0.85; transform: translate3d(-1.2%, 0.4%, 0) scale(1.03); }
+  38% { opacity: 0.6; transform: translate3d(-0.6%, 0.2%, 0) scale(1.015); }
+  58% { opacity: 1; transform: translate3d(1%, -0.3%, 0) scale(1.04); }
+  80% { opacity: 0.45; transform: translate3d(0.5%, 0, 0) scale(1.01); }
 }
 @keyframes menuIn {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
