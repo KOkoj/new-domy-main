@@ -897,7 +897,6 @@
   gap: 3px;
   pointer-events: none;
 }
-.widget .cardControls > .cardPlay,
 .widget .cardControls > .cardSound,
 .widget .cardControls > .expandHint {
   position: static;
@@ -923,7 +922,7 @@
   pointer-events: none;
 }
 .cardPlay svg { width: 15px; height: 15px; }
-.cardSound svg, .cardPlay svg { width: calc(var(--control) / 2); height: calc(var(--control) / 2); }
+.cardSound svg { width: calc(var(--control) / 2); height: calc(var(--control) / 2); }
 
 @media (max-width: 359px) {
   .cardControls { --control: 22px; right: calc(var(--ring-gap) + 3px); left: calc(var(--ring-gap) + 3px); gap: 2px; }
@@ -955,10 +954,6 @@
   .widget[data-manual='true'] .cardPlay { opacity: 1; pointer-events: auto; }
 }
 .widget .cardControls > button:not(:focus-visible) { outline: none; }
-/* On narrow phones, keep the two resting controls in place; the play button joins them after the first tap. */
-@media (max-width: 767px) and (hover: none) {
-  .widget[data-manual='false']:not(:focus-within) .cardPlay { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .widget .cardControls > button { transition: none; }
 }
@@ -1017,4 +1012,39 @@
   .hoverZone:not(.hoverExpanded)::before {
     height: calc(var(--pad, 22px) + var(--widget-w, 108px) * 16 / 9 + 12px + clamp(15px, 1vw, 18px) * 1.3 * 2 + 22px);
   }
+}
+
+/* One big play/pause button in the centre of the card, including on hover. */
+.widget .cardPlay {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(14, 21, 46, 0.55);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 250ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out;
+}
+.widget .cardPlay svg { width: 20px; height: 20px; }
+@media (min-width: 768px) {
+  .widget .cardPlay { width: 60px; height: 60px; }
+  .widget .cardPlay svg { width: 26px; height: 26px; }
+}
+@media (hover: hover) {
+  .widget .cardPlay:hover { background: #f8c08a; color: #0e152e; }
+}
+.widget .cardPlay:not(:focus-visible) { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .widget .cardPlay { transition: none; }
 }

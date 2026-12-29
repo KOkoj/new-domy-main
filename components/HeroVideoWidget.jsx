@@ -468,25 +468,24 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       {!expanded && (
         <>
           <button ref={openRef} type="button" className={styles.openArea} onClick={toggleCardPlayback} aria-label={!manual ? t.playCard : playing ? t.pauseCard : t.resumeCard} data-testid="hero-video-card">
-            <span className={styles.play}><Play strokeWidth={0} aria-hidden="true" /></span>
             <span className={styles.label} data-testid="hero-video-label">
               <span className={styles.labelHover}>{t.leadNumbered(HERO_SERIES[HERO_SERIES_NEWEST].n)}</span>
               <strong className={styles.labelName}>{t.name}</strong>{' '}
               <span className={styles.labelLead}>{t.lead}</span>
             </span>
           </button>
+          <button
+            type="button"
+            className={styles.cardPlay}
+            onClick={toggleCardPlayback}
+            aria-label={manual && playing ? t.pause : manual ? t.resumeCard : t.playCard}
+            data-testid="hero-video-card-play"
+          >
+            {manual && playing
+              ? <Pause strokeWidth={2} aria-hidden="true" />
+              : <Play strokeWidth={2} aria-hidden="true" />}
+          </button>
           <div className={styles.cardControls}>
-            <button
-              type="button"
-              className={styles.cardPlay}
-              onClick={toggleCardPlayback}
-              aria-label={manual && playing ? t.pause : manual ? t.resumeCard : t.playCard}
-              data-testid="hero-video-card-play"
-            >
-              {manual && playing
-                ? <Pause strokeWidth={2} aria-hidden="true" />
-                : <Play strokeWidth={2} aria-hidden="true" />}
-            </button>
             <button
               type="button"
               className={styles.cardSound}
