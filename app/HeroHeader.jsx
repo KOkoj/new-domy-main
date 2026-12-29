@@ -14,9 +14,9 @@ const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false }
 
 // Same hero navigation as the homepage: links, language switcher, account, consultation CTA, mobile menu.
 const COPY = {
-  cs: { consult: 'Konzultace zdarma', login: 'Přihlásit / Registrovat', account: 'Můj účet', openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu' },
-  it: { consult: 'Consulenza gratuita', login: 'Accedi / Registrati', account: 'Il mio account', openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu' },
-  en: { consult: 'Free consultation', login: 'Login / Register', account: 'My account', openMenu: 'Open menu', closeMenu: 'Close menu' },
+  cs: { consult: 'Napište nám', login: 'Přihlásit / Registrovat', account: 'Můj účet', openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu' },
+  it: { consult: 'Scrivici', login: 'Accedi / Registrati', account: 'Il mio account', openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu' },
+  en: { consult: 'Contact us', login: 'Login / Register', account: 'My account', openMenu: 'Open menu', closeMenu: 'Close menu' },
 }
 
 export default function HeroHeader() {
@@ -62,7 +62,7 @@ export default function HeroHeader() {
   }
 
   const copy = COPY[language] || COPY.cs
-  const menuLinks = getSiteNav(language).flatMap((item) => (item.type === 'group' ? item.items : [item]))
+  const menuLinks = getSiteNav(language).flatMap((item) => (item.type === 'group' ? item.items : [item])).filter((item) => item.testId !== 'contact')
 
   return (
     <>
@@ -77,6 +77,7 @@ export default function HeroHeader() {
             isActive={(href) => href === '/'}
             tone="hero"
             testIdPrefix="hero-nav-"
+            exclude={['contact']}
             className={heroStyles.nav}
           />
 

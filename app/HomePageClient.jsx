@@ -29,17 +29,17 @@ import { readLanguageFromBrowser, readCurrencyFromBrowser, persistLanguage, pers
 const HERO_COPY = {
   cs: {
     circle: ['vybrané', 'nemovitosti'],
-    consult: 'Konzultace zdarma', login: 'Přihlásit / Registrovat', account: 'Můj účet',
+    consult: 'Napište nám', login: 'Přihlásit / Registrovat', account: 'Můj účet',
     openMenu: 'Otevřít menu', closeMenu: 'Zavřít menu',
   },
   it: {
     circle: ['immobili', 'selezionati'],
-    consult: 'Consulenza gratuita', login: 'Accedi / Registrati', account: 'Il mio account',
+    consult: 'Scrivici', login: 'Accedi / Registrati', account: 'Il mio account',
     openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu',
   },
   en: {
     circle: ['selected', 'properties'],
-    consult: 'Free consultation', login: 'Login / Register', account: 'My account',
+    consult: 'Contact us', login: 'Login / Register', account: 'My account',
     openMenu: 'Open menu', closeMenu: 'Close menu',
   },
 }
@@ -778,7 +778,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   }
 
   const heroCopy = HERO_COPY[language] || HERO_COPY.cs
-  const heroMenuLinks = getSiteNav(language).flatMap((item) => (item.type === 'group' ? item.items : [item]))
+  const heroMenuLinks = getSiteNav(language).flatMap((item) => (item.type === 'group' ? item.items : [item])).filter((item) => item.testId !== 'contact')
   const openLogin = () => {
     setIsHeroMenuOpen(false)
     setAuthModalIsFavorite(false)
@@ -810,6 +810,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
                 isActive={(href) => href === '/'}
                 tone="hero"
                 testIdPrefix="hero-nav-"
+            exclude={['contact']}
                 className={heroStyles.nav}
               />
 

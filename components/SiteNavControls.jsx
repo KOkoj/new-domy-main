@@ -141,8 +141,8 @@ function NavGroup({ group, isActive, tone, testIdPrefix }) {
   )
 }
 
-export function SiteNavMenu({ language, isActive, tone = 'bar', testIdPrefix = '', className = '' }) {
-  const items = getSiteNav(language)
+export function SiteNavMenu({ language, isActive, tone = 'bar', testIdPrefix = '', className = '', exclude = [] }) {
+  const items = getSiteNav(language).filter((item) => !exclude.includes(item.testId))
   const Tag = tone === 'hero' ? 'nav' : 'div'
 
   return (
