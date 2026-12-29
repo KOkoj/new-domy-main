@@ -253,14 +253,24 @@
   .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg { transform: none; }
 }
 
-/* Desktop: the collapsed card is larger and slides partly under the bottom edge; label and play stay in the visible part. */
+/* Desktop: the collapsed card is larger and slides partly under the bottom edge. Its title sits above the frame, and on hover the card slides fully up. */
 @media (min-width: 1024px) {
-  .widget:not(.expanded) { --tuck: calc(var(--vw) * 16 / 9 * 0.3); bottom: calc(-1 * var(--tuck)); --label-max: 17px; }
-  .widget:not(.expanded) .openArea { padding-bottom: calc(var(--tuck) + 18px); }
-  .widget:not(.expanded) .play { top: calc((100% - var(--tuck)) / 2); width: 52px; height: 52px; margin: -26px 0 0 -26px; }
-  .widget:not(.expanded) .clip::after {
-    background:
-      linear-gradient(to top, rgba(14, 21, 46, 0.9) 0%, rgba(14, 21, 46, 0.82) 30%, rgba(14, 21, 46, 0.45) 46%, rgba(14, 21, 46, 0) 70%),
-      linear-gradient(to bottom, rgba(24, 34, 108, 0.63) 0%, rgba(100, 90, 130, 0.55) 30%, rgba(236, 160, 104, 0.5) 50%, rgba(70, 56, 64, 0.5) 100%);
+  .widget:not(.expanded) { --tuck: calc(var(--vw) * 16 / 9 * 0.3); bottom: calc(-1 * var(--tuck)); }
+  /* Keeps the hover while the card moves up from under the pointer. */
+  .widget:not(.expanded)::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--tuck) + var(--inset)); }
+  .widget:not(.expanded) .openArea { padding: 0; }
+  .widget:not(.expanded) .label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translateX(-50%);
+    font-size: clamp(15px, 1vw, 18px);
+    text-shadow: 0 1px 12px rgba(14, 21, 46, 0.55);
   }
+  .widget:not(.expanded) .play { top: calc((100% - var(--tuck)) / 2); width: 52px; height: 52px; margin: -26px 0 0 -26px; transition: top 420ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .widget:not(.expanded):hover { bottom: var(--inset); }
+  .widget:not(.expanded):hover .play { top: 50%; }
+  .widget:not(.expanded):hover .video { transform: none; }
 }
