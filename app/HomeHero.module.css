@@ -653,7 +653,12 @@
   .ctaWrap:has(.cta[data-language='it']) { --lead-em: 5.85; }
   .ctaWrap:has(.cta[data-language='en']) { --lead-em: 6.65; }
   .ctaWrap > .cta { grid-row: 1; align-self: end; margin-bottom: calc(var(--lead) * 0.124); }
-  .ctaWrap > .ctaSecondary { grid-row: 2; align-self: center; margin-top: clamp(10px, 0.9vw, 18px); }
+  .ctaWrap > .ctaSecondary {
+    grid-row: 2;
+    align-self: end;
+    margin-top: clamp(10px, 0.9vw, 18px);
+    margin-bottom: calc(var(--aligned-below) - var(--aligned-down));
+  }
 }
 
 /* Logo a touch lower than the nav line. */
@@ -666,3 +671,32 @@
   .actions { margin-left: clamp(24px, 2vw, 40px); }
   .hero .header .consult, .hero .actions > .accountRing { margin-left: clamp(12px, 0.9vw, 18px); }
 }
+
+/* Shared by the text, both CTAs and the video card.
+   The secondary CTA's bottom edge sits on the first paragraph line's baseline.
+   Manrope: 1.066 ascent + 0.3 descent; with line-height 1.45 the baseline is 1.108em below the line's top. */
+@media (min-width: 1024px) {
+  .hero {
+    --aligned-lead-em: 5;
+    --aligned-support-em: 27.15;
+    --aligned-room: calc(100vw - 2 * var(--pad) - var(--widget-w) - 2 * var(--gap) - clamp(270px, 20vw, 390px) - 2 * clamp(32px, 3vw, 56px));
+    --aligned-lead: min(var(--aligned-room) / var(--aligned-lead-em), 9.75vw, 19vh, 216px);
+    --aligned-support: calc(var(--aligned-lead) * var(--aligned-lead-em) / var(--aligned-support-em));
+    --aligned-margin: clamp(10px, 0.9vw, 18px);
+    --aligned-gap: clamp(12px, 0.9vw, 18px);
+    --aligned-below: calc(var(--aligned-support) * 1.792);
+    --aligned-base-row: max(calc(var(--aligned-margin) + 2.9 * var(--aligned-support)), calc(var(--aligned-margin) + var(--cta-h)));
+    --aligned-extra: max(0px, calc(var(--cta-h) + var(--aligned-gap) + var(--aligned-below) - var(--aligned-base-row) - var(--aligned-lead) * 0.124));
+    /* Move the paragraph down only as far as the bottom inset allows; the headline and main CTA stay put where possible. */
+    --aligned-down: min(var(--aligned-extra), max(0px, calc(var(--pad) - 24px)));
+    --aligned-up: calc(var(--aligned-extra) - var(--aligned-down));
+    --aligned-row2: calc(var(--aligned-base-row) + var(--aligned-up));
+  }
+  .hero:has([data-testid='hero-support'][data-language='it']) { --aligned-lead-em: 5.85; --aligned-support-em: 30.13; }
+  .hero:has([data-testid='hero-support'][data-language='en']) { --aligned-lead-em: 6.65; --aligned-support-em: 34.89; }
+  .copy > div { grid-template-rows: auto var(--aligned-row2); }
+  .copy .titleSupport { translate: 0 var(--aligned-down); }
+}
+
+/* Lift the whole hero above the site navigation while the video player is open. */
+.hero:has([data-video-open='true']) { z-index: 110; }

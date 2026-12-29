@@ -120,22 +120,22 @@
 .widget[data-previewing='true'] .clip::after { opacity: 0.6; }
 
 @media (hover: hover) {
-  .widget:not(.expanded):hover { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
-  .widget:not(.expanded):hover .play { background: #f8c08a; color: #0e152e; }
-  .widget:not(.expanded):hover .expandHint { background: #f8c08a; color: #0e152e; box-shadow: inset 0 0 0 1px #f8c08a; transform: scale(1.08); }
-  .widget:not(.expanded):hover .video { transform: scale(1.04); }
+  .hoverZone:hover > .widget:not(.expanded) { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
+  .hoverZone:hover > .widget:not(.expanded) .play { background: #f8c08a; color: #0e152e; }
+  .hoverZone:hover > .widget:not(.expanded) .expandHint { background: #f8c08a; color: #0e152e; box-shadow: inset 0 0 0 1px #f8c08a; transform: scale(1.08); }
+  .hoverZone:hover > .widget:not(.expanded) .video { transform: scale(1.04); }
 }
 
-/* Open player: anchored to the bottom-right corner, it grows over the hero CTAs (they simply sit underneath; the player has its own CTA).
-   Its top stops below the header (--header-room, set by the hero), so the navigation stays uncovered.
+/* Open player: anchored to the bottom-right corner, it grows over the hero CTAs and the navigation (the player has its own CTA).
+   Its top stops a small margin below the top of the screen.
    Phones: 12px from the edges, as wide as the screen allows. */
 .expanded {
   --ring-gap: 0px;
   --edge: 12px;
-  --ph: min(calc(100dvh - var(--edge) - var(--header-room, 12px)), calc((100vw - 2 * var(--edge)) * 16 / 9));
+  --ph: min(calc(100dvh - var(--edge) - 16px), calc((100vw - 2 * var(--edge)) * 16 / 9));
   right: var(--edge);
   bottom: var(--edge);
-  z-index: 60;
+  z-index: 90;
   width: calc(var(--ph) * 9 / 16);
   height: var(--ph);
   box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0), 0 28px 80px rgba(8, 12, 28, 0.55);
@@ -248,15 +248,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .widget, .video, .clip::after, .play, .expandHint, .ctaArrow svg { transition: none; }
-  .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg, .widget:not(.expanded):hover .expandHint { transform: none; }
+  .hoverZone:hover > .widget:not(.expanded) .video, .cta:hover .ctaArrow svg, .hoverZone:hover > .widget:not(.expanded) .expandHint { transform: none; }
 }
 
 /* Desktop: the collapsed card is larger and slides partly under the bottom edge. Its title sits above the frame, and on hover the card slides fully up. */
 @media (min-width: 1024px) {
   /* The visible part of the card starts level with the top of the upper hero CTA. */
-  .widget:not(.expanded) { --tuck: max(0px, calc(var(--vw) * 16 / 9 - var(--pad, 22px) - 2 * var(--cta-h, 60px) - clamp(16px, 1.2vw, 22px))); bottom: calc(-1 * var(--tuck)); }
+  .widget:not(.expanded) { --tuck: calc(var(--vw) * 16 / 9 - var(--pad, 22px) - var(--aligned-row2) - var(--aligned-lead) * 0.124 - var(--cta-h, 60px)); bottom: calc(-1 * var(--tuck)); }
   /* Keeps the hover while the card moves up from under the pointer. */
-  .widget:not(.expanded)::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--tuck) + var(--inset)); }
+  .widget:not(.expanded)::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(max(0px, var(--tuck)) + var(--inset)); }
   .widget:not(.expanded) .openArea { padding: 0; }
   .widget:not(.expanded) .label {
     position: absolute;
@@ -269,9 +269,9 @@
   .widget:not(.expanded) .play { top: calc((100% - var(--tuck)) / 2); width: 52px; height: 52px; margin: -26px 0 0 -26px; transition: top 420ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out, opacity 250ms ease-in-out, transform 250ms ease-in-out; }
 }
 @media (min-width: 1024px) and (hover: hover) {
-  .widget:not(.expanded):hover { bottom: var(--inset); }
-  .widget:not(.expanded):hover .play { top: 50%; }
-  .widget:not(.expanded):hover .video { transform: none; }
+  .hoverZone:hover > .widget:not(.expanded) { bottom: var(--inset); }
+  .hoverZone:hover > .widget:not(.expanded) .play { top: 50%; }
+  .hoverZone:hover > .widget:not(.expanded) .video { transform: none; }
 }
 
 /* Solid white frame around the closed video card. */
@@ -281,8 +281,55 @@
   box-shadow: 0 12px 36px rgba(8, 12, 28, 0.28);
 }
 @media (hover: hover) {
-  .widget:not(.expanded):hover { box-shadow: 0 16px 44px rgba(8, 12, 28, 0.36); }
+  .hoverZone:hover > .widget:not(.expanded) { box-shadow: 0 16px 44px rgba(8, 12, 28, 0.36); }
 }
 
-/* "Jak to funguje" in the headline's peach. */
-.widget .label { color: #f8c08a; }
+/* "Jak to funguje" in white. */
+.widget .label { color: #fff; }
+
+/* Stationary hover area: the resting label and card, and the raised label and card.
+   It does not move with the card, so hovering the label raises the card once without flicker. */
+.hoverZone {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+.hoverZone > .widget { pointer-events: auto; }
+.hoverZone.hoverExpanded { z-index: 90; }
+
+@media (min-width: 1024px) and (hover: hover) {
+  .hoverZone:not(.hoverExpanded)::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    right: var(--pad, 22px);
+    bottom: 0;
+    width: var(--widget-w, 108px);
+    height: calc(var(--pad, 22px) + var(--widget-w, 108px) * 16 / 9 + 12px + clamp(15px, 1vw, 18px) * 1.25 + 4px);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .hoverZone > .widget { z-index: 25; }
+  .hoverZone.hoverExpanded > .widget { z-index: 90; }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 360ms ease-in-out, visibility 0s linear 360ms;
+}
+.backdropOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop { transition: none; }
+}

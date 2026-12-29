@@ -22,6 +22,7 @@ const canHoverPlay = () => window.matchMedia('(hover: hover) and (pointer: fine)
 export default function HeroVideoWidget({ language = 'cs' }) {
   const t = LABELS[language] || LABELS.cs
   const rootRef = useRef(null)
+  const backdropRef = useRef(null)
   const videoRef = useRef(null)
   const openRef = useRef(null)
   const minimizeRef = useRef(null)
@@ -82,7 +83,11 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     if (!expanded) return
     const onKey = (e) => { if (e.key === 'Escape') toggleExpanded(false) }
     // A press anywhere outside the player minimises it too; the press itself still does what it was aimed at.
-    const onPointer = (e) => { if (!rootRef.current?.contains(e.target)) toggleExpanded(false, { focus: false }) }
+    const onPointer = (e) => {
+      // The backdrop closes on click, so the same press cannot activate the page underneath.
+      if (backdropRef.current?.contains(e.target)) return
+      if (!rootRef.current?.contains(e.target)) toggleExpanded(false, { focus: false })
+    }
     window.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onPointer)
     return () => {
@@ -106,14 +111,33 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   }
 
   return (
+    <>
+      <div
+        ref={backdropRef}
+        onClick={(e) => {
+          e.stopPropagation()
+          toggleExpanded(false)
+        }}
+        className={[styles.backdrop, expanded ? styles.backdropOpen : ''].filter(Boolean).join(' ')}
+        aria-hidden="true"
+        data-testid="hero-video-backdrop"
+        data-video-open={expanded ? 'true' : 'false'}
+      />
+      <div
+        className={[styles.hoverZone, expanded ? styles.hoverExpanded : ''].filter(Boolean).join(' ')}
+        data-testid="hero-video-hover-zone"
+        onPointerEnter={onPointerEnter}
+        onPointerLeave={onPointerLeave}
+        onClick={(e) => {
+        if (!expanded && e.target === e.currentTarget) toggleExpanded(true)
+        }}
+      >
     <div
       ref={rootRef}
       className={`${styles.widget} ${expanded ? styles.expanded : ''}`}
       data-testid="hero-video-widget"
       data-expanded={expanded ? 'true' : 'false'}
       data-previewing={!expanded && hovered && playing ? 'true' : 'false'}
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
       data-language={language}
     >
       <div className={styles.clip}>
@@ -163,5 +187,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
         </div>
       )}
     </div>
+      </div>
+    </>
   )
 }
