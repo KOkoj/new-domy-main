@@ -7,6 +7,7 @@ import Image from 'next/image'
 import Lenis from 'lenis'
 import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, ArrowRight, User, Menu, X } from 'lucide-react'
 import HeroVideoWidget from '@/components/HeroVideoWidget'
+import HeroContact from '@/components/HeroContact'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
 
@@ -892,6 +893,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
             )}
           </header>
 
+          <HeroContact language={language} className={heroStyles.enter} />
           <div className={heroStyles.copy} data-testid="hero-copy">
             <div>
               <HeroTitle language={language} />

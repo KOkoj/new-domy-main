@@ -5,6 +5,7 @@ import { readLanguageFromBrowser, getInitialLanguage } from '@/lib/userPreferenc
 import heroStyles from './HomeHero.module.css'
 import { HeroCta, HeroTitle } from './HomeHeroParts'
 import HeroVideoWidget from '@/components/HeroVideoWidget'
+import HeroContact from '@/components/HeroContact'
 
 // /hero review copy that follows the language switcher in the hero navigation.
 export default function HeroReviewContent() {
@@ -17,6 +18,7 @@ export default function HeroReviewContent() {
   }, [])
   return (
     <>
+      <HeroContact language={language} className={heroStyles.enter} />
       <div className={heroStyles.copy} data-testid="hero-copy">
         <div>
           <HeroTitle language={language} />

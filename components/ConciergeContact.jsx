@@ -17,7 +17,7 @@ const ASSETS = '/images/home-concierge'
 const PHONE = CONTACT_PHONE_DISPLAY
 const PHONE_HREF = `tel:${CONTACT_PHONE_E164}`
 
-const LABELS = {
+export const LABELS = {
   cs: {
     greeting: 'Dobrý den 👋', invitation: 'Potřebujete poradit?',
     hoursLabel: 'Volat můžete:', hours: 'Po–Pá: 9–16 a 18–20 hod.',

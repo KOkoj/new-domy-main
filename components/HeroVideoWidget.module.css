@@ -49,7 +49,7 @@
   filter: saturate(0.12) brightness(1.65) contrast(1.04);
   transition: filter 420ms ease-in-out, transform 420ms ease-in-out;
 }
-/* Collapsed, the clip takes on the dusk of the photo: navy sky, peach horizon. That also keeps the label and the close button legible over any footage.
+/* Collapsed, the clip takes on the dusk of the photo: navy sky, peach horizon. That also keeps the label and the expand hint legible over any footage.
    The stops are translucent, so the clip still shows in a browser that does not blend over video. */
 .clip::after {
   content: '';
@@ -93,49 +93,43 @@
 .play svg { width: 16px; height: 16px; margin-left: 2px; fill: currentColor; }
 .label { font-size: min(var(--label-max), var(--vw) * var(--label-fill) / var(--label-em)); font-weight: 600; line-height: 1.25; white-space: nowrap; }
 
-/* Only a thin glyph is visible; the button itself is a full 44px touch target in the corner. */
-.closeSmall {
+/* Expand hint in the top corner: says the card opens into a bigger player. It is part of the card button, so the whole card stays one target. */
+.expandHint {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: calc(var(--ring-gap) + 8px);
+  right: calc(var(--ring-gap) + 8px);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: rgba(248, 192, 138, 0.88);
-  cursor: pointer;
-  transition: color 250ms ease-in-out;
-}
-.closeSmall::before {
-  content: '';
-  position: absolute;
-  inset: 8px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: rgba(14, 21, 46, 0.62);
-  opacity: 0;
-  transition: opacity 250ms ease-in-out;
+  background: rgba(14, 21, 46, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.55);
+  color: #f8c08a;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 250ms ease-in-out, color 250ms ease-in-out, box-shadow 250ms ease-in-out, transform 250ms ease-in-out;
 }
-.closeSmall svg { position: relative; width: 16px; height: 16px; }
-.closeSmall:is(:hover, :focus-visible) { color: #f8c08a; }
-.closeSmall:is(:hover, :focus-visible)::before { opacity: 1; }
+.expandHint svg { width: 14px; height: 14px; }
+.openArea:focus-visible .expandHint { background: #f8c08a; color: #0e152e; }
 
 @media (hover: hover) {
   .widget:not(.expanded):hover { box-shadow: inset 0 0 0 1px #f8c08a, 0 28px 80px rgba(8, 12, 28, 0); }
-  .openArea:hover .play { background: #f8c08a; color: #0e152e; }
+  .widget:not(.expanded):hover .play { background: #f8c08a; color: #0e152e; }
+  .widget:not(.expanded):hover .expandHint { background: #f8c08a; color: #0e152e; box-shadow: inset 0 0 0 1px #f8c08a; transform: scale(1.08); }
   .widget:not(.expanded):hover .video { transform: scale(1.04); }
 }
 
-/* Open player */
+/* Open player. It rises from the card's corner but stops above the hero CTAs (--cta-stack is their height, set by the hero), so they stay visible and clickable. */
 .expanded {
   --ring-gap: 0px;
-  right: 12px;
-  bottom: 12px;
+  --lift: calc(var(--inset) + var(--cta-stack, 0px) + var(--gap, 12px));
+  --ph: min(calc(100dvh - var(--lift) - var(--top-room, 12px)), calc((100vw - 2 * var(--inset)) * 16 / 9), var(--player-max, 720px));
+  right: var(--inset);
+  bottom: var(--lift);
   z-index: 60;
-  width: min(calc(100vw - 24px), calc((100dvh - 24px) * 9 / 16));
-  height: min(calc(100dvh - 24px), calc((100vw - 24px) * 16 / 9));
+  width: calc(var(--ph) * 9 / 16);
+  height: var(--ph);
   box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0), 0 28px 80px rgba(8, 12, 28, 0.55);
 }
 .expanded .video { filter: saturate(0.85); }
@@ -174,7 +168,7 @@
 }
 .iconButton svg { width: 20px; height: 20px; }
 .iconButton:hover { background: rgba(14, 21, 46, 0.8); }
-.closeBig { margin-left: auto; }
+.minimize { margin-left: auto; }
 
 .bottomBar {
   display: flex;
@@ -216,7 +210,7 @@
 
 .widget :is(button, a):focus-visible { outline: 2px solid var(--focus, #f8c08a); outline-offset: 3px; }
 /* Keep the shapes when focused; a global focus rule sets a 4px radius. */
-.widget :is(.iconButton, .closeSmall) { border-radius: 50%; }
+.widget .iconButton { border-radius: 50%; }
 .widget .cta { border-radius: 99px; }
 .widget .openArea { border-radius: var(--r); }
 
@@ -230,14 +224,8 @@
   .openArea { padding-bottom: calc(var(--ring-gap) + 16px); }
   .play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
   .play svg { width: 19px; height: 19px; }
-  .closeSmall { top: 2px; right: 2px; }
-  .closeSmall svg { width: 18px; height: 18px; }
-  .expanded {
-    right: var(--inset);
-    bottom: var(--inset);
-    width: min(360px, calc((100dvh - 2 * var(--inset)) * 9 / 16));
-    height: min(640px, calc(100dvh - 2 * var(--inset)));
-  }
+  .expandHint { top: calc(var(--ring-gap) + 10px); right: calc(var(--ring-gap) + 10px); width: 34px; height: 34px; }
+  .expandHint svg { width: 16px; height: 16px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -249,8 +237,8 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .widget, .video, .clip::after, .closeSmall, .closeSmall::before, .ctaArrow svg { transition: none; }
-  .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg { transform: none; }
+  .widget, .video, .clip::after, .expandHint, .ctaArrow svg { transition: none; }
+  .widget:not(.expanded):hover .video, .cta:hover .ctaArrow svg, .widget:not(.expanded):hover .expandHint { transform: none; }
 }
 
 /* Desktop: the collapsed card is larger and slides partly under the bottom edge. Its title sits above the frame, and on hover the card slides fully up. */

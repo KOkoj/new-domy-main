@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
 const story = JSON.parse(read('data/lucie-benesova-story.json'))
 
-test('homepage hero leads to the contact page through one main CTA and a dismissible video widget', () => {
+test('homepage hero leads to the contact page through one main CTA and a minimisable video widget', () => {
   const home = read('app/HomePageClient.jsx')
   assert.match(home, /<Navigation appearAfterHero \/>/)
   assert.match(home, /<HeroCta language=\{language\} \/>/)
@@ -15,7 +15,10 @@ test('homepage hero leads to the contact page through one main CTA and a dismiss
   assert.match(read('app/HomeHeroParts.jsx'), /href="\/properties"[^>]*data-testid="hero-cta"/)
   const widget = read('components/HeroVideoWidget.jsx')
   assert.match(widget, /href="\/contact"[^>]*data-testid="hero-video-cta"/)
-  assert.match(widget, /sessionStorage\.setItem\(STORAGE_KEY, '1'\)/)
+  assert.ok(!widget.includes('sessionStorage'), 'the video card can no longer be dismissed for the session')
+  assert.match(widget, /data-testid="hero-video-minimize"/)
+  assert.match(widget, /Minimalizovat video/)
+  assert.ok(!read('app/HomeHero.module.css').includes("[data-expanded='true']"), 'the hero CTAs stay visible while the video is open')
   assert.match(widget, /e\.key === 'Escape'/)
   assert.match(widget, /prefers-reduced-motion: reduce/)
 })
