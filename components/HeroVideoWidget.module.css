@@ -883,3 +883,138 @@
 @media (prefers-reduced-motion: reduce) {
   .widget .cardSound, .close { transition: none; }
 }
+
+/* Card controls: play/pause, sound and the only button that opens the enlarged player. */
+.cardControls {
+  --control: 26px;
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--ring-gap) + 6px);
+  right: calc(var(--ring-gap) + 5px);
+  left: calc(var(--ring-gap) + 5px);
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+  pointer-events: none;
+}
+.widget .cardControls > .cardPlay,
+.widget .cardControls > .cardSound,
+.widget .cardControls > .expandHint {
+  position: static;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 21, 46, 0.55);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 250ms ease-in-out, background-color 250ms ease-in-out, color 250ms ease-in-out, transform 250ms ease-in-out;
+}
+.widget .cardControls > .expandHint { pointer-events: auto; }
+.widget .cardPlay {
+  opacity: 0;
+  pointer-events: none;
+}
+.cardPlay svg { width: 15px; height: 15px; }
+.cardSound svg, .cardPlay svg { width: calc(var(--control) / 2); height: calc(var(--control) / 2); }
+
+@media (max-width: 359px) {
+  .cardControls { --control: 22px; right: calc(var(--ring-gap) + 3px); left: calc(var(--ring-gap) + 3px); gap: 2px; }
+}
+@media (min-width: 768px) {
+  .cardControls { --control: 34px; top: calc(var(--ring-gap) + 10px); right: calc(var(--ring-gap) + 10px); left: calc(var(--ring-gap) + 10px); gap: 6px; }
+}
+
+.widget[data-hovered='true'] .cardPlay,
+.widget:not([data-pointer-focus='true']):focus-within .cardPlay,
+.widget:not([data-pointer-focus='true']):focus-within .cardSound {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .hoverZone:hover > .widget:not(.expanded) .cardPlay,
+  .hoverZone[data-return-hover='true'] > .widget:not(.expanded) .cardPlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .widget .cardControls > .cardPlay:hover,
+  .widget .cardControls > .cardSound:hover,
+  .widget .cardControls > .expandHint:hover {
+    background: #f8c08a;
+    color: #0e152e;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .widget[data-manual='true'] .cardPlay { opacity: 1; pointer-events: auto; }
+}
+.widget .cardControls > button:not(:focus-visible) { outline: none; }
+/* On narrow phones, keep the two resting controls in place; the play button joins them after the first tap. */
+@media (max-width: 767px) and (hover: none) {
+  .widget[data-manual='false']:not(:focus-within) .cardPlay { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .widget .cardControls > button { transition: none; }
+}
+
+/* Main message: Lucie Benešová bought a house in Sicily through Domy v Itálii. */
+.widget .labelLead { display: block; font-weight: 500; }
+.widget .labelName { line-height: 1.2; white-space: normal; }
+.widget:not(.expanded) .labelHover {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+  margin-bottom: 2px;
+  opacity: 0;
+  transition: opacity 250ms ease-in-out;
+}
+.hoverZone[data-return-hover='true'] > .widget:not(.expanded) .labelHover,
+.widget:not(.expanded) .openArea:focus-visible .labelHover { opacity: 1; }
+@media (hover: hover) {
+  .hoverZone:hover > .widget:not(.expanded) .labelHover { opacity: 1; }
+}
+@media (min-width: 1024px) {
+  .widget:not(.expanded) .labelLead { line-height: 1.3; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .hoverZone:not(.hoverExpanded)::before {
+    /* Name, up to two lines of the message and the episode line. */
+    height: calc(var(--pad, 22px) + var(--widget-w, 108px) * 16 / 9 + 12px + clamp(15px, 1vw, 18px) * 1.3 * 3 + 22px);
+  }
+}
+@media (max-width: 1023px) {
+  .widget:not(.expanded) .labelHover { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (hover: hover) {
+  .widget:not(.expanded) .labelHover { display: block; }
+}
+@media (max-width: 767px) {
+  .widget:not(.expanded) .label { padding: 0 calc(var(--ring-gap) + 3px); font-size: 11px; line-height: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .widget:not(.expanded) .labelHover { transition: none; }
+}
+
+/* Desktop: keep the name and the message on one line each by extending the label to the left. */
+@media (min-width: 1024px) {
+  .widget:not(.expanded) .label {
+    left: auto;
+    right: 0;
+    width: max-content;
+    min-width: 100%;
+    max-width: max(100%, 360px);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .hoverZone:not(.hoverExpanded)::before {
+    height: calc(var(--pad, 22px) + var(--widget-w, 108px) * 16 / 9 + 12px + clamp(15px, 1vw, 18px) * 1.3 * 2 + 22px);
+  }
+}

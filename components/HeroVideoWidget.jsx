@@ -8,9 +8,9 @@ import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoS
 
 // The label above the card: a short lead with the actress's name emphasised.
 const LABELS = {
-  cs: { lead: 'Nový díl s', leadNumbered: (n) => `Nový díl ${n} s`, name: 'Lucií Benešovou', open: 'Zvětšit video: Nový díl seriálu Sicilské dobrodružství s Lucií Benešovou', series: 'Sicilské dobrodružství', with: 's Lucií Benešovou', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', close: 'Zavřít', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
-  it: { lead: 'Nuova puntata con', leadNumbered: (n) => `Nuova puntata ${n} con`, name: 'Lucie Benešová', open: 'Ingrandisci il video: nuova puntata di Avventura siciliana con Lucie Benešová', series: 'Avventura siciliana', with: 'con Lucie Benešová', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', close: 'Chiudi', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
-  en: { lead: 'New episode with', leadNumbered: (n) => `New episode ${n} with`, name: 'Lucie Benešová', open: 'Enlarge video: new episode of Sicilian Adventure with Lucie Benešová', series: 'Sicilian Adventure', with: 'with Lucie Benešová', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', close: 'Close', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
+  cs: { playCard: 'Přehrát video v kartě se zvukem: Lucie Benešová si s námi koupila dům na Sicílii', pauseCard: 'Pozastavit video v kartě', resumeCard: 'Pokračovat ve videu v kartě', lead: 'si s námi koupila dům na Sicílii', leadNumbered: (n) => 'Nový díl ' + n, name: 'Lucie Benešová', open: 'Zvětšit video: Lucie Benešová si s námi koupila dům na Sicílii', series: 'Sicilské dobrodružství', with: 'Lucie Benešová si s námi koupila dům na Sicílii', episode: 'Díl', episodes: 'Díly seriálu Sicilské dobrodružství', prev: 'Předchozí díl', next: 'Další díl', close: 'Zavřít', play: 'Přehrát', pause: 'Pozastavit', mute: 'Vypnout zvuk', unmute: 'Zapnout zvuk', cta: 'Napište nám' },
+  it: { playCard: 'Riproduci il video nella scheda con audio: Lucie Benešová ha comprato casa in Sicilia con noi', pauseCard: 'Metti in pausa il video nella scheda', resumeCard: 'Riprendi il video nella scheda', lead: 'ha comprato casa in Sicilia con noi', leadNumbered: (n) => 'Nuova puntata ' + n, name: 'Lucie Benešová', open: 'Ingrandisci il video: Lucie Benešová ha comprato casa in Sicilia con noi', series: 'Avventura siciliana', with: 'Lucie Benešová ha comprato casa in Sicilia con noi', episode: 'Puntata', episodes: 'Puntate di Avventura siciliana', prev: 'Puntata precedente', next: 'Puntata successiva', close: 'Chiudi', play: 'Riproduci', pause: 'Pausa', mute: 'Disattiva audio', unmute: 'Attiva audio', cta: 'Scriveteci' },
+  en: { playCard: 'Play video with sound in the card: Lucie Benešová bought her house in Sicily with us', pauseCard: 'Pause video in the card', resumeCard: 'Resume video in the card', lead: 'bought her house in Sicily with us', leadNumbered: (n) => 'New episode ' + n, name: 'Lucie Benešová', open: 'Enlarge video: Lucie Benešová bought her house in Sicily with us', series: 'Sicilian Adventure', with: 'Lucie Benešová bought her house in Sicily with us', episode: 'Episode', episodes: 'Episodes of Sicilian Adventure', prev: 'Previous episode', next: 'Next episode', close: 'Close', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute', cta: 'Write to us' },
 }
 
 const LOOP_SECONDS = 4
@@ -51,11 +51,20 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   // In the resting card the first few seconds loop muted; hover or sound plays the episode continuously.
   // Reduced motion: never plays on its own.
   const fullRef = useRef(false)
+  // Playback the visitor started in the card continues independently of the pointer.
+  const [manual, setManual] = useState(false)
+  const manualRef = useRef(false)
+  const changeManual = (value) => {
+    manualRef.current = value
+    setManual(value)
+  }
 
   const startRestingLoop = (reset = false) => {
     const v = videoRef.current
     if (!v) return
+    changeManual(false)
     fullRef.current = false
+    v.loop = true
     v.muted = true
     setMuted(true)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -86,6 +95,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     wasExpanded.current = expanded
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (expanded) {
+      changeManual(false)
       fullRef.current = true
       v.muted = false
       setMuted(false)
@@ -112,6 +122,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       else startRestingLoop(true)
       return
     }
+    if (manualRef.current) return
     if (hoveredRef.current && canHoverPlay() && !reduce) {
       if (!fullRef.current) startFullPreview()
       return
@@ -152,14 +163,14 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     setHovered(true)
     setRevealed(true)
     const v = videoRef.current
-    if (expanded || !v || !canHoverPlay() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (expanded || !v || manualRef.current || !canHoverPlay() || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     startFullPreview()
   }
   const onPointerLeave = (e) => {
     if (e.pointerType !== 'mouse') return
     hoveredRef.current = false
     setHovered(false)
-    if (!expanded && canHoverPlay()) startRestingLoop(true)
+    if (!expanded && !manualRef.current && canHoverPlay()) startRestingLoop(true)
   }
 
   // The card button and the close button replace each other, so keyboard focus follows the switch.
@@ -337,6 +348,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   // When an episode ends in the open player, the next one follows; the newest episode simply stops at its end.
   const onEnded = () => {
     if (expanded && episode < HERO_SERIES.length - 1) goTo(episode + 1)
+    else if (!expanded) startRestingLoop(true)
   }
 
   const togglePlay = () => {
@@ -353,11 +365,41 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     setMuted(v.muted)
   }
 
+  const toggleCardPlayback = (e) => {
+    e?.stopPropagation()
+    const v = videoRef.current
+    if (!v) return
+    setRevealed(true)
+    if (!manualRef.current) {
+      changeManual(true)
+      fullRef.current = true
+      v.loop = false
+      v.currentTime = 0
+      v.muted = false
+      setMuted(false)
+      v.play().catch(() => {})
+    } else if (v.paused) {
+      v.play().catch(() => {})
+    } else {
+      v.pause()
+    }
+  }
+
   const toggleCardSound = (e) => {
     e.stopPropagation()
     const v = videoRef.current
     if (!v) return
+    if (manualRef.current) {
+      v.muted = !v.muted
+      setMuted(v.muted)
+      return
+    }
     if (v.muted) {
+      if (!canHoverPlay()) {
+        // Sound on a touch device turns the preview into continuous playback in the card.
+        changeManual(true)
+        v.loop = false
+      }
       fullRef.current = true
       v.muted = false
       setMuted(false)
@@ -390,7 +432,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         onClick={(e) => {
-        if (!expanded && e.target === e.currentTarget) toggleExpanded(true)
+        if (!expanded && e.target === e.currentTarget) toggleCardPlayback(e)
         }}
       >
     <div
@@ -399,6 +441,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       data-testid="hero-video-widget"
       data-expanded={expanded ? 'true' : 'false'}
       data-hovered={hovered ? 'true' : 'false'}
+      data-manual={!expanded && manual ? 'true' : 'false'}
       data-previewing={!expanded && playing ? 'true' : 'false'}
       data-revealed={revealed ? 'true' : 'false'}
       data-language={language}
@@ -411,7 +454,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
           src={current.src}
           poster={current.poster}
           muted
-          loop={!expanded}
+          loop={!expanded && !manual}
           playsInline
           preload="metadata"
           onPlay={() => setPlaying(true)}
@@ -424,27 +467,40 @@ export default function HeroVideoWidget({ language = 'cs' }) {
 
       {!expanded && (
         <>
-          <button ref={openRef} type="button" className={styles.openArea} onClick={() => toggleExpanded(true)} aria-label={t.open} data-testid="hero-video-open">
+          <button ref={openRef} type="button" className={styles.openArea} onClick={toggleCardPlayback} aria-label={!manual ? t.playCard : playing ? t.pauseCard : t.resumeCard} data-testid="hero-video-card">
             <span className={styles.play}><Play strokeWidth={0} aria-hidden="true" /></span>
             <span className={styles.label} data-testid="hero-video-label">
-              <span className={styles.labelLead}>
-                <span className={styles.labelRest}>{t.lead}</span>{' '}
-                <span className={styles.labelHover} aria-hidden="true">{t.leadNumbered(HERO_SERIES[HERO_SERIES_NEWEST].n)}</span>
-              </span>{' '}
-              <strong className={styles.labelName}>{t.name}</strong>
+              <span className={styles.labelHover}>{t.leadNumbered(HERO_SERIES[HERO_SERIES_NEWEST].n)}</span>
+              <strong className={styles.labelName}>{t.name}</strong>{' '}
+              <span className={styles.labelLead}>{t.lead}</span>
             </span>
-            <span className={styles.expandHint}><Maximize2 strokeWidth={2} aria-hidden="true" /></span>
           </button>
-          <button
-            type="button"
-            className={styles.cardSound}
-            onClick={toggleCardSound}
-            aria-label={muted ? t.unmute : t.mute}
-            aria-pressed={!muted}
-            data-testid="hero-video-card-sound"
-          >
-            {muted ? <VolumeX strokeWidth={2} aria-hidden="true" /> : <Volume2 strokeWidth={2} aria-hidden="true" />}
-          </button>
+          <div className={styles.cardControls}>
+            <button
+              type="button"
+              className={styles.cardPlay}
+              onClick={toggleCardPlayback}
+              aria-label={manual && playing ? t.pause : manual ? t.resumeCard : t.playCard}
+              data-testid="hero-video-card-play"
+            >
+              {manual && playing
+                ? <Pause strokeWidth={2} aria-hidden="true" />
+                : <Play strokeWidth={2} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className={styles.cardSound}
+              onClick={toggleCardSound}
+              aria-label={muted ? t.unmute : t.mute}
+              aria-pressed={!muted}
+              data-testid="hero-video-card-sound"
+            >
+              {muted ? <VolumeX strokeWidth={2} aria-hidden="true" /> : <Volume2 strokeWidth={2} aria-hidden="true" />}
+            </button>
+            <button type="button" className={styles.expandHint} onClick={(e) => { e.stopPropagation(); toggleExpanded(true) }} aria-label={t.open} data-testid="hero-video-open">
+              <Maximize2 strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
         </>
       )}
 
