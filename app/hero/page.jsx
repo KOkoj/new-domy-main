@@ -1,25 +1,14 @@
-import heroStyles from '../HomeHero.module.css'
-import { HeroPhoto } from '../HomeHeroParts'
-import HeroReviewContent from '../HeroReviewContent'
-import HeroHeader from '../HeroHeader'
+import HomePage from '../page'
 
-// Isolated review page: photo, logo, headline, and main CTA only.
+// Review page: the same full homepage, including every section below the hero.
 export const metadata = {
   title: 'Hero – náhled | Domy v Itálii',
-  alternates: { canonical: '/hero' },
+  alternates: { canonical: '/' },
   robots: { index: false, follow: false },
 }
 
+export const revalidate = 3600
+
 export default function HeroReviewPage() {
-  return (
-    <main className={`${heroStyles.hero} ${heroStyles.standalone}`} lang="cs" data-testid="hero-section">
-      <div className={heroStyles.card}>
-        <div className={heroStyles.photo} data-testid="hero-background">
-          <HeroPhoto />
-        </div>
-        <HeroHeader />
-        <HeroReviewContent />
-      </div>
-    </main>
-  )
+  return <HomePage />
 }
