@@ -7,7 +7,7 @@ import Image from 'next/image'
 import Lenis from 'lenis'
 import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, ArrowRight, User, Menu, X } from 'lucide-react'
 import HeroVideoWidget from '@/components/HeroVideoWidget'
-import HeroContact from '@/components/HeroContact'
+import HeroContact, { HeroWhatsApp } from '@/components/HeroContact'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
 
@@ -816,8 +816,6 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               />
 
               <div className={heroStyles.actions}>
-                <HeroContact language={language} />
-
                 <LanguageMenu
                   language={language}
                   onChange={handleLanguageChange}
@@ -825,10 +823,18 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
                   className={heroStyles.quiet}
                 />
 
+                <HeroContact language={language} showWhatsapp={false} />
+
+                <HeroWhatsApp language={language} />
+
+                <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
+                  {heroCopy.consult}
+                </Link>
+
                 {user ? (
                   <Link
                     href="/dashboard"
-                    className={heroStyles.iconButton}
+                    className={`${heroStyles.iconButton} ${heroStyles.accountRing}`}
                     aria-label={heroCopy.account}
                     title={user.user_metadata?.name || getUserDisplayName(user, null) || user.email}
                     data-testid="hero-account-link"
@@ -839,7 +845,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
                   <button
                     type="button"
                     onClick={openLogin}
-                    className={heroStyles.iconButton}
+                    className={`${heroStyles.iconButton} ${heroStyles.accountRing}`}
                     aria-label={heroCopy.login}
                     title={heroCopy.login}
                     data-testid="hero-login-button"
@@ -847,10 +853,6 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
                     <User strokeWidth={2} aria-hidden="true" />
                   </button>
                 )}
-
-                <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
-                  {heroCopy.consult}
-                </Link>
 
                 <button
                   ref={heroMenuButtonRef}

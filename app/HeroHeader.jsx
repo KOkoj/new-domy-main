@@ -8,7 +8,7 @@ import SocialLinks from '@/components/SocialLinks'
 import { LanguageMenu, SiteNavMenu, getSiteNav } from '@/components/SiteNavControls'
 import { readLanguageFromBrowser, persistLanguage, getInitialLanguage } from '@/lib/userPreferences'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName } from '@/lib/siteAuthUser'
-import HeroContact from '@/components/HeroContact'
+import HeroContact, { HeroWhatsApp } from '@/components/HeroContact'
 import heroStyles from './HomeHero.module.css'
 
 const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false })
@@ -83,8 +83,6 @@ export default function HeroHeader() {
           />
 
           <div className={heroStyles.actions}>
-            <HeroContact language={language} />
-
             <LanguageMenu
               language={language}
               onChange={changeLanguage}
@@ -92,10 +90,18 @@ export default function HeroHeader() {
               className={heroStyles.quiet}
             />
 
+            <HeroContact language={language} showWhatsapp={false} />
+
+            <HeroWhatsApp language={language} />
+
+            <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
+              {copy.consult}
+            </Link>
+
             {user ? (
               <Link
                 href="/dashboard"
-                className={heroStyles.iconButton}
+                className={`${heroStyles.iconButton} ${heroStyles.accountRing}`}
                 aria-label={copy.account}
                 title={user.user_metadata?.name || getUserDisplayName(user, null) || user.email}
                 data-testid="hero-account-link"
@@ -106,7 +112,7 @@ export default function HeroHeader() {
               <button
                 type="button"
                 onClick={openLogin}
-                className={heroStyles.iconButton}
+                className={`${heroStyles.iconButton} ${heroStyles.accountRing}`}
                 aria-label={copy.login}
                 title={copy.login}
                 data-testid="hero-login-button"
@@ -114,10 +120,6 @@ export default function HeroHeader() {
                 <User strokeWidth={2} aria-hidden="true" />
               </button>
             )}
-
-            <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
-              {copy.consult}
-            </Link>
 
             <button
               ref={menuButtonRef}

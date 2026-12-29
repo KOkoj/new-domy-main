@@ -50,20 +50,14 @@ function WhatsAppIcon() {
 // variant="menu" is the fuller block inside the mobile menu.
 // Phone and WhatsApp clicks are counted by components/ConversionTracking (global a[href] listener);
 // data-track-location gives them the hero location, so there are no extra onClick events here.
-export default function HeroContact({ language = 'cs', variant = 'bar', className = '' }) {
+export default function HeroContact({ language = 'cs', variant = 'bar', className = '', showWhatsapp = true }) {
   const labels = LABELS[language] || LABELS.cs
   const copy = COPY[language] || COPY.cs
   const online = useCallHours()
 
   const statusText = online === null ? '' : online ? copy.online : copy.offline
   const hoursTitle = `Lucie Kučerová · ${copy.hours}${statusText ? ` · ${statusText}` : ''}`
-  const dot = (
-    <span
-      className={styles.dot}
-      data-online={online === null ? undefined : String(online)}
-      aria-hidden="true"
-    />
-  )
+  const dot = null
   const srHours = (
     <span className={styles.srOnly}>
       {copy.hoursLabel}: {copy.hours}{statusText ? ` (${statusText})` : ''}
@@ -149,12 +143,34 @@ export default function HeroContact({ language = 'cs', variant = 'bar', classNam
         {dot}
       </a>
 
+      {showWhatsapp && (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${styles.icon} ${styles.whatsapp}`}
+          aria-label={labels.whatsapp}
+          data-testid="hero-contact-whatsapp"
+        >
+          <WhatsAppIcon />
+        </a>
+      )}
+    </div>
+  )
+}
+
+// WhatsApp on its own, beside the Kontakt button in the hero navigation.
+export function HeroWhatsApp({ language = 'cs' }) {
+  const labels = LABELS[language] || LABELS.cs
+  return (
+    <div className={`${styles.contact} ${styles.solo}`} data-track-location="hero_contact">
       <a
-        href={whatsappHref}
+        href={buildWhatsappUrl(labels.whatsappText)}
         target="_blank"
         rel="noopener noreferrer"
         className={`${styles.icon} ${styles.whatsapp}`}
         aria-label={labels.whatsapp}
+        title={labels.whatsapp}
         data-testid="hero-contact-whatsapp"
       >
         <WhatsAppIcon />

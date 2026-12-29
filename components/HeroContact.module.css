@@ -154,3 +154,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dot, .contact .phone, .contact .icon, .contact .whatsapp::before, .menuContact :is(.menuPhone, .menuWhatsapp) { transition: none; }
 }
+
+/* WhatsApp standing alone beside the Kontakt button: no divider, no text. */
+.contact.solo { margin: 0 0 0 10px; padding: 0; }
+.contact.solo::before { display: none; }

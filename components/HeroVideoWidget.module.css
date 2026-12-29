@@ -253,7 +253,8 @@
 
 /* Desktop: the collapsed card is larger and slides partly under the bottom edge. Its title sits above the frame, and on hover the card slides fully up. */
 @media (min-width: 1024px) {
-  .widget:not(.expanded) { --tuck: calc(var(--vw) * 16 / 9 * 0.3); bottom: calc(-1 * var(--tuck)); }
+  /* The visible part of the card starts level with the top of the upper hero CTA. */
+  .widget:not(.expanded) { --tuck: max(0px, calc(var(--vw) * 16 / 9 - var(--pad, 22px) - 2 * var(--cta-h, 60px) - clamp(16px, 1.2vw, 22px))); bottom: calc(-1 * var(--tuck)); }
   /* Keeps the hover while the card moves up from under the pointer. */
   .widget:not(.expanded)::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--tuck) + var(--inset)); }
   .widget:not(.expanded) .openArea { padding: 0; }

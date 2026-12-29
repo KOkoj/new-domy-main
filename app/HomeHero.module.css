@@ -527,7 +527,7 @@
 @media (min-width: 1024px) {
   .hero {
     /* Bigger video, tucked partly below the bottom edge. */
-    --widget-w: clamp(170px, 12.5vw, 240px);
+    --widget-w: clamp(190px, 14.5vw, 280px);
     --cta-h: clamp(56px, 3.9vw, 74px);
     --header-room: calc(68px + 3.5vw);
     /* Fills the space above the CTA, so the circle's top meets the widget's top. */
@@ -623,4 +623,10 @@
 @keyframes menuIn {
   from { opacity: 0; transform: translate3d(0, -6px, 0); }
   to { opacity: 1; transform: none; }
+}
+
+/* Login / account: the same outline ring as the Kontakt button, to its right. */
+.hero .actions > .accountRing { margin-left: 10px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36); transition: color 250ms ease-in-out, background-color 250ms ease-in-out, box-shadow 250ms ease-in-out; }
+@media (hover: hover) {
+  .hero .actions > .accountRing:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
 }
