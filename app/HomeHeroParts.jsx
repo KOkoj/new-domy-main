@@ -8,9 +8,9 @@ import heroStyles from './HomeHero.module.css'
 // `lead` is one line, except on phones, where it breaks between its two parts.
 // `support` is the lead paragraph under the headline.
 const HERO_TITLE = {
-  cs: { lead: ['Dům v', 'Itálii?'], support: 'Pomáháme Čechům koupit dům v Itálii. Právní, technická i praktická podpora během celého procesu.' },
-  it: { lead: ['Casa in', 'Italia?'], support: 'Aiutiamo i cechi ad acquistare casa in Italia. Supporto legale, tecnico e pratico durante tutto il processo.' },
-  en: { lead: ['A home', 'in Italy?'], support: 'We help Czechs buy a home in Italy. Legal, technical and practical support throughout the whole process.' },
+  cs: { lead: ['Dům v', 'Itálii?'], support: 'Ano, pomůžeme vám ho najít i koupit. Právně, technicky i prakticky s vámi od prohlídky po klíče.' },
+  it: { lead: ['Casa in', 'Italia?'], support: 'Sì, vi aiutiamo a trovarla e a comprarla. Supporto legale, tecnico e pratico, dalla visita alle chiavi.' },
+  en: { lead: ['A home', 'in Italy?'], support: 'Yes, we help you find it and buy it. Legal, technical and practical support, from first viewing to keys.' },
 }
 
 const HERO_CTA = {

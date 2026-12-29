@@ -283,3 +283,6 @@
 @media (hover: hover) {
   .widget:not(.expanded):hover { box-shadow: 0 16px 44px rgba(8, 12, 28, 0.36); }
 }
+
+/* "Jak to funguje" in the headline's peach. */
+.widget .label { color: #f8c08a; }

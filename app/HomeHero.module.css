@@ -550,9 +550,9 @@
     --lead: min(var(--room) / var(--lead-em), 9.75vw, 19vh, 216px);
   }
   /* The paragraph's longer line is as wide as the headline: --support-em is that line's width in em. */
-  .titleSupport { --lead-em: 5; --support-em: 27.1; }
-  .titleSupport[data-language='it'] { --lead-em: 5.85; --support-em: 28.6; }
-  .titleSupport[data-language='en'] { --lead-em: 6.65; --support-em: 31.6; }
+  .titleSupport { --lead-em: 5; --support-em: 25.15; }
+  .titleSupport[data-language='it'] { --lead-em: 5.85; --support-em: 26.82; }
+  .titleSupport[data-language='en'] { --lead-em: 6.65; --support-em: 29.27; }
   .hero .circle {
     position: absolute;
     right: calc(var(--pad) + var(--widget-w) + var(--gap));
@@ -640,3 +640,14 @@
 .hero .bar :is([role='menu'], [role='listbox']) * { color: var(--navy); }
 .hero .bar :is([role='menuitem'], [role='option']) { color: var(--navy); }
 .hero .bar :is([role='menuitem'], [role='option']):is(:hover, [aria-current='page'], [aria-selected='true']) { background: rgba(14, 21, 46, 0.06); }
+
+/* Desktop: the main CTA sits on the headline's row, the secondary one on the paragraph's row. */
+@media (min-width: 1024px) {
+  .copy > .ctaWrap, .copy > div > .ctaWrap { display: grid; grid-template-rows: subgrid; grid-row: 1 / span 2; row-gap: 0; align-self: stretch; }
+  .ctaWrap > .cta { grid-row: 1; align-self: center; }
+  .ctaWrap > .ctaSecondary { grid-row: 2; align-self: center; margin-top: clamp(10px, 0.9vw, 18px); }
+}
+
+/* Logo a touch lower than the nav line. */
+.logo { position: relative; top: 6px; }
+@media (min-width: 1024px) { .logo { top: clamp(8px, 0.7vw, 14px); } }
