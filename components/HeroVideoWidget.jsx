@@ -16,11 +16,11 @@ const LABELS = {
 }
 
 const LOOP_SECONDS = 8
-// Hover-capable desktop pointers get the hover preview; touch keeps the muted loop in the card.
+// Hover-capable desktop pointers get the hover preview; tablets keep the muted loop in the card.
 const canHoverPlay = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 // Vertical (9:16) story widget in the bottom-right corner of the hero.
-export default function HeroVideoWidget({ language = 'cs', compact = false, defer = false }) {
+export default function HeroVideoWidget({ language = 'cs', defer = false }) {
   const [videoEnabled, setVideoEnabled] = useState(!defer)
   const videoEnabledRef = useRef(!defer)
   const t = LABELS[language] || LABELS.cs
@@ -136,7 +136,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false, defe
       return
     }
     if (reset || v.currentTime >= LOOP_SECONDS) v.currentTime = 0
-    if (compact && window.matchMedia('(max-width: 639px)').matches) {
+    if (window.matchMedia('(max-width: 639px)').matches) {
       v.pause()
       return
     }
@@ -318,7 +318,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false, defe
       if (!fullRef.current) startFullPreview()
       return
     }
-    // Desktop starts together with the slide-up; phones and tablets show the card at once, so they start at once.
+    // Desktop starts together with the slide-up; tablets show the card at once, so they start at once. Phones play only in the opened player.
     if (revealed || wasRevealedRef.current || !window.matchMedia('(min-width: 1024px)').matches) {
       // Later reveal on mobile must not interrupt a video the visitor has unmuted.
       if (!fullRef.current) startRestingLoop(false)
@@ -460,13 +460,12 @@ export default function HeroVideoWidget({ language = 'cs', compact = false, defe
     }
   }
   useEffect(() => {
-    if (!compact) return undefined
     const hero = rootRef.current?.closest('[data-testid="hero-section"]')
     if (!hero) return undefined
     const open = (e) => compactOpen.current?.(e.detail.trigger)
     hero.addEventListener('hero-video-open-compact', open)
     return () => hero.removeEventListener('hero-video-open-compact', open)
-  }, [compact])
+  }, [])
 
   // Grow from the resting or hovered card into the centre of the viewport, and shrink back into the card.
   const previousExpanded = useRef(false)

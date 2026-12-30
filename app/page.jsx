@@ -40,14 +40,7 @@ const HERO_PRELOAD_LAYERS = [0, 2].map((n) => ({
   srcSet: [1280, 1920, 2560].map((w) => `/hero-parallax/layer-${n}-${w}.avif ${w}w`).join(', '),
 }))
 
-export default async function HomePage({ searchParams } = {}) {
-  const params = searchParams ? await searchParams : null
-  // Comparison variant for preview deployments and local testing only.
-  const previewAllowed = process.env.VERCEL_ENV
-    ? process.env.VERCEL_ENV === 'preview' || process.env.VERCEL_ENV === 'development'
-    : true
-  const noVideoPreview = previewAllowed && params?.varianta === 'bez-videa'
-
+export default async function HomePage() {
   const properties = await fetchPropertiesSafely()
 
   return (
@@ -66,7 +59,7 @@ export default async function HomePage({ searchParams } = {}) {
       ))}
       <JsonLd data={buildWebsiteWithSearchJsonLd()} />
       <HeroLoader />
-      <HomePageClient sliderProperties={preparePropertySliderPreview(properties)} noVideoPreview={noVideoPreview} />
+      <HomePageClient sliderProperties={preparePropertySliderPreview(properties)} />
     </>
   )
 }

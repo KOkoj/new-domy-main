@@ -9,6 +9,6 @@ export const metadata = {
 
 export const revalidate = 3600
 
-export default function HeroReviewPage({ searchParams } = {}) {
-  return <HomePage searchParams={searchParams} />
+export default function HeroReviewPage() {
+  return <HomePage />
 }

@@ -206,11 +206,6 @@
 .widget .cta { border-radius: 99px; }
 .widget .openArea { border-radius: var(--r); }
 
-/* On the smallest phones the label would be too small to read; the play button speaks for itself. */
-@media (max-width: 359px) {
-  .label { display: none; }
-}
-
 @media (min-width: 768px) {
   .widget { --label-max: clamp(15px, 1.1vw, 19px); --label-fill: 0.77; }
   .openArea { padding-bottom: calc(var(--ring-gap) + 16px); }
@@ -915,10 +910,6 @@
 }
 .cardPlay svg { width: 15px; height: 15px; }
 .cardSound svg { width: calc(var(--control) / 2); height: calc(var(--control) / 2); }
-
-@media (max-width: 359px) {
-  .cardControls { --control: 22px; right: calc(var(--ring-gap) + 3px); left: calc(var(--ring-gap) + 3px); gap: 2px; }
-}
 @media (min-width: 768px) {
   .cardControls { --control: 34px; top: calc(var(--ring-gap) + 10px); right: calc(var(--ring-gap) + 10px); left: calc(var(--ring-gap) + 10px); gap: 6px; }
 }
@@ -1131,39 +1122,5 @@
   .hoverZone > .widget.mini:not(.expanded)[data-revealed='true'] {
     animation: none;
     transition: none;
-  }
-}
-
-/* Portrait phones: compact closed video beside the subtitle. */
-@media (max-width: 639px) and (min-height: 481px) {
-  .hoverZone > .widget:not(.expanded):not(.mini),
-  .cardSlot {
-    height: var(--mobile-video-h, calc(var(--widget-w) * 16 / 9));
-  }
-}
-
-@media (max-width: 639px) and (min-height: 481px) {
-  .hoverZone > .widget:not(.expanded):not(.mini) {
-    --inset: var(--pad, 22px);
-    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 30px);
-  }
-  .cardSlot {
-    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 30px);
-  }
-}
-
-@media (max-width: 639px) and (min-height: 481px) {
-  .hoverZone > .widget:not(.expanded):not(.mini) .video {
-    object-position: 50% 75%;
-  }
-}
-
-@media (max-width: 639px) and (min-height: 481px) {
-  .hoverZone > .widget:not(.expanded):not(.mini) .clip::after {
-    content: '';
-    position: absolute;
-    inset: 45% 0 0;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(14, 21, 46, 0), rgba(14, 21, 46, 0.62));
   }
 }
