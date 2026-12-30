@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from 'react'
 import styles from './HeroParallaxPhoto.module.css'
-import { getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
+import { getHeroIntro, onHeroIntro, HERO_TIMELINE } from '@/lib/heroIntro'
 
 const ease = (t) => {
   // Same quick start and gentle landing as the mobile headline.
@@ -47,13 +47,18 @@ export default function useDesktopHeroTitleIntro(rootRef) {
 
     const start = () => {
       if (finished || stage) return
+      const controller = card.closest('[data-testid="homepage-container"]') ? window.__heroIntroController : null
+      if (controller && !controller.exited) return
       const intro = getHeroIntro()
       if (!desktop.matches || intro.status === 'skipped') {
         finished = true
         return
       }
       if (intro.status !== 'started') return
-      if (performance.now() - intro.at >= 2000) {
+      const controlled = !!card.closest('[data-testid="homepage-container"]')
+      const headlineDelay = controlled ? HERO_TIMELINE.headline : 0
+      const headlineDuration = controlled ? HERO_TIMELINE.headlineDuration : 2000
+      if (performance.now() - intro.at >= headlineDelay + headlineDuration) {
         finished = true
         return
       }
@@ -141,7 +146,7 @@ export default function useDesktopHeroTitleIntro(rootRef) {
 
       const draw = () => {
         if (!stage) return
-        const t = Math.min(1, Math.max(0, (performance.now() - intro.at) / 2000))
+        const t = Math.min(1, Math.max(0, (performance.now() - intro.at - headlineDelay) / headlineDuration))
         const progress = ease(t)
         const base = card.getBoundingClientRect()
         // The original headline stays in normal flow; only its visibility changes.

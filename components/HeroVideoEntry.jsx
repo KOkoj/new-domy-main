@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play } from 'lucide-react'
 import { HERO_SERIES, HERO_SERIES_NEWEST } from './heroVideoSeries'
-import { getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
+import { getHeroIntro, onHeroIntro, HERO_TIMELINE } from '@/lib/heroIntro'
 import styles from '../app/HomeHero.module.css'
 
 const TEXT = {
@@ -45,33 +45,32 @@ export default function HeroVideoEntry({ language = 'cs' }) {
   }, [language])
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     let timer = 0
-    let finished = false
     const show = () => {
-      finished = true
       window.clearTimeout(timer)
       setShown(true)
     }
     const sync = () => {
-      if (finished) return
       const intro = getHeroIntro()
-      if (reduce.matches || intro.status === 'skipped') {
-        show()
-      } else if (intro.status === 'started') {
+      if (intro.status === 'skipped') show()
+      else if (intro.status === 'started') {
         window.clearTimeout(timer)
-        timer = window.setTimeout(show, Math.max(0, 2100 - (performance.now() - intro.at)))
+        timer = window.setTimeout(show, Math.max(0, HERO_TIMELINE.video - (performance.now() - intro.at)))
       }
     }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onPreference = () => {
+      if (reduce.matches && getHeroIntro().status !== 'pending') show()
+    }
     const off = onHeroIntro(sync)
-    const fallback = window.setTimeout(show, 6000)
-    reduce.addEventListener('change', sync)
+    const fallback = window.setTimeout(show, HERO_TIMELINE.loaderMax + HERO_TIMELINE.loaderExit + HERO_TIMELINE.video + 5000)
+    reduce.addEventListener('change', onPreference)
     sync()
     return () => {
       off()
       window.clearTimeout(timer)
       window.clearTimeout(fallback)
-      reduce.removeEventListener('change', sync)
+      reduce.removeEventListener('change', onPreference)
     }
   }, [])
 

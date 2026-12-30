@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
 import styles from './HeroVideoWidget.module.css'
-import { getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
+import { getHeroIntro, onHeroIntro, HERO_TIMELINE } from '@/lib/heroIntro'
 import useHeroVideoScrollLock from './useHeroVideoScrollLock'
 import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoSeries'
 
@@ -43,16 +43,10 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   if (revealed) wasRevealedRef.current = true
   const sequenceRef = useRef({ enabled: false, played: 0, previous: 0, complete: false, engaged: false, clearSince: 0, deferred: false })
   useLayoutEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setRevealed(true)
-      return undefined
-    }
-    if (!window.matchMedia('(min-width: 1024px)').matches) {
-      const id = window.setTimeout(() => setRevealed(true), 1500)
-      return () => window.clearTimeout(id)
-    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const desktop = window.matchMedia('(min-width: 1024px)').matches
+    sequenceRef.current.enabled = desktop && !reduce
 
-    sequenceRef.current.enabled = true
     let id = 0
     let scheduled = false
     let finished = false
@@ -71,16 +65,15 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
       const intro = getHeroIntro()
       if (intro.status === 'started') {
         const elapsed = performance.now() - intro.at
-        // Returning to the hero later does not replay the intro; show the card after a short pause instead.
-        schedule(elapsed < 1200 ? 1200 - elapsed : 1500)
+        schedule(Math.max(0, HERO_TIMELINE.video - elapsed))
       } else if (intro.status === 'skipped') {
-        schedule(1500)
+        schedule(0)
       }
     }
     const fallback = window.setTimeout(() => {
       window.clearTimeout(id)
       reveal()
-    }, 7000)
+    }, HERO_TIMELINE.loaderMax + HERO_TIMELINE.loaderExit + HERO_TIMELINE.video + 5000)
     const off = onHeroIntro(sync)
     sync()
     return () => {

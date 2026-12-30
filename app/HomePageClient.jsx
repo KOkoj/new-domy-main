@@ -127,6 +127,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
     })
 
     window.lenis = lenis
+    if (window.__heroIntroController?.locked) lenis.stop()
 
     return () => {
       lenis.destroy()
@@ -755,7 +756,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-hidden" data-testid="homepage-container">
+    <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-hidden" data-testid="homepage-container" data-hero-sequence="loading" suppressHydrationWarning>
       {/* Navigation — the bar appears once the hero has scrolled away */}
       <Navigation appearAfterHero />
 
