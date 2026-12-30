@@ -386,9 +386,7 @@ export default function HeroParallaxPhoto() {
 
       let startedAt = performance.now()
       let positions = null
-      let maskVersion = 0
       update = (layout = false) => {
-        if (layout) maskVersion++
         if (!stage) return
         if (layout) {
           positions = shapes.map(({ img }) => getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100))
@@ -469,60 +467,7 @@ export default function HeroParallaxPhoto() {
       const requestUpdate = () => {
         if (!frameId && stage) frameId = window.requestAnimationFrame(tick)
       }
-      // After the intro, derive the scrolling mask from cached geometry instead of reading layout.
-      let maskCache = null
-      const scrollUpdate = () => {
-        if (!stage) return
-        const motion = root.__scrollParallax
-        if (!motion || root.dataset.intro !== 'done' || (animation && animation.playState === 'running')) {
-          maskCache = null
-          requestUpdate()
-          return
-        }
-        if (!maskCache || maskCache.positions !== positions || maskCache.version !== maskVersion) {
-          update(false)
-          const base = heroCard.getBoundingClientRect()
-          const box = root.getBoundingClientRect()
-          const ox = box.left - base.left + motion.zoomX * box.width
-          const oy = box.top - base.top + motion.zoomY * box.height
-          maskCache = {
-            positions,
-            version: maskVersion,
-            ox,
-            oy,
-            rest: shapes.map(({ shape }) => {
-              const x = parseFloat(shape.getAttribute('x'))
-              const y = parseFloat(shape.getAttribute('y'))
-              const width = parseFloat(shape.getAttribute('width'))
-              const height = parseFloat(shape.getAttribute('height'))
-              return {
-                x: ox + (x - ox) / motion.s,
-                y: oy + (y - oy - motion.y) / motion.s,
-                width: width / motion.s,
-                height: height / motion.s,
-              }
-            }),
-          }
-          return
-        }
-        const { ox, oy, rest } = maskCache
-        shapes.forEach(({ shape }, index) => {
-          const r = rest[index]
-          const values = {
-            x: ox + (r.x - ox) * motion.s,
-            y: oy + motion.y + (r.y - oy) * motion.s,
-            width: r.width * motion.s,
-            height: r.height * motion.s,
-          }
-          for (const key in values) {
-            const value = values[key].toFixed(2)
-            if (Number.isFinite(values[key]) && shape.getAttribute(key) !== value) shape.setAttribute(key, value)
-          }
-        })
-      }
-
       stage.__requestUpdate = requestUpdate
-      stage.__scrollUpdate = scrollUpdate
       requestUpdate()
     }
 
@@ -530,8 +475,6 @@ export default function HeroParallaxPhoto() {
       // Lenis updates both the background and its matching headline mask in the same frame.
       const current = window.lenis
       if (current && root.dataset.parallaxDriven === 'true') return
-      // The mobile parallax frame also updates the headline mask.
-      if (root.__scrollParallax && root.dataset.parallaxDriven === 'true') return
       if (stage?.__requestUpdate) stage.__requestUpdate()
     }
     let resizeFrame = 0
@@ -619,12 +562,6 @@ export default function HeroParallaxPhoto() {
     let scrollFrame = 0
     let releaseTimer = 0
     let promoted = false
-    const liteQuery = window.matchMedia('(max-width: 899.98px), (pointer: coarse)')
-    let lite = liteQuery.matches
-    let cachedScroll = window.scrollY
-    let maskStage = null
-    let zoomX = 0.5
-    let zoomY = 0.2
 
     const release = () => {
       releaseTimer = 0
@@ -632,7 +569,6 @@ export default function HeroParallaxPhoto() {
       for (const el of [...layers, ...followers]) el.style.removeProperty('will-change')
     }
     let inView = true
-    root.dataset.heroVisible = 'true'
     const promote = () => {
       if (!promoted && inView) {
         promoted = true
@@ -642,9 +578,6 @@ export default function HeroParallaxPhoto() {
     // Prepare scrolling layers after the intro and release them when the hero leaves the viewport.
     const visibility = new IntersectionObserver((entries) => {
       inView = entries[entries.length - 1].isIntersecting
-      if (liteQuery.matches) {
-        root.dataset.heroVisible = inView && !document.hidden ? 'true' : 'false'
-      }
       if (!inView) release()
       else {
         const home = root.closest('[data-testid="homepage-container"]')
@@ -663,48 +596,20 @@ export default function HeroParallaxPhoto() {
       }
       last = p
       // At the top the transform is cleared, so the rest state is exactly the original composite.
-      const scale = (1 + p * (lite ? cover * 0.5 : cover)).toFixed(5)
+      const scale = (1 + p * cover).toFixed(5)
       const dpr = window.devicePixelRatio || 1
       const at = (n) => {
         if (p === 0) return ''
         const y = Math.round(p * shift[n] * height * dpr) / dpr
         return 'translate3d(0, ' + y + 'px, 0) scale(' + scale + ')'
       }
-      if (lite) {
-        // Two independent movements on mobile: background (0, 1) and foreground (2, 3).
-        const back = at(0)
-        const front = at(3)
-        layers[0].style.transform = back
-        layers[1].style.transform = back
-        layers[2].style.transform = front
-        layers[3].style.transform = front
-        for (const el of followers) el.style.transform = front
-        const y = p === 0 ? 0 : Math.round(p * shift[3] * height * dpr) / dpr
-        root.__scrollParallax = { y, s: p === 0 ? 1 : Number(scale), zoomX, zoomY }
-      } else {
-        for (let n = 0; n < 4; n++) layers[n].style.transform = at(n)
-        const house = at(2)
-        for (const el of followers) el.style.transform = house
-      }
+      for (let n = 0; n < 4; n++) layers[n].style.transform = at(n)
+      const house = at(2)
+      for (const el of followers) el.style.transform = house
       if (moving) {
-        if (lite) {
-          if (!maskStage || !maskStage.isConnected) maskStage = card.querySelector('[data-testid="hero-title-intro"]')
-          return maskStage?.__scrollUpdate || maskStage?.__requestUpdate
-        }
         const mask = card.querySelector('[data-testid="hero-title-intro"]')
         mask?.__requestUpdate?.()
       }
-    }
-
-    const schedule = (scroll) => {
-      cachedScroll = scroll
-      if (scrollFrame) return
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = 0
-        if (lite && document.hidden) return
-        const updateMask = write(cachedScroll, true)
-        if (typeof updateMask === 'function') updateMask()
-      })
     }
 
     const attachLenis = () => {
@@ -713,29 +618,23 @@ export default function HeroParallaxPhoto() {
       offLenis?.()
       offLenis = null
       lenis = current || null
-      if (lenis?.on) offLenis = lenis.on('scroll', (instance) => {
-        if (lite) schedule(instance.animatedScroll)
-        else write(instance.animatedScroll, true)
-      })
+      if (lenis?.on) offLenis = lenis.on('scroll', (instance) => write(instance.animatedScroll, true))
     }
 
     const onNativeScroll = () => {
       attachLenis()
-      if (!lenis) schedule(window.scrollY)
+      if (!lenis && !scrollFrame) {
+        scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = 0
+          write(lenis ? lenis.animatedScroll : window.scrollY, true)
+        })
+      }
     }
 
     const measure = () => {
       const style = getComputedStyle(frame)
       shift = [0, 1, 2, 3].map((n) => (parseFloat(style.getPropertyValue('--par-' + n)) || 0) / 100)
       cover = parseFloat(style.getPropertyValue('--cover-scroll')) || 0
-      lite = liteQuery.matches
-      if (lite) {
-        shift = shift.map((value) => value * 0.5)
-        zoomX = (parseFloat(style.getPropertyValue('--zoom-x')) || 0) / 100
-        zoomY = (parseFloat(style.getPropertyValue('--zoom-y')) || 0) / 100
-      } else {
-        delete root.__scrollParallax
-      }
       const rect = card.getBoundingClientRect()
       top = (card.closest('[data-hero-track]')?.getBoundingClientRect().top ?? rect.top) + window.scrollY
       height = Math.max(1, rect.height)
@@ -750,30 +649,11 @@ export default function HeroParallaxPhoto() {
     measure()
     // HomePageClient creates Lenis after this effect has run, so look again on the next frame.
     const raf = requestAnimationFrame(attachLenis)
-    const onDocumentVisibility = () => {
-      if (!lite) return
-      root.dataset.heroVisible = inView && !document.hidden ? 'true' : 'false'
-    }
-    document.addEventListener('visibilitychange', onDocumentVisibility)
-    liteQuery.addEventListener('change', measure)
-    let observedSize = ''
-    const observer = new ResizeObserver((entries) => {
-      if (lite) {
-        const box = entries[entries.length - 1].contentRect
-        const size = box.width + 'x' + box.height
-        if (size === observedSize) return
-        observedSize = size
-      }
-      measure()
-    })
+    const observer = new ResizeObserver(measure)
     observer.observe(card)
     window.addEventListener('scroll', onNativeScroll, { passive: true })
     window.addEventListener('resize', measure)
     return () => {
-      document.removeEventListener('visibilitychange', onDocumentVisibility)
-      liteQuery.removeEventListener('change', measure)
-      delete root.__scrollParallax
-      delete root.dataset.heroVisible
       delete root.dataset.parallaxDriven
       visibility.disconnect()
       window.removeEventListener('hero-intro-complete', onIntroComplete)

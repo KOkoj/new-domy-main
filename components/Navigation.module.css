@@ -117,12 +117,3 @@
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav * { transition: none; }
 }
-
-/* Blur over a moving page is expensive on phones and touch devices. */
-@media (max-width: 899.98px), (pointer: coarse) {
-  .nav {
-    background: #0e152e;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
