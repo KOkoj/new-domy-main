@@ -8,7 +8,7 @@ import Lenis from 'lenis'
 import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle, ArrowRight, User, Menu, X } from 'lucide-react'
 import HeroVideoWidget from '@/components/HeroVideoWidget'
 import HeroVideoEntry from '@/components/HeroVideoEntry'
-import HeroContact, { HeroWhatsApp } from '@/components/HeroContact'
+import HeroContact, { HeroWhatsApp, HeroMobileContact } from '@/components/HeroContact'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
 import ProcessEngraving from '@/components/process/ProcessEngraving'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
@@ -128,6 +128,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
     })
 
     window.lenis = lenis
+    if (window.__heroIntroController?.locked) lenis.stop()
 
     return () => {
       lenis.destroy()
@@ -756,7 +757,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-hidden" data-testid="homepage-container">
+    <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-hidden" data-testid="homepage-container" data-hero-sequence="loading" suppressHydrationWarning>
       {/* Navigation — the bar appears once the hero has scrolled away */}
       <Navigation appearAfterHero />
 
@@ -784,16 +785,20 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               />
 
               <div className={heroStyles.actions}>
-                <LanguageMenu
-                  language={language}
-                  onChange={handleLanguageChange}
-                  testIdPrefix="hero-language-"
-                  className={heroStyles.quiet}
-                />
+                <div className={heroStyles.desktopHeaderControl}>
+                  <LanguageMenu
+                    language={language}
+                    onChange={handleLanguageChange}
+                    testIdPrefix="hero-language-"
+                    className={heroStyles.quiet}
+                  />
+                </div>
 
-                <HeroContact language={language} showWhatsapp={false} />
-
-                <HeroWhatsApp language={language} />
+                <div className={heroStyles.desktopHeaderControl}>
+                  <HeroContact language={language} showWhatsapp={false} />
+                  <HeroWhatsApp language={language} />
+                </div>
+                <HeroMobileContact language={language} />
 
                 <Link href="/contact" className={heroStyles.consult} data-testid="hero-consultation-link">
                   {heroCopy.consult}
@@ -839,6 +844,24 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
 
             {isHeroMenuOpen && (
               <nav id="hero-mobile-menu" className={heroStyles.menu} data-lenis-prevent data-testid="hero-mobile-menu">
+                <div className={heroStyles.menuLanguage} role="group" aria-label={language === 'it' ? 'Lingua' : language === 'en' ? 'Language' : 'Jazyk'} data-testid="hero-menu-language">
+                  <span className={heroStyles.menuLanguageLabel}>{language === 'it' ? 'Lingua' : language === 'en' ? 'Language' : 'Jazyk'}</span>
+                  <div className={heroStyles.menuLanguageOptions}>
+                    {[{ id: 'cs', label: 'Čeština' }, { id: 'en', label: 'English' }, { id: 'it', label: 'Italiano' }].map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        lang={option.id}
+                        aria-pressed={language === option.id}
+                        onClick={() => handleLanguageChange(option.id)}
+                        className={heroStyles.menuLanguageOption}
+                        data-testid={'hero-menu-language-' + option.id}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 {heroMenuLinks.map(({ href, label }) => (
                   <Link
                     key={href}
@@ -866,10 +889,10 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
             )}
           </header>
 
+          {noVideoPreview && <HeroVideoEntry language={language} />}
           <div className={heroStyles.copy} data-testid="hero-copy">
             <div>
               <HeroTitle language={language} />
-              {noVideoPreview && <HeroVideoEntry language={language} />}
               <HeroCta language={language} />
             </div>
           </div>

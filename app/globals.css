@@ -1115,3 +1115,36 @@ body[data-contact-bar='true'] .dvi-consent {
   .dvi-consent__btn { width: 100%; }
 }
 @media print { .dvi-consent { display: none; } }
+
+/* Homepage intro: hidden in SSR and before hydration, then released by the central timeline. */
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-headline]) [data-testid="hero-section"] :is([data-testid="hero-title"], [data-testid="hero-title-intro"], [data-testid="hero-title-desktop-intro"]),
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-subtitle]) [data-testid="hero-section"] [data-testid="hero-support"],
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-buttons]) [data-testid="hero-section"] div:has(> [data-testid="hero-cta"]),
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-nav]) [data-testid="hero-section"] > div > header,
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-video]) [data-testid="hero-section"] :is([data-testid="hero-video-hover-zone"], [data-testid="hero-video-entry"]),
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-rest]) > :not([data-testid="hero-section"]),
+body:has([data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-rest])) .dvi-consent {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+[data-testid="homepage-container"][data-hero-sequence] [data-testid="hero-section"] :is([data-testid="hero-title"], [data-testid="hero-support"]),
+[data-testid="homepage-container"][data-hero-sequence] [data-testid="hero-section"] div:has(> [data-testid="hero-cta"]) {
+  animation: none !important;
+}
+html[data-hero-intro-lock],
+html[data-hero-intro-lock] body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+html[data-hero-intro-lock] body {
+  padding-right: var(--hero-intro-scrollbar, 0px);
+}
+html:has([data-testid="hero-loader-fallback"]) {
+  overflow: hidden;
+}
+@media (max-width: 639px), (pointer: coarse) {
+  html[data-hero-intro-lock],
+  html[data-hero-intro-lock] body {
+    touch-action: none !important;
+  }
+}

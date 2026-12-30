@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Phone } from 'lucide-react'
 import { LABELS } from '@/components/ConciergeContact'
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, buildWhatsappUrl } from '@/lib/contactDetails'
@@ -175,6 +175,100 @@ export function HeroWhatsApp({ language = 'cs' }) {
       >
         <WhatsAppIcon />
       </a>
+    </div>
+  )
+}
+
+export function HeroMobileContact({ language = 'cs' }) {
+  const labels = LABELS[language] || LABELS.cs
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  const button = useRef(null)
+  const copy = {
+    cs: { button: 'Kontaktovat telefonem nebo přes WhatsApp', call: 'Zavolat' },
+    it: { button: 'Contatta per telefono o su WhatsApp', call: 'Chiama' },
+    en: { button: 'Contact by phone or WhatsApp', call: 'Call' },
+  }[language] || { button: 'Kontaktovat telefonem nebo přes WhatsApp', call: 'Zavolat' }
+
+  useEffect(() => {
+    if (!open) return undefined
+    const outside = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
+    }
+    const key = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        button.current?.focus({ preventScroll: true })
+      }
+    }
+    const media = window.matchMedia('(max-width: 767px)')
+    const resize = () => { if (!media.matches) setOpen(false) }
+    const other = (e) => { if (e.detail !== 'hero-mobile-contact') setOpen(false) }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', key)
+    media.addEventListener('change', resize)
+    window.addEventListener('hero-mobile-menu-open', other)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', key)
+      media.removeEventListener('change', resize)
+      window.removeEventListener('hero-mobile-menu-open', other)
+    }
+  }, [open])
+
+  const onMenuKey = (e) => {
+    if (!open) return
+    const items = [...ref.current.querySelectorAll('[role="menuitem"]')]
+    if (!items.length) return
+    const index = items.indexOf(document.activeElement)
+    let next = null
+    if (e.key === 'ArrowDown') next = (index + 1) % items.length
+    else if (e.key === 'ArrowUp') next = index <= 0 ? items.length - 1 : index - 1
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = items.length - 1
+    if (next !== null) {
+      e.preventDefault()
+      items[next]?.focus({ preventScroll: true })
+    }
+  }
+
+  return (
+    <div
+      ref={ref}
+      className={styles.mobileContact}
+      data-track-location="hero_contact"
+      onKeyDown={onMenuKey}
+      onBlur={(e) => {
+        if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
+      <div className={styles.contact} style={{ margin: 0 }}>
+        <button
+          ref={button}
+          type="button"
+          className={styles.icon + ' ' + styles.phoneIcon + ' ' + styles.mobileContactButton}
+          aria-label={copy.button}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? 'hero-mobile-contact-menu' : undefined}
+          onClick={() => setOpen((value) => !value)}
+          data-testid="hero-mobile-contact-button"
+        >
+          <Phone aria-hidden="true" strokeWidth={1.6} />
+        </button>
+      </div>
+      {open && (
+        <div id="hero-mobile-contact-menu" className={styles.mobileContactMenu} role="menu" aria-label={copy.button} data-testid="hero-mobile-contact-menu">
+          <a href={'tel:' + CONTACT_PHONE_E164} role="menuitem" className={styles.mobileContactItem} onClick={() => setOpen(false)} data-testid="hero-mobile-call">
+            <Phone aria-hidden="true" strokeWidth={1.6} />
+            <span>{copy.call}</span>
+          </a>
+          <a href={buildWhatsappUrl(labels.whatsappText)} target="_blank" rel="noopener noreferrer" role="menuitem" className={styles.mobileContactItem + ' ' + styles.mobileWhatsapp} onClick={() => setOpen(false)} data-testid="hero-mobile-whatsapp">
+            <WhatsAppIcon />
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      )}
     </div>
   )
 }

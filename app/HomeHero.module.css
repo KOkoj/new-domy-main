@@ -1031,7 +1031,7 @@
 }
 @media (max-width: 639px) and (min-height: 481px) {
   .hero[data-hero-variant='bez-videa'] .copy > div {
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto auto auto;
   }
 }
 
@@ -1063,24 +1063,25 @@
 .videoEntry { display: none; }
 
 @media (max-width: 639px) {
-  .hero[data-hero-variant='bez-videa'] .copy .videoEntry {
+  .hero[data-hero-variant='bez-videa'] .videoEntry {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    justify-self: start;
-    align-self: start;
+    align-self: flex-start;
+    z-index: 24;
     gap: 10px;
     width: fit-content;
     max-width: 100%;
-    min-height: 52px;
-    margin: 0 0 30px;
-    padding: 3px 12px 3px 3px;
-    border: 1px solid rgba(248, 192, 138, 0.28);
-    border-radius: 999px;
-    background: rgba(14, 21, 46, 0.62);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    color: rgba(255, 255, 255, 0.92);
+    min-height: 44px;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: #fff;
     font-family: var(--font-manrope), sans-serif;
     font-size: 14px;
     font-weight: 500;
@@ -1088,41 +1089,201 @@
     letter-spacing: 0;
     text-align: left;
     text-transform: none;
+    text-shadow: 0 1px 10px rgba(14, 21, 46, 0.8), 0 1px 3px rgba(14, 21, 46, 0.6);
     cursor: pointer;
+    transition: opacity 500ms ease;
+  }
+  .hero[data-hero-variant='bez-videa'] .videoEntry[data-shown='false'] {
+    opacity: 0;
+    pointer-events: none;
+    animation: heroVideoEntryFallback 1ms linear 8000ms forwards;
+  }
+  .hero[data-hero-variant='bez-videa'] .videoEntryImage {
+    position: relative;
+    display: block;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
   }
   .hero[data-hero-variant='bez-videa'] .videoEntryThumb {
     display: block;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
     object-position: 100% 78%;
+    box-shadow: 0 2px 10px rgba(14, 21, 46, 0.3);
   }
-  .hero[data-hero-variant='bez-videa'] .videoEntryText {
-    min-width: 0;
-  }
+  .hero[data-hero-variant='bez-videa'] .videoEntryText { min-width: 0; }
   .hero[data-hero-variant='bez-videa'] .videoEntryPlay {
+    position: absolute;
+    right: -3px;
+    bottom: -2px;
     display: grid;
-    flex: 0 0 26px;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    background: rgba(248, 192, 138, 0.14);
-    color: var(--peach);
+    background: rgba(14, 21, 46, 0.65);
+    color: #fff;
   }
+  .hero[data-hero-variant='bez-videa'] .videoEntryPlay svg { margin-left: 1px; }
   .hero[data-hero-variant='bez-videa'] .videoEntry:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
+    border-radius: 4px;
   }
-  .hero[data-hero-variant='bez-videa'] .videoEntry:active {
-    background: rgba(23, 32, 63, 0.86);
+  .hero[data-hero-variant='bez-videa'] .videoEntry:active .videoEntryText {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
+@keyframes heroVideoEntryFallback {
+  to { opacity: 1; pointer-events: auto; }
+}
+
 @media (max-width: 639px) and (min-height: 481px) {
-  .hero[data-hero-variant='bez-videa'] .copy .videoEntry { grid-row: 3; }
-  .hero[data-hero-variant='bez-videa'] .copy .ctaWrap { grid-row: 4; }
+  .hero[data-hero-variant='bez-videa'] .videoEntry {
+    position: absolute;
+    left: var(--pad);
+    top: calc(var(--entry-title-top, calc(23svh - 76px)) - 60px);
+    max-width: calc(100vw - 2 * var(--pad));
+    height: 44px;
+    margin: 0;
+  }
   .hero[data-hero-variant='bez-videa'] .copy .titleSupport { margin-bottom: 30px; }
+}
+@media (max-width: 639px) and (min-height: 481px) and (max-height: 640px) {
+  .hero[data-hero-variant='bez-videa'] .videoEntry {
+    top: calc(var(--entry-title-top, calc(22svh - 65px)) - 60px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-hero-variant='bez-videa'] .videoEntry { transition: none; }
+}
+
+/* Short landscape phones: sit directly above the headline in its normal flow. */
+@media (max-width: 639px) and (max-height: 480px) {
+  .hero[data-hero-variant='bez-videa'] .videoEntry {
+    position: absolute;
+    left: var(--pad);
+  }
+}
+
+/* Desktop: the headline rises from behind the foreground only during the intro.
+   The original headline keeps its normal layout and returns unchanged at rest. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .hero:has([data-testid='hero-parallax'][data-intro='pending']) .title {
+    animation: heroDesktopTitleWait 6000ms linear both;
+  }
+  .hero .title[data-desktop-intro='running'] {
+    animation: none;
+    visibility: hidden;
+  }
+  .hero .title[data-desktop-intro='done'] {
+    animation: none;
+  }
+}
+@keyframes heroDesktopTitleWait {
+  0%, 99.9% { visibility: hidden; }
+  100% { visibility: visible; }
+}
+
+/* Mobile hero navigation: language selection lives in the menu and calls share one contact dropdown. */
+.desktopHeaderControl { display: contents; }
+.menuLanguage { display: none; }
+@media (max-width: 767px) {
+  .desktopHeaderControl { display: none; }
+  .header:has([data-testid='hero-mobile-contact-menu']) { z-index: 100; }
+  .menuLanguage {
+    display: block;
+    flex-shrink: 0;
+    margin-bottom: 6px;
+    padding: 8px 14px 14px;
+    border-bottom: 1px solid rgba(248, 192, 138, 0.14);
+    color: #fff;
+    font-family: var(--font-manrope), sans-serif;
+  }
+  .menuLanguageLabel { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 500; }
+  .menuLanguageOptions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hero .menuLanguageOption {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+  .hero .menuLanguageOption[aria-pressed='true'] {
+    background: var(--peach);
+    border-color: var(--peach);
+    color: var(--navy);
+  }
+  .hero .menuLanguageOption:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
+/* Mobile homepage navigation: evenly spaced, matching circular controls. */
+@media (max-width: 767px) {
+  .hero[data-testid='hero-section'] .header {
+    gap: 16px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero[data-testid='hero-section'] .header .bar {
+    margin-right: 0;
+  }
+  .hero[data-testid='hero-section'] .header .actions {
+    gap: 12px;
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton),
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button'] {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton)::before,
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: rgba(14, 21, 46, 0.16);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.7);
+    pointer-events: none;
+    transition: background-color 250ms ease-in-out;
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton) svg,
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button'] svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.6;
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton)[aria-expanded='true']::before,
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button'][aria-expanded='true']::before {
+    background: rgba(255, 255, 255, 0.16);
+  }
 }

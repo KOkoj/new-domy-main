@@ -2,7 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './HeroParallaxPhoto.module.css'
-import { announceHeroIntro, getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
+import { announceHeroIntro, getHeroIntro, onHeroIntro, resetHeroIntro, HERO_TIMELINE } from '@/lib/heroIntro'
+import useDesktopHeroTitleIntro from './useDesktopHeroTitleIntro'
 
 // The hero photo split into four depth layers, far to near. As the hero scrolls out, the far layers
 // lag and the near ones lead. The shift amounts per breakpoint live in app/HomeHero.module.css.
@@ -75,6 +76,7 @@ function imageReady(img, cleanups) {
 export default function HeroParallaxPhoto() {
   const rootRef = useRef(null)
   const reduced = useReducedMotion()
+  useDesktopHeroTitleIntro(rootRef)
 
   // Entrance: data-intro goes pending -> running -> done. While pending the layers are hidden
   // (CSS shows them anyway after a few seconds, so a failed script never leaves the hero blank).
@@ -95,8 +97,16 @@ export default function HeroParallaxPhoto() {
     }
 
     // React Strict Mode reattaches the same element; a different mount must not replay the intro.
+    const controller = root.closest('[data-testid="homepage-container"]') ? window.__heroIntroController : null
+    if (controller && introSession.controller !== controller) {
+      resetHeroIntro()
+      introSession.claimed = false
+      introSession.done = false
+      introSession.controller = controller
+      root.dataset.intro = 'pending'
+    }
     const resuming = introSession.claimed && !introSession.done && introSession.owner === root
-    if (query.matches || (introSession.claimed && !resuming)) {
+    if ((query.matches && !controller) || (introSession.claimed && !resuming)) {
       finish()
       return undefined
     }
@@ -121,19 +131,27 @@ export default function HeroParallaxPhoto() {
         finish()
         return
       }
+      // The loader has already decoded and painted the initial scene.
+      if (controller) {
+        root.dataset.intro = 'running'
+        announceHeroIntro('started')
+        watchEnd()
+        return
+      }
       // One frame for the decoded images to be painted (still hidden) and promoted, then go.
       const raf = requestAnimationFrame(() => {
         if (disposed) return
         timers.push(setTimeout(() => {
           if (disposed || introSession.done) return
           if (query.matches) {
+            if (controller) controller.reduced = true
             finish()
             return
           }
           root.dataset.intro = 'running'
           announceHeroIntro('started')
           watchEnd()
-        }, INTRO_DELAY))
+        }, controller ? HERO_TIMELINE.background : INTRO_DELAY))
       })
       cleanups.push(() => cancelAnimationFrame(raf))
     }
@@ -146,6 +164,14 @@ export default function HeroParallaxPhoto() {
 
     if (root.dataset.intro === 'running') {
       watchEnd()
+    } else if (controller) {
+      const begin = () => {
+        if (controller.exited) start()
+      }
+      window.addEventListener('hero-loader-exited', begin)
+      cleanups.push(() => window.removeEventListener('hero-loader-exited', begin))
+      controller.hydrate()
+      begin()
     } else {
       // Wait for every layer, then for a quiet moment after hydration, so the first frames are not dropped.
       const images = [...root.querySelectorAll('img')].map((img) => imageReady(img, cleanups))
@@ -198,6 +224,7 @@ export default function HeroParallaxPhoto() {
       stage = null
       update = null
       title.style.removeProperty('top')
+      heroCard.querySelector('[data-testid="hero-video-entry"]')?.style.removeProperty('--entry-title-top')
       delete title.dataset.depthIntro
     }
 
@@ -330,6 +357,8 @@ export default function HeroParallaxPhoto() {
         const desiredTop = edge === null ? initialTop : edge + font * CYPRESS_OVERLAP - baseline
         const currentTop = parseFloat(getComputedStyle(title).top)
         title.style.top = (currentTop + desiredTop - (rect.top - base.top)) + 'px'
+        const entry = heroCard.querySelector('[data-testid="hero-video-entry"]')
+        if (entry) entry.style.setProperty('--entry-title-top', (title.getBoundingClientRect().top - base.top) + 'px')
 
         const next = title.getBoundingClientRect()
         Object.assign(copy.style, {
@@ -376,15 +405,19 @@ export default function HeroParallaxPhoto() {
       update(true)
 
       const elapsed = Math.max(0, performance.now() - intro.at)
-      if (!still && intro.status === 'started' && elapsed < 2000) {
+      const controlled = !!heroCard.closest('[data-testid="homepage-container"]')
+      const headlineDelay = controlled ? HERO_TIMELINE.headline : 0
+      const headlineDuration = controlled ? HERO_TIMELINE.headlineDuration : 2000
+      if (!still && intro.status === 'started' && elapsed < headlineDelay + headlineDuration) {
         const rect = title.getBoundingClientRect()
         const distance = Math.max(rect.height + 130, heroCard.getBoundingClientRect().height * .25)
         animation = copy.animate([
           { transform: 'translate3d(0, ' + distance + 'px, 0)' },
           { transform: 'translate3d(0, 0, 0)' },
         ], {
-          duration: 2000,
-          easing: 'cubic-bezier(0.25, 0.3, 0.15, 1)',
+          duration: headlineDuration,
+          delay: headlineDelay,
+          easing: controlled ? HERO_TIMELINE.easing : 'cubic-bezier(0.25, 0.3, 0.15, 1)',
           fill: 'both',
         })
         animation.currentTime = elapsed

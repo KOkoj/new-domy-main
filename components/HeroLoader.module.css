@@ -7,11 +7,7 @@
   justify-content: center;
   width: 100%;
   background: #0e152e;
-  animation: heroLoaderFallback 150ms linear 4000ms forwards;
-}
-
-:global(html[data-hero-loader-seen]) .loader:not([data-state]) {
-  display: none;
+  animation: heroLoaderFallback 150ms linear 10000ms forwards;
 }
 
 .content {
