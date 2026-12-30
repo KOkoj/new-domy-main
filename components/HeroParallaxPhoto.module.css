@@ -153,7 +153,42 @@
   }
 }
 
-/* Phones use stationary, lighter gradients across the whole hero instead of the additional moving dim. */
-@media (max-width: 639px) and (min-height: 481px) {
-  .spotFrame { display: none; }
+/* Keep the light around the house, but spread the change in shading over a wider area
+   and reduce the difference between the centre and its surroundings. */
+.spot {
+  background: radial-gradient(
+      ellipse calc(var(--spot-w) * 1.55 / 1.6 * 1%) calc(var(--spot-h) * 1.55 / 1.6 * 1%)
+        at calc((var(--house-x) + 30) / 1.6 * 1%) calc((var(--house-y) + 30) / 1.6 * 1%),
+      rgba(14, 21, 46, 0.18) 0%,
+      rgba(14, 21, 46, 0.186) 10%,
+      rgba(14, 21, 46, 0.203) 20%,
+      rgba(14, 21, 46, 0.228) 30%,
+      rgba(14, 21, 46, 0.257) 40%,
+      rgba(14, 21, 46, 0.29) 50%,
+      rgba(14, 21, 46, 0.323) 60%,
+      rgba(14, 21, 46, 0.352) 70%,
+      rgba(14, 21, 46, 0.377) 80%,
+      rgba(14, 21, 46, 0.394) 90%,
+      rgba(14, 21, 46, 0.4) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .spot {
+    background: radial-gradient(
+      ellipse calc(var(--spot-w) * 1.8 / 1.6 * 1%) calc(var(--spot-h) * 1.8 / 1.6 * 1%)
+        at calc((var(--house-x) + 30) / 1.6 * 1%) calc((var(--house-y) + 30) / 1.6 * 1%),
+      rgba(14, 21, 46, 0.06) 0%,
+      rgba(14, 21, 46, 0.064) 10%,
+      rgba(14, 21, 46, 0.075) 20%,
+      rgba(14, 21, 46, 0.09) 30%,
+      rgba(14, 21, 46, 0.109) 40%,
+      rgba(14, 21, 46, 0.13) 50%,
+      rgba(14, 21, 46, 0.151) 60%,
+      rgba(14, 21, 46, 0.17) 70%,
+      rgba(14, 21, 46, 0.185) 80%,
+      rgba(14, 21, 46, 0.196) 90%,
+      rgba(14, 21, 46, 0.2) 100%
+    );
+  }
 }

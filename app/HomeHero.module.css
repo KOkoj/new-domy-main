@@ -760,16 +760,20 @@
   }
 }
 
-/* Phones in portrait: put the introduction in the sky and frame the house and cypresses in the clear middle.
-   Every overlay fills the same hero card, so it stays aligned when the mobile browser bars expand or collapse. */
+/* Phones in portrait: headline and subtitle sit at the bottom; the subtitle fills the space
+   directly above the buttons and to the left of the video. */
 @media (max-width: 639px) and (min-height: 481px) {
+  .hero {
+    --mobile-video-h: 232px;
+    --mobile-col: min(340px, calc(100vw - 2 * var(--pad) - var(--widget-w) - var(--gap)));
+  }
   .photo {
     --photo-x: 0%;
-    --photo-y: -1%;
+    --photo-y: -2%;
     --photo-scale: 1.06;
     --hero-photo-position: 67% center;
     --house-x: 51;
-    --house-y: 49;
+    --house-y: 48;
     --spot-w: 62;
     --spot-h: 25;
   }
@@ -778,21 +782,25 @@
     inset: 0;
     z-index: 12;
     background: linear-gradient(
-      180deg,
-      rgba(14, 21, 46, 0.64) 0,
-      rgba(14, 21, 46, 0.64) calc(245px + 0%),
-      rgba(14, 21, 46, 0.637) calc(224.58px + 4.25%),
-      rgba(14, 21, 46, 0.617) calc(204.17px + 8.5%),
-      rgba(14, 21, 46, 0.574) calc(183.75px + 12.75%),
-      rgba(14, 21, 46, 0.506) calc(163.33px + 17%),
-      rgba(14, 21, 46, 0.418) calc(142.92px + 21.25%),
-      rgba(14, 21, 46, 0.32) calc(122.5px + 25.5%),
-      rgba(14, 21, 46, 0.222) calc(102.08px + 29.75%),
-      rgba(14, 21, 46, 0.134) calc(81.67px + 34%),
-      rgba(14, 21, 46, 0.066) calc(61.25px + 38.25%),
-      rgba(14, 21, 46, 0.023) calc(40.83px + 42.5%),
-      rgba(14, 21, 46, 0.003) calc(20.42px + 46.75%),
-      rgba(14, 21, 46, 0) calc(0px + 51%)
+      0deg,
+      rgba(14, 21, 46, 0.58) 0%,
+      rgba(14, 21, 46, 0.58) 22%,
+      rgba(14, 21, 46, 0.579) 24.13%,
+      rgba(14, 21, 46, 0.571) 26.25%,
+      rgba(14, 21, 46, 0.552) 28.38%,
+      rgba(14, 21, 46, 0.52) 30.5%,
+      rgba(14, 21, 46, 0.476) 32.63%,
+      rgba(14, 21, 46, 0.42) 34.75%,
+      rgba(14, 21, 46, 0.357) 36.88%,
+      rgba(14, 21, 46, 0.29) 39%,
+      rgba(14, 21, 46, 0.223) 41.13%,
+      rgba(14, 21, 46, 0.16) 43.25%,
+      rgba(14, 21, 46, 0.104) 45.38%,
+      rgba(14, 21, 46, 0.06) 47.5%,
+      rgba(14, 21, 46, 0.028) 49.63%,
+      rgba(14, 21, 46, 0.009) 51.75%,
+      rgba(14, 21, 46, 0.001) 53.88%,
+      rgba(14, 21, 46, 0) 56%
     );
   }
 
@@ -800,36 +808,65 @@
     inset: 0;
     z-index: 13;
     background: linear-gradient(
-      0deg,
-      rgba(14, 21, 46, 0.32) 0%,
-      rgba(14, 21, 46, 0.318) 3%,
-      rgba(14, 21, 46, 0.309) 6%,
-      rgba(14, 21, 46, 0.287) 9%,
-      rgba(14, 21, 46, 0.253) 12%,
-      rgba(14, 21, 46, 0.209) 15%,
-      rgba(14, 21, 46, 0.16) 18%,
-      rgba(14, 21, 46, 0.111) 21%,
-      rgba(14, 21, 46, 0.067) 24%,
-      rgba(14, 21, 46, 0.033) 27%,
-      rgba(14, 21, 46, 0.011) 30%,
-      rgba(14, 21, 46, 0.002) 33%,
-      rgba(14, 21, 46, 0) 36%
+      180deg,
+      rgba(14, 21, 46, 0.46) 0%,
+      rgba(14, 21, 46, 0.458) 2.67%,
+      rgba(14, 21, 46, 0.444) 5.33%,
+      rgba(14, 21, 46, 0.412) 8%,
+      rgba(14, 21, 46, 0.363) 10.67%,
+      rgba(14, 21, 46, 0.301) 13.33%,
+      rgba(14, 21, 46, 0.23) 16%,
+      rgba(14, 21, 46, 0.159) 18.67%,
+      rgba(14, 21, 46, 0.097) 21.33%,
+      rgba(14, 21, 46, 0.048) 24%,
+      rgba(14, 21, 46, 0.016) 26.67%,
+      rgba(14, 21, 46, 0.002) 29.33%,
+      rgba(14, 21, 46, 0) 32%
     );
     mix-blend-mode: normal;
   }
 
-  .copy { padding-top: 20px; }
+  .copy { padding-top: 12px; justify-content: flex-end; }
   .copy > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(calc(var(--mobile-video-h) - 2 * var(--cta-h) - 12px), auto) auto;
+    align-items: end;
     align-self: stretch;
-    flex: 1;
+    flex: 0 0 auto;
     width: 100%;
   }
+  .title { grid-row: 1; width: 100%; margin-bottom: 12px; }
   .hero .titleSupport {
-    margin-bottom: 24px;
+    grid-row: 2;
+    align-self: end;
+    box-sizing: border-box;
+    width: var(--mobile-col);
+    max-width: var(--mobile-col);
+    margin: 0 0 10px;
+    font-size: clamp(15px, 4.2vw, 17px);
+    line-height: 1.3;
     font-weight: 400;
+    text-wrap: pretty;
+    overflow-wrap: normal;
   }
-  .hero .copy .ctaWrap { margin-top: auto; }
+  .hero .copy .ctaWrap { grid-row: 3; margin-top: 0; }
+}
+
+@media (max-width: 374px) and (min-height: 481px) {
+  .hero { --mobile-video-h: 252px; }
+}
+
+/* Shorter phones: move the landscape up so the headline stays below the house. */
+@media (max-width: 639px) and (min-height: 481px) and (max-height: 780px) {
+  .photo {
+    --photo-y: -5%;
+    --photo-scale: 1.14;
+    --house-y: 41;
+  }
+  .hero .titleSupport {
+    font-size: clamp(15px, 4.3vw, 16.5px);
+    line-height: 1.45;
+    text-wrap: wrap;
+  }
 }

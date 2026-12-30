@@ -1133,3 +1133,11 @@
     transition: none;
   }
 }
+
+/* Portrait phones: extend the closed video upward to leave room for the subtitle beside it. */
+@media (max-width: 639px) and (min-height: 481px) {
+  .hoverZone > .widget:not(.expanded):not(.mini),
+  .cardSlot {
+    height: var(--mobile-video-h, calc(var(--widget-w) * 16 / 9));
+  }
+}
