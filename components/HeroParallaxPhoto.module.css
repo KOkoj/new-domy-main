@@ -121,7 +121,7 @@
 
   /* Until every layer is decoded the photo stays hidden over the navy card. If the script never gets
      that far, it fades in on its own after 4.5 s, unmoved. */
-  .root[data-intro='pending'] > .stack { animation: heroRevealLate 700ms ease-out 4.5s backwards; }
+  .root[data-intro='pending'] > .stack { animation: heroRevealLate 700ms ease-out 5.1s backwards; }
 
   /* The entrance: the layers fade in while the scene, slightly enlarged and with the nearer layers higher
      (the same direction as scrolling, so the areas painted behind the house and trees stay covered),
@@ -141,4 +141,19 @@
   38% { opacity: 0.6; transform: translate3d(-0.6%, 0.2%, 0) scale(1.015); }
   58% { opacity: 1; transform: translate3d(1%, -0.3%, 0) scale(1.04); }
   80% { opacity: 0.45; transform: translate3d(0.5%, 0, 0) scale(1.01); }
+}
+
+
+/* The global mobile rule limits divs to 100vw, which cut off this oversized overlay and left a vertical seam. */
+@media (max-width: 768px) {
+  .spot {
+    width: 160%;
+    height: 160%;
+    max-width: none;
+  }
+}
+
+/* Phones use stationary, lighter gradients across the whole hero instead of the additional moving dim. */
+@media (max-width: 639px) and (min-height: 481px) {
+  .spotFrame { display: none; }
 }

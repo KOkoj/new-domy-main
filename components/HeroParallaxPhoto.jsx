@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './HeroParallaxPhoto.module.css'
+import { announceHeroIntro } from '@/lib/heroIntro'
 
 // The hero photo split into four depth layers, far to near. As the hero scrolls out, the far layers
 // lag and the near ones lead. The shift amounts per breakpoint live in app/HomeHero.module.css.
@@ -29,6 +30,8 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 const INTRO_TOTAL = 1850 + 3 * 60
 // Longest wait for the layer images before the entrance starts anyway.
 const IMAGE_TIMEOUT = 3000
+// A short pause once the decoded layers have been painted, before the entrance begins.
+const INTRO_DELAY = 600
 // Module state survives client-side navigation, so the intro plays only once per full page load.
 const introSession = { claimed: false, done: false, owner: null }
 
@@ -84,6 +87,7 @@ export default function HeroParallaxPhoto() {
       introSession.claimed = true
       introSession.done = true
       root.dataset.intro = 'done'
+      announceHeroIntro('skipped')
     }
 
     // React Strict Mode reattaches the same element; a different mount must not replay the intro.
@@ -116,8 +120,16 @@ export default function HeroParallaxPhoto() {
       // One frame for the decoded images to be painted (still hidden) and promoted, then go.
       const raf = requestAnimationFrame(() => {
         if (disposed) return
-        root.dataset.intro = 'running'
-        watchEnd()
+        timers.push(setTimeout(() => {
+          if (disposed || introSession.done) return
+          if (query.matches) {
+            finish()
+            return
+          }
+          root.dataset.intro = 'running'
+          announceHeroIntro('started')
+          watchEnd()
+        }, INTRO_DELAY))
       })
       cleanups.push(() => cancelAnimationFrame(raf))
     }

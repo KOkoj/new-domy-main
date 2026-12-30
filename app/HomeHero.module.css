@@ -731,3 +731,105 @@
 @media (min-width: 1024px) {
   .hero .ctaWrap > .ctaSecondary { align-self: end; }
 }
+
+
+/* Phones: one-line headline and equally wide stacked actions. */
+@media (max-width: 639px) {
+  .title { --lead: min(calc(var(--room) / var(--lead-em)), 5rem); }
+  .title > .titleLead { white-space: nowrap; margin-bottom: 0; }
+  .title > .titleLead > span { display: inline; }
+  .title[data-language='cs'] { --lead-em: 5.15; }
+  .title[data-language='it'] { --lead-em: 6; }
+  .title[data-language='en'] { --lead-em: 6.8; }
+
+  .hero .copy .ctaWrap {
+    display: grid;
+    grid-template-columns: var(--cta-w);
+    width: var(--cta-w);
+    max-width: 100%;
+    gap: 12px;
+  }
+  .hero .copy .ctaWrap > .cta,
+  .hero .copy .ctaWrap > .ctaSecondary {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Phones in portrait: put the introduction in the sky and frame the house and cypresses in the clear middle.
+   Every overlay fills the same hero card, so it stays aligned when the mobile browser bars expand or collapse. */
+@media (max-width: 639px) and (min-height: 481px) {
+  .photo {
+    --photo-x: 0%;
+    --photo-y: -1%;
+    --photo-scale: 1.06;
+    --hero-photo-position: 67% center;
+    --house-x: 51;
+    --house-y: 49;
+    --spot-w: 62;
+    --spot-h: 25;
+  }
+
+  .photo::after {
+    inset: 0;
+    z-index: 12;
+    background: linear-gradient(
+      180deg,
+      rgba(14, 21, 46, 0.64) 0,
+      rgba(14, 21, 46, 0.64) calc(245px + 0%),
+      rgba(14, 21, 46, 0.637) calc(224.58px + 4.25%),
+      rgba(14, 21, 46, 0.617) calc(204.17px + 8.5%),
+      rgba(14, 21, 46, 0.574) calc(183.75px + 12.75%),
+      rgba(14, 21, 46, 0.506) calc(163.33px + 17%),
+      rgba(14, 21, 46, 0.418) calc(142.92px + 21.25%),
+      rgba(14, 21, 46, 0.32) calc(122.5px + 25.5%),
+      rgba(14, 21, 46, 0.222) calc(102.08px + 29.75%),
+      rgba(14, 21, 46, 0.134) calc(81.67px + 34%),
+      rgba(14, 21, 46, 0.066) calc(61.25px + 38.25%),
+      rgba(14, 21, 46, 0.023) calc(40.83px + 42.5%),
+      rgba(14, 21, 46, 0.003) calc(20.42px + 46.75%),
+      rgba(14, 21, 46, 0) calc(0px + 51%)
+    );
+  }
+
+  .shade {
+    inset: 0;
+    z-index: 13;
+    background: linear-gradient(
+      0deg,
+      rgba(14, 21, 46, 0.32) 0%,
+      rgba(14, 21, 46, 0.318) 3%,
+      rgba(14, 21, 46, 0.309) 6%,
+      rgba(14, 21, 46, 0.287) 9%,
+      rgba(14, 21, 46, 0.253) 12%,
+      rgba(14, 21, 46, 0.209) 15%,
+      rgba(14, 21, 46, 0.16) 18%,
+      rgba(14, 21, 46, 0.111) 21%,
+      rgba(14, 21, 46, 0.067) 24%,
+      rgba(14, 21, 46, 0.033) 27%,
+      rgba(14, 21, 46, 0.011) 30%,
+      rgba(14, 21, 46, 0.002) 33%,
+      rgba(14, 21, 46, 0) 36%
+    );
+    mix-blend-mode: normal;
+  }
+
+  .copy { padding-top: 20px; }
+  .copy > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    flex: 1;
+    width: 100%;
+  }
+  .hero .titleSupport {
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .hero .copy .ctaWrap { margin-top: auto; }
+}

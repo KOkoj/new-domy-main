@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
 import styles from './HeroVideoWidget.module.css'
+import { getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
 import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoSeries'
 
 // The label above the card: a short lead with the actress's name emphasised.
@@ -31,16 +32,65 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const [muted, setMuted] = useState(true)
   const [hovered, setHovered] = useState(false)
   const hoveredRef = useRef(false)
-  // Shortly after load the desktop card slides up and stays up, so the person in the video is visible.
+  // On desktop the card slides up once the parallax intro is under way, then tucks back after one preview loop.
   const [revealed, setRevealed] = useState(false)
+  const [tucked, setTucked] = useState(false)
+  const revealedRef = useRef(false)
+  revealedRef.current = revealed
+  // After the first reveal the preview keeps looping, even when the card has tucked back.
+  const wasRevealedRef = useRef(false)
+  if (revealed) wasRevealedRef.current = true
+  const sequenceRef = useRef({ enabled: false, played: 0, previous: 0, complete: false, engaged: false, clearSince: 0, deferred: false })
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setRevealed(true)
       return undefined
     }
-    const id = window.setTimeout(() => setRevealed(true), 1500)
-    return () => window.clearTimeout(id)
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      const id = window.setTimeout(() => setRevealed(true), 1500)
+      return () => window.clearTimeout(id)
+    }
+
+    sequenceRef.current.enabled = true
+    let id = 0
+    let scheduled = false
+    let finished = false
+    const reveal = () => {
+      finished = true
+      window.clearTimeout(fallback)
+      off()
+      if (!sequenceRef.current.complete) setRevealed(true)
+    }
+    const schedule = (delay) => {
+      if (scheduled || finished) return
+      scheduled = true
+      id = window.setTimeout(reveal, Math.max(0, delay))
+    }
+    const sync = () => {
+      const intro = getHeroIntro()
+      if (intro.status === 'started') {
+        const elapsed = performance.now() - intro.at
+        // Returning to the hero later does not replay the intro; show the card after a short pause instead.
+        schedule(elapsed < 1200 ? 1200 - elapsed : 1500)
+      } else if (intro.status === 'skipped') {
+        schedule(1500)
+      }
+    }
+    const fallback = window.setTimeout(() => {
+      window.clearTimeout(id)
+      reveal()
+    }, 7000)
+    const off = onHeroIntro(sync)
+    sync()
+    return () => {
+      window.clearTimeout(id)
+      window.clearTimeout(fallback)
+      off()
+    }
   }, [])
+  const completePreviewCycle = () => {
+    if (sequenceRef.current.enabled) sequenceRef.current.complete = true
+  }
   // Which episode of the series is loaded. The card always shows the newest one; the open player can switch.
   const [episode, setEpisode] = useState(HERO_SERIES_NEWEST)
   const current = HERO_SERIES[episode]
@@ -252,7 +302,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       return
     }
     // Desktop starts together with the slide-up; phones and tablets show the card at once, so they start at once.
-    if (revealed || !window.matchMedia('(min-width: 1024px)').matches) {
+    if (revealed || wasRevealedRef.current || !window.matchMedia('(min-width: 1024px)').matches) {
       // Later reveal on mobile must not interrupt a video the visitor has unmuted.
       if (!fullRef.current) startRestingLoop(false)
     } else {
@@ -264,7 +314,10 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const limitPreview = () => {
     const v = videoRef.current
     if (!v || expanded || fullRef.current) return
-    if (v.currentTime >= LOOP_SECONDS) v.currentTime = 0
+    if (v.currentTime >= LOOP_SECONDS) {
+      completePreviewCycle()
+      v.currentTime = 0
+    }
   }
 
   // Check every frame while the resting card plays, so the loop restarts close to eight seconds.
@@ -273,16 +326,70 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     let frame = 0
     const tick = () => {
       const v = videoRef.current
-      if (v && !fullRef.current && !v.paused && v.currentTime >= LOOP_SECONDS) v.currentTime = 0
+      if (v && !fullRef.current && !v.paused && v.currentTime >= LOOP_SECONDS) {
+        completePreviewCycle()
+        v.currentTime = 0
+      }
       frame = window.requestAnimationFrame(tick)
     }
     frame = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(frame)
   }, [expanded])
 
+  // Count actual preview playback, including time spent on a muted hover preview.
+  // Once eight seconds have played, tuck the card away unless the visitor is using it.
+  useEffect(() => {
+    const seq = sequenceRef.current
+    if (!seq.enabled) return undefined
+    let frame = 0
+    seq.previous = videoRef.current?.currentTime || 0
+    const tick = () => {
+      const v = videoRef.current
+      if (v) {
+        const current = v.currentTime
+        if (!seq.complete) {
+          if (current > seq.previous && (revealedRef.current || wasRevealedRef.current)) seq.played += current - seq.previous
+          // A hover restarts the preview; count only the part that was actually played before the reset.
+          if (seq.played >= LOOP_SECONDS - 0.02) seq.complete = true
+        }
+        seq.previous = current
+      }
+
+      if (seq.complete && !seq.engaged && revealedRef.current) {
+        const desktop = window.matchMedia('(min-width: 1024px)').matches
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const active = document.activeElement
+        const keyboardFocus = Boolean(active && rootRef.current?.contains(active) && active.matches(':focus-visible'))
+        const busy = hoveredRef.current || manualRef.current || expandedRef.current || keyboardFocus || (v && !v.muted)
+        if (manualRef.current || expandedRef.current) {
+          seq.engaged = true
+        } else if (busy || !desktop || reduce) {
+          seq.clearSince = 0
+          seq.deferred = true
+        } else {
+          const now = performance.now()
+          if (!seq.clearSince) seq.clearSince = now
+          if (!seq.deferred || now - seq.clearSince >= 700) {
+            setRevealed(false)
+            setTucked(true)
+            seq.clearSince = 0
+            seq.deferred = false
+          }
+        }
+      }
+      frame = window.requestAnimationFrame(tick)
+    }
+    frame = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
   // Hover preview: restart from the beginning and play muted and continuously.
   const onPointerEnter = (e) => {
     if (e.pointerType !== 'mouse') return
+    if (sequenceRef.current.complete) {
+      sequenceRef.current.deferred = true
+      sequenceRef.current.clearSince = 0
+    }
     hoveredRef.current = true
     setHovered(true)
     setRevealed(true)
@@ -301,6 +408,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   const flipFrom = useRef(null)
   const flipAnimation = useRef(null)
   const toggleExpanded = (next, { focus = true } = {}) => {
+    if (next && sequenceRef.current.enabled) sequenceRef.current.engaged = true
     if (next && !expanded) returnToMini.current = mini
     else if (!next && episode !== HERO_SERIES_NEWEST) returnToMini.current = false
     moveFocus.current = focus
@@ -498,6 +606,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     e?.stopPropagation()
     const v = videoRef.current
     if (!v) return
+    if (sequenceRef.current.enabled) sequenceRef.current.engaged = true
     setRevealed(true)
     if (!manualRef.current) {
       changeManual(true)
@@ -584,6 +693,7 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       data-mini={mini ? 'true' : 'false'}
       data-previewing={!expanded && playing ? 'true' : 'false'}
       data-revealed={revealed ? 'true' : 'false'}
+      data-tucked={tucked && !revealed ? 'true' : 'false'}
       data-language={language}
       data-episode={current.n}
     >

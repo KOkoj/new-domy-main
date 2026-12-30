@@ -594,8 +594,17 @@
   .episodeButton, .episodeThumb { transition: none; }
 }
 
-/* Desktop: the card rises once after the page loads and stays raised. Hover only starts the muted preview. */
+/* Desktop: the card rises once after the page loads and tucks back after the first preview loop. */
 @media (min-width: 1024px) {
+  .hoverZone > .widget:not(.expanded)[data-tucked='true'] {
+    transition:
+      width 420ms ease-in-out,
+      height 420ms ease-in-out,
+      right 420ms ease-in-out,
+      bottom 850ms cubic-bezier(0.64, 0, 0.78, 0),
+      padding 420ms ease-in-out,
+      box-shadow 300ms ease-in-out;
+  }
   .hoverZone > .widget:not(.expanded)[data-revealed='true'] {
     bottom: var(--inset);
     transition:
@@ -632,6 +641,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hoverZone > .widget:not(.expanded),
+    .hoverZone > .widget:not(.expanded)[data-tucked='true'],
     .hoverZone > .widget:not(.expanded)[data-revealed='true'] { bottom: var(--inset); transition: none; }
     .hoverZone > .widget:not(.expanded) .play,
     .hoverZone > .widget:not(.expanded)[data-revealed='true'] .play { top: 50%; transition: none; }
