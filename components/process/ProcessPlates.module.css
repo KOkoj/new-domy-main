@@ -114,3 +114,38 @@
 @media (prefers-reduced-motion: reduce) {
   .layer, .layer path { animation: none !important; }
 }
+
+/* Phones and touch devices: fade the whole plate instead of animating every path. */
+@media (max-width: 899.98px), (pointer: coarse) {
+  .plates .layer[data-phase] .svg path {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .plates .layer[data-phase='in'] {
+    animation: mobilePlateIn 0.45s var(--ease-draw) both;
+  }
+
+  .plates .layer[data-phase='out'],
+  .plates .layer[data-phase='cut'] {
+    animation: mobilePlateOut 0.45s var(--ease-draw) both;
+  }
+
+  .plates[data-active='false'] :is(.layer, .layer path) {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plates .layer, .plates .layer path { animation: none !important; }
+  }
+}
+
+@keyframes mobilePlateIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes mobilePlateOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

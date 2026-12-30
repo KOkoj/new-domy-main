@@ -65,12 +65,31 @@ export default function Navigation({ appearAfterHero = false }) {
     if (!appearAfterHero) return
 
     const panel = document.querySelector('[data-process-panel]')
+    const lite = window.matchMedia('(max-width: 899.98px), (pointer: coarse)').matches
+    let panelTop = 0
+    const measurePanel = () => {
+      if (panel) panelTop = panel.getBoundingClientRect().top + window.scrollY
+    }
+    if (lite) measurePanel()
     const update = () => {
+      if (lite && panel) {
+        setIsPastHero(window.scrollY >= panelTop - 80)
+        return
+      }
       setIsPastHero((panel?.getBoundingClientRect().top ?? window.innerHeight) <= 80)
+    }
+    const onResize = () => {
+      if (lite) measurePanel()
+      update()
+    }
+    const observer = lite && window.ResizeObserver ? new ResizeObserver(onResize) : null
+    if (observer) {
+      const track = document.querySelector('[data-hero-track]')
+      if (track) observer.observe(track)
     }
 
     update()
-    window.addEventListener('resize', update)
+    window.addEventListener('resize', onResize)
     window.addEventListener('scroll', update, { passive: true })
     let frame = 0
     let attempts = 0
@@ -85,7 +104,8 @@ export default function Navigation({ appearAfterHero = false }) {
     }
     attachLenis()
     return () => {
-      window.removeEventListener('resize', update)
+      window.removeEventListener('resize', onResize)
+      observer?.disconnect()
       window.removeEventListener('scroll', update)
       cancelAnimationFrame(frame)
       window.lenis?.off?.('scroll', update)

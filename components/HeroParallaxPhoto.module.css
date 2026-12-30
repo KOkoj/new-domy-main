@@ -231,3 +231,9 @@
     opacity: 1;
   }
 }
+
+/* Mobile sunlight does not keep an extra layer promoted permanently. */
+@media (max-width: 899.98px), (pointer: coarse) {
+  .sun { will-change: auto; }
+  .root[data-hero-visible='false'] .sun { animation-play-state: paused; }
+}

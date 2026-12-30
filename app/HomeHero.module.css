@@ -1344,3 +1344,27 @@
     height: 64px;
   }
 }
+
+/* Phones and touch devices: normal scrolling, keeping only the rounded panel. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 899.98px),
+       (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .heroTrack { margin-bottom: 0; }
+  .heroTrack::after { display: none; }
+  .hero:not(:has([data-manual='true'])) {
+    position: relative;
+    top: auto;
+  }
+  .photo::before {
+    display: none;
+    animation: none;
+  }
+
+  /* Keep a little of the hero behind the rounded corners, without moving the content. */
+  .heroTrack .card {
+    padding-bottom: clamp(18px, 2.5vw, 36px);
+    min-height: calc(100svh + clamp(18px, 2.5vw, 36px));
+  }
+  .processPanel {
+    margin-top: calc(-1 * clamp(18px, 2.5vw, 36px));
+  }
+}
