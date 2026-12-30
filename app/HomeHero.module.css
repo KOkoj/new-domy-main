@@ -1290,3 +1290,57 @@
 @media (max-width: 359px) and (min-height: 481px) {
   .hero { --mobile-cta-inset: 100px; }
 }
+
+/* Reserve one screen of sticky travel without adding space before the process. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(body):has(.heroTrack) { overflow-x: clip; }
+
+  .heroTrack {
+    margin-bottom: -100svh;
+  }
+
+  .heroTrack::after {
+    content: '';
+    display: block;
+    height: 100svh;
+  }
+
+  /* Manual playback needs the original scrolling slot for the floating player. */
+  .hero:not(:has([data-manual='true'])) {
+    position: sticky;
+    top: 0;
+  }
+
+  .processPanel {
+    position: relative;
+    background: #f7f4ed;
+    border-radius: clamp(18px, 2.5vw, 36px) clamp(18px, 2.5vw, 36px) 0 0;
+    overflow: clip;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 13;
+      pointer-events: none;
+      background: var(--navy);
+      animation: coverPhoto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes coverPhoto {
+  from { opacity: 0; }
+  to { opacity: 0.18; }
+}
+
+/* Keep the fixed bar within the existing process inset on small screens. */
+@media (max-width: 767px) {
+  :global([data-testid='homepage-container']):has(.heroTrack) :global([data-testid='nav-content']) {
+    height: 64px;
+  }
+}

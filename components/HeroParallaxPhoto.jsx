@@ -636,7 +636,7 @@ export default function HeroParallaxPhoto() {
       shift = [0, 1, 2, 3].map((n) => (parseFloat(style.getPropertyValue('--par-' + n)) || 0) / 100)
       cover = parseFloat(style.getPropertyValue('--cover-scroll')) || 0
       const rect = card.getBoundingClientRect()
-      top = rect.top + window.scrollY
+      top = (card.closest('[data-hero-track]')?.getBoundingClientRect().top ?? rect.top) + window.scrollY
       height = Math.max(1, rect.height)
       last = -1
       write(lenis ? lenis.animatedScroll : window.scrollY)

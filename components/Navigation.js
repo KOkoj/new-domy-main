@@ -64,10 +64,9 @@ export default function Navigation({ appearAfterHero = false }) {
   useEffect(() => {
     if (!appearAfterHero) return
 
+    const panel = document.querySelector('[data-process-panel]')
     const update = () => {
-      const hero = document.querySelector('[data-testid="hero-section"]')
-      const heroBottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight
-      setIsPastHero(heroBottom <= 80)
+      setIsPastHero((panel?.getBoundingClientRect().top ?? window.innerHeight) <= 80)
     }
 
     update()

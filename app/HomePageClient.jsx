@@ -769,14 +769,13 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-hidden" data-testid="homepage-container" data-hero-sequence="loading" suppressHydrationWarning>
+    <div className="min-h-screen bg-[#f7f4ed] home-page-custom-border overflow-x-clip" data-testid="homepage-container" data-hero-sequence="loading" suppressHydrationWarning>
       {/* Navigation — the bar appears once the hero has scrolled away */}
       <Navigation appearAfterHero />
 
-      {/* Hero Section */}
+      <div className={heroStyles.heroTrack} data-hero-track>
       <section className={heroStyles.hero} data-testid="hero-section">
         <div className={heroStyles.card}>
-          {/* The photo and its light effects scroll normally with the hero. */}
           <div className={heroStyles.photo} data-testid="hero-background">
             <HeroPhoto />
           </div>
@@ -912,10 +911,13 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <ProcessSection language={language} />
+      </div>
 
-      <div className="bg-[#f7f4ed] py-12 sm:py-16">
+      <div className={heroStyles.processPanel} data-process-panel>
+        <ProcessSection language={language} />
+      </div>
+
+      <div className="relative bg-[#f7f4ed] py-12 sm:py-16">
         <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-24 px-5 sm:gap-36 sm:px-8 xl:px-[10rem]">
       {/* Testimonials Section */}
       <section data-testid="testimonials-section">
