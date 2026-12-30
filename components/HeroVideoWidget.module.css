@@ -1145,10 +1145,10 @@
 @media (max-width: 639px) and (min-height: 481px) {
   .hoverZone > .widget:not(.expanded):not(.mini) {
     --inset: var(--pad, 22px);
-    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 20px);
+    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 30px);
   }
   .cardSlot {
-    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 20px);
+    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 30px);
   }
 }
 

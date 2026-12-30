@@ -976,9 +976,10 @@
     --mobile-button-w: calc(100vw - 2 * var(--pad));
   }
   .copy > div {
-    grid-template-rows: auto minmax(calc(var(--mobile-video-h) + 20px), auto) auto;
+    grid-template-rows: auto minmax(calc(var(--mobile-video-h) + 30px), auto) auto;
   }
   .hero .titleSupport {
+    margin-bottom: 30px;
     align-self: end;
     font-size: clamp(15px, 4vw, 16.5px);
     text-wrap: wrap;
