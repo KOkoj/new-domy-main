@@ -10,6 +10,7 @@ import HeroVideoWidget from '@/components/HeroVideoWidget'
 import HeroVideoEntry from '@/components/HeroVideoEntry'
 import HeroContact, { HeroWhatsApp, HeroMobileContact } from '@/components/HeroContact'
 import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
+import ProcessEngraving from '@/components/process/ProcessEngraving'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
 
 const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false })
@@ -961,6 +962,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
             </div>
 
             <LucieBenesovaCard language={language} />
+            <ProcessEngraving />
           </div>
       </section>
 
