@@ -23,6 +23,10 @@ const LAYERS = [0, 1, 2, 3].map((n) => ({
 const SIZES = '150vw'
 const ALT = 'Mlha a dům v toskánské krajině'
 
+// Normalized tips of the cypresses in layer 2.
+const CYPRESS_TIPS = [[0.52266, 0.3857], [0.55234, 0.37163], [0.62187, 0.41735], [0.74297, 0.3939], [0.79844, 0.41852]]
+const CYPRESS_OVERLAP = 0.18
+
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -168,7 +172,7 @@ export default function HeroParallaxPhoto() {
     }
   }, [])
 
-  // Mobile: keep a visual copy of the headline behind the foreground trees, during the intro and at rest.
+  // Mobile: keep a visual copy of the headline behind the house, cypresses and foreground trees, during the intro and at rest.
   // An inverse mask reproduces the layers' occlusion while keeping the text above the dark overlays.
   useEffect(() => {
     const root = rootRef.current
@@ -242,7 +246,7 @@ export default function HeroParallaxPhoto() {
       mask.style.maskType = 'alpha'
       const group = make('g', { filter: 'url(#' + filterId + ')' })
       const shapes = [...root.querySelectorAll('[data-depth]')]
-        .filter((layer) => layer.dataset.depth === '3')
+        .filter((layer) => layer.dataset.depth === '2' || layer.dataset.depth === '3')
         .map((layer) => {
           const img = layer.querySelector('img')
           const shape = make('image', { href: img.currentSrc || img.src, preserveAspectRatio: 'none' })
@@ -276,9 +280,57 @@ export default function HeroParallaxPhoto() {
 
       const placeTitle = () => {
         const base = heroCard.getBoundingClientRect()
-        if (!base.width || !base.height) return
-        // Keep the raised position defined by the mobile CSS.
+        const rootRect = root.getBoundingClientRect()
+        const slope = shapes.find((item) => item.depth === '2')
+        if (!slope || !base.width || !base.height) return
+        const photoStyle = getComputedStyle(root.parentElement)
+        const fraction = (name, fallback) => {
+          const value = parseFloat(photoStyle.getPropertyValue(name))
+          return Number.isFinite(value) ? value / 100 : fallback
+        }
+        const iw = slope.img.naturalWidth || 1280
+        const ih = slope.img.naturalHeight || 853
+        const w = rootRect.width
+        const h = rootRect.height
+        const cover = Math.max(w / iw, h / ih)
+        const rw = iw * cover
+        const rh = ih * cover
+        const pos = getComputedStyle(slope.img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)
+        const ox = (w - rw) * pos[0]
+        const oy = (h - rh) * pos[1]
+        const scale = parseFloat(photoStyle.getPropertyValue('--photo-scale')) || 1
+        const tx = fraction('--photo-x', 0) * w
+        const ty = fraction('--photo-y', 0) * h
+        // Base framing uses a centered transform origin.
+        const zoomX = w * .5
+        const zoomY = h * .5
+
         title.style.removeProperty('top')
+        const rect = title.getBoundingClientRect()
+        const lead = title.firstElementChild
+        const font = parseFloat(getComputedStyle(lead).fontSize)
+        // Use the second-highest cypress tip within the headline, so a few tips cut into the letters.
+        const tips = []
+        for (const [nx, ny] of CYPRESS_TIPS) {
+          const screenX = rootRect.left - base.left + zoomX + tx + (ox + nx * rw - zoomX) * scale
+          const screenY = rootRect.top - base.top + zoomY + ty + (oy + ny * rh - zoomY) * scale
+          const left = rect.left - base.left
+          if (screenX >= left + font * .1 && screenX <= left + rect.width - font * .1) tips.push(screenY)
+        }
+        tips.sort((a, b) => a - b)
+        const edge = tips.length ? tips[Math.min(1, tips.length - 1)] : null
+
+        const marker = document.createElement('span')
+        marker.style.cssText = 'display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline'
+        ;(lead.lastElementChild || lead).appendChild(marker)
+        const baseline = marker.getBoundingClientRect().top - rect.top
+        marker.remove()
+
+        const initialTop = rect.top - base.top
+        const desiredTop = edge === null ? initialTop : edge + font * CYPRESS_OVERLAP - baseline
+        const currentTop = parseFloat(getComputedStyle(title).top)
+        title.style.top = (currentTop + desiredTop - (rect.top - base.top)) + 'px'
+
         const next = title.getBoundingClientRect()
         Object.assign(copy.style, {
           left: (next.left - base.left) + 'px',

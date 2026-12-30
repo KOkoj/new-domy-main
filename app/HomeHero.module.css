@@ -1020,9 +1020,6 @@
     display: block;
     white-space: normal;
   }
-  .hero[data-hero-variant='bez-videa'] .titleSupport .supportLine + .supportLine {
-    margin-top: 6px;
-  }
   .hero[data-hero-variant='bez-videa'] .copy .ctaWrap {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -1037,10 +1034,26 @@
   }
 }
 
-/* Mobile headline remains behind the foreground trees at rest, including reduced motion. */
+/* Mobile headline remains behind the cypresses and foreground at rest, including reduced motion. */
 @media (max-width: 639px) and (min-height: 481px) {
   .hero .title[data-depth-intro='running'] {
     animation: none;
     visibility: hidden;
+  }
+}
+
+/* Consistent subtitle leading on mobile, with or without the video. */
+@media (max-width: 639px) {
+  .hero .copy .titleSupport,
+  .hero[data-hero-variant='bez-videa'] .copy .titleSupport {
+    line-height: 1.4;
+  }
+  .hero .copy .titleSupport .supportLine,
+  .hero[data-hero-variant='bez-videa'] .copy .titleSupport .supportLine {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+    padding: 0;
+    vertical-align: baseline;
   }
 }
