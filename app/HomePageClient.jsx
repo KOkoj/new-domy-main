@@ -912,11 +912,11 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
         </div>
       </section>
 
-      <div className="bg-[#f7f4ed] py-12 sm:py-16">
-        <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-24 px-5 sm:gap-36 sm:px-8 xl:px-[10rem]">
       {/* How It Works Section */}
       <ProcessSection language={language} />
 
+      <div className="bg-[#f7f4ed] py-12 sm:py-16">
+        <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-24 px-5 sm:gap-36 sm:px-8 xl:px-[10rem]">
       {/* Testimonials Section */}
       <section data-testid="testimonials-section">
         <div className="rounded-[1.75rem] bg-gradient-to-br from-[#243056] to-[#0e152e] p-10 sm:p-16">

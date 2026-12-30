@@ -12,6 +12,9 @@
    ============================================= */
 
 :root {
+    /* Shared content frame of the homepage hero and the process section. */
+    --hero-content-max-width: none;
+    --hero-content-pad: clamp(22px, 3.35vw, 64px);
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
@@ -307,6 +310,17 @@
 
 .property-map-popup .leaflet-popup-tip {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Portrait phones: wider hero insets, shared with the process section. */
+@media (max-width: 639px) and (min-height: 481px) {
+  :root { --hero-content-pad: 28px; }
+}
+@media (max-width: 374px) and (min-height: 481px) {
+  :root { --hero-content-pad: 26px; }
+}
+@media (max-width: 359px) and (min-height: 481px) {
+  :root { --hero-content-pad: 24px; }
 }
 
 /* Responsive design helpers */
