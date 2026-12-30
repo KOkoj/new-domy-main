@@ -9,8 +9,7 @@ import { MapPin, ChevronRight, Check, Globe, Banknote, AlertTriangle, HelpCircle
 import HeroVideoWidget from '@/components/HeroVideoWidget'
 import HeroVideoEntry from '@/components/HeroVideoEntry'
 import HeroContact, { HeroWhatsApp, HeroMobileContact } from '@/components/HeroContact'
-import LucieBenesovaCard from '@/components/stories/LucieBenesovaCard'
-import ProcessEngraving from '@/components/process/ProcessEngraving'
+import ProcessSection from '@/components/process/ProcessSection'
 import ProtectedContentLink from '@/components/ProtectedContentLink'
 
 const AuthModal = dynamic(() => import('@/components/AuthModal'), { ssr: false })
@@ -916,55 +915,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       <div className="bg-[#f7f4ed] py-12 sm:py-16">
         <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-24 px-5 sm:gap-36 sm:px-8 xl:px-[10rem]">
       {/* How It Works Section */}
-      <section data-testid="how-it-works-section">
-          <div className="mx-auto grid w-full max-w-[1217px] items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,408px)] lg:gap-16 xl:gap-28">
-            <div className="flex flex-col justify-center lg:py-4 lg:pr-8">
-              <h2 data-reveal="rise" className="text-pretty text-[2.05rem] font-bold leading-[1.15] text-gray-900">
-                {language === 'cs' ? 'Čtyři kroky od prvního hovoru k předání klíčů.' :
-                 language === 'it' ? 'Quattro passi dalla prima chiamata alla consegna delle chiavi.' :
-                 'Four steps from the first call to handing over the keys.'}
-              </h2>
-              <Link href="/process" data-reveal="rise" style={{ '--d': '80ms' }} className="mt-5 inline-flex w-fit items-center gap-1.5 self-start rounded-full bg-gradient-to-r from-[#c7895b] to-[#996945] px-5 py-2.5 text-base font-semibold text-white transition duration-200 hover:from-[#e8bc8a] hover:to-[#c48759]">
-                {language === 'cs' ? 'Celý proces' : language === 'it' ? 'Processo completo' : 'Full process'}
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-
-              <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-8">
-                {[
-                  {
-                    n: '01', href: '/process#step-1',
-                    label: language === 'cs' ? 'Zadání & nabídka' : language === 'it' ? 'Esigenze & proposta' : 'Brief & Proposal',
-                    sub: language === 'cs' ? 'Sepíšeme, co hledáte, a řekneme, jestli to v Itálii dává smysl.' : language === 'it' ? 'Mettiamo per iscritto cosa cercate e vi diciamo se ha senso in Italia.' : 'We write down what you want and tell you whether it makes sense in Italy.',
-                  },
-                  {
-                    n: '02', href: '/process#step-2',
-                    label: language === 'cs' ? 'Výběr nemovitostí' : language === 'it' ? "Scelta dell'immobile" : 'Property Selection',
-                    sub: language === 'cs' ? 'Nabídky prověříme a komunikaci s italskou stranou vedeme my.' : language === 'it' ? 'Verifichiamo le offerte e seguiamo noi i contatti con la parte italiana.' : 'We check the listings and handle all contact with the Italian side.',
-                  },
-                  {
-                    n: '03', href: '/process#step-3',
-                    label: language === 'cs' ? 'Podpis & převod' : language === 'it' ? 'Firma & trasferimento' : 'Signing & Transfer',
-                    sub: language === 'cs' ? 'Smlouvu, daně i formality zkontrolujeme dřív, než podepíšete.' : language === 'it' ? 'Controlliamo contratto, tasse e formalità prima della firma.' : 'We review the contract, taxes, and formalities before you sign.',
-                  },
-                  {
-                    n: '04', href: '/process#step-4',
-                    label: language === 'cs' ? 'Péče po koupí' : language === 'it' ? 'Assistenza post-acquisto' : 'Post-Purchase Support',
-                    sub: language === 'cs' ? 'Po předání klíčů pomůžeme s účty, správou i prvním provozem.' : language === 'it' ? 'Dopo le chiavi vi aiutiamo con utenze, gestione e i primi mesi.' : 'After the keys, we help with utilities, management, and the first months.',
-                  },
-                ].map(({ n, href, label, sub }, index) => (
-                  <Link key={n} href={href} data-reveal="step" style={{ '--d': `${140 + index * 90}ms` }} className="group flex flex-col gap-2 bg-transparent">
-                    <span className="text-3xl font-black leading-none text-copper-700">{n}</span>
-                    <p className="text-pretty text-base font-bold leading-snug text-gray-900">{label}</p>
-                    <p className="text-pretty text-base leading-snug text-gray-700">{sub}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <LucieBenesovaCard language={language} />
-            <ProcessEngraving />
-          </div>
-      </section>
+      <ProcessSection language={language} />
 
       {/* Testimonials Section */}
       <section data-testid="testimonials-section">

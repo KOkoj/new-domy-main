@@ -1,0 +1,165 @@
+/* Incisione plate, one scene per process step. See ProcessPlate.jsx. */
+.plate {
+  --ease-draw: cubic-bezier(0.25, 0.3, 0.15, 1); /* the hero's depth ease */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+}
+
+.svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none; /* preflight caps svg at 100% */
+  overflow: visible;
+}
+
+.svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* inks, sampled from the hero layers */
+.far { stroke: #9697a3; }
+.mid { stroke: #5f6871; }
+.near { stroke: #2f3f3e; }
+.navy { stroke: #0e152e; }
+.copper { stroke: #b8794a; }
+.svg path.lamp { fill: #f8c08a; stroke: #c48759; }
+.glow { stroke: #f3b27a; } /* the lamp's light on the stones */
+
+/* weights in plate units (about 0.9 px per unit across a 1440 px viewport) */
+.w0 { stroke-width: 0.9; }
+.w1 { stroke-width: 1.05; }
+.w2 { stroke-width: 1.25; }
+.w3 { stroke-width: 1.45; }
+.w4 { stroke-width: 1.9; }
+.w5 { stroke-width: 2.4; }
+.h0 { stroke-width: 0.72; }
+.h1 { stroke-width: 0.8; }
+.h2 { stroke-width: 0.9; }
+.h3 { stroke-width: 1.05; }
+
+/* ---------------------------------------------------------------- scenes
+   Not cut (the default): faded out, newest stage first and 0.35 s apart, then the contour is
+   rewound unseen.
+   Cut: contours draw with the dash offset, hatching fades in, each on its own delay (--d)
+   and span (--t) from the plate data. */
+.el {
+  opacity: 0;
+  --x: calc((var(--top, 5) - var(--k)) * 0.35s);
+  transition:
+    opacity 0.5s var(--ease-out) var(--x),
+    stroke-dashoffset 0s linear calc(var(--x) + 0.55s);
+}
+.ln { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+
+.s5 { --k: 5; }
+.s4 { --k: 4; }
+.s3 { --k: 3; }
+.s2 { --k: 2; }
+.s1 { --k: 1; }
+
+.plate[data-scene='1'] .s1,
+.plate[data-scene='2'] :is(.s1, .s2),
+.plate[data-scene='3'] :is(.s1, .s2, .s3),
+.plate[data-scene='4'] :is(.s1, .s2, .s3, .s4, .s5) {
+  opacity: 1;
+  transition: opacity var(--t) var(--ease-out) var(--d);
+}
+
+.plate[data-scene='1'] .ln.s1,
+.plate[data-scene='2'] .ln:is(.s1, .s2),
+.plate[data-scene='3'] .ln:is(.s1, .s2, .s3),
+.plate[data-scene='4'] .ln:is(.s1, .s2, .s3, .s4) {
+  stroke-dashoffset: 0;
+  transition:
+    opacity 0s linear var(--d),
+    stroke-dashoffset var(--t) var(--ease-draw) var(--d);
+}
+
+/* Step 02: all three houses hold at full strength, then (~3.1 s) the two not chosen step back
+   to 60 %, still visible as considered, while the chosen roof, windows and cypress tone cut in. */
+.cand {
+  transition: opacity 0.6s var(--ease-out) 0.9s;
+}
+.plate:is([data-scene='2'], [data-scene='3'], [data-scene='4']) .cand {
+  opacity: 0.6;
+  transition: opacity 1.2s var(--ease-out) 3.1s;
+}
+
+/* Step 04: the sun is off the wall; the copper course sinks under the dusk course. */
+.plate[data-scene='4'] .sun {
+  opacity: 0.22;
+  transition: opacity 1.4s var(--ease-out) 1.3s;
+}
+
+/* Reduced motion: each step is a finished, static plate, switched without animation. */
+.plate[data-reduced] :is(.el, .cand),
+.plate[data-reduced] .svg {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate :is(.el, .cand),
+  .plate .svg {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- tablet
+   The copy sits above the plate here, so the sky kept for it on desktop is cropped away. */
+@media (min-width: 640px) and (max-width: 1179px) {
+  .svg { top: -26%; height: 126%; }
+  .plate {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+  }
+}
+
+/* ---------------------------------------------------------------- phones
+   Cropped to 720 of the 1600 units and panned to each step's scene; nearer planes travel
+   further, so the pan has the hero's depth. */
+@media (max-width: 639px) {
+  .svg {
+    /* 720 of 1600 units wide; the top 180 units of sky (the desktop text space) are cut off */
+    top: -40%;
+    width: 222.2222%;
+    height: 140%;
+    transform: translate3d(var(--pan), 0, 0);
+    transition: transform 1.8s var(--ease-draw);
+  }
+  .band[data-band='0'] .svg { --pan: var(--pan0); }
+  .band[data-band='1'] .svg { --pan: var(--pan1); }
+  .band[data-band='2'] .svg { --pan: var(--pan2); }
+  .band[data-band='3'] .svg { --pan: var(--pan3); }
+  .desk { display: none; }
+  /* the crop cuts through the dusk sky: let it fade into the paper rather than end on a rule
+     (static mask, never animated) */
+  .plate {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 11%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 11%);
+  }
+  /* the plate renders at about 0.54 px per unit here: lines get a quarter pixel heavier */
+  .w0 { stroke-width: 1.4; }
+  .w1 { stroke-width: 1.6; }
+  .w2 { stroke-width: 1.9; }
+  .w3 { stroke-width: 2.2; }
+  .w4 { stroke-width: 2.9; }
+  .w5 { stroke-width: 3.5; }
+  .h0 { stroke-width: 1.1; }
+  .h1 { stroke-width: 1.25; }
+  .h2 { stroke-width: 1.4; }
+  .h3 { stroke-width: 1.6; }
+}

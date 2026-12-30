@@ -496,7 +496,6 @@ h1.text-hero {
   }
 
   .home-page-custom-border [data-reveal="rise"] { transform: translate3d(0, 16px, 0); }
-  .home-page-custom-border [data-reveal="step"] { transform: translate3d(0, 12px, 0); }
   .home-page-custom-border [data-reveal="photo"] { transform: translate3d(32px, 0, 0); }
   .home-page-custom-border [data-reveal="quote"] { transform: translate3d(0, 14px, 0); }
   .home-page-custom-border [data-reveal="row"] { transform: translate3d(16px, 0, 0); }
@@ -583,19 +582,6 @@ h1.text-hero {
 .home-page-custom-border [data-testid="hero-login-button"]:hover,
 .home-page-custom-border [data-testid="hero-process-link"]:hover {
   transform: translateY(-2px);
-}
-
-.home-page-custom-border [data-testid="how-it-works-section"] a.group :is(span, p) {
-  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.home-page-custom-border [data-testid="how-it-works-section"] a.group:hover {
-  transform: translateY(-3px);
-}
-
-.home-page-custom-border [data-testid="how-it-works-section"] a.group:hover span,
-.home-page-custom-border [data-testid="how-it-works-section"] a.group:hover p:first-of-type {
-  color: #8e5636;
 }
 
 .home-page-custom-border [data-testid="why-italy-different-grid"] > a:hover {
