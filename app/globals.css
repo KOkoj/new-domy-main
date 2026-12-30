@@ -1123,7 +1123,7 @@ body[data-contact-bar='true'] .dvi-consent {
 [data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-nav]) [data-testid="hero-section"] > div > header,
 [data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-video]) [data-testid="hero-section"] :is([data-testid="hero-video-hover-zone"], [data-testid="hero-video-entry"]),
 [data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-rest]) > :not([data-testid="hero-section"]),
-body:has([data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-rest])) .dvi-consent {
+html[data-hero-consent-lock] .dvi-consent {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -1136,9 +1136,6 @@ html[data-hero-intro-lock] body {
   overflow: hidden !important;
   overscroll-behavior: none !important;
 }
-html[data-hero-intro-lock] body {
-  padding-right: var(--hero-intro-scrollbar, 0px);
-}
 html:has([data-testid="hero-loader-fallback"]) {
   overflow: hidden;
 }
@@ -1147,4 +1144,15 @@ html:has([data-testid="hero-loader-fallback"]) {
   html[data-hero-intro-lock] body {
     touch-action: none !important;
   }
+}
+
+/* Lenis owns smooth scrolling while it is active on the homepage. */
+html[data-home-lenis] {
+  scroll-behavior: auto;
+}
+[data-testid='homepage-container'] [data-hero-animating] {
+  will-change: transform, opacity;
+}
+[data-testid='hero-loader'][data-state='leaving'] {
+  will-change: opacity;
 }

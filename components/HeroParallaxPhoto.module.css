@@ -46,10 +46,11 @@
 .layer:nth-child(3) > .intro { --iy: var(--intro-2); --idelay: 120ms; }
 .layer:nth-child(4) > .intro { --iy: var(--intro-3); --iz: calc(1 + var(--cover-intro) + var(--intro-front-zoom)); --idelay: 180ms; }
 
-/* Only while the parallax runs: each layer gets its own compositor layer, so a shift never repaints. */
-.live .layer,
-.live .sunFrame,
-.live .spotFrame { will-change: transform; }
+/* The browser composites the running transform animation of each inner layer.
+   Do not also force those large elements onto separate layers; scrolling promotes the outer layers only while the hero is visible. */
+:global([data-testid='homepage-container']:not([data-hero-sequence='complete'])) .titleDepth {
+  will-change: transform;
+}
 
 .base {
   position: absolute;

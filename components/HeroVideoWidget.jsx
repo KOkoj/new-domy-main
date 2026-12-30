@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
 import styles from './HeroVideoWidget.module.css'
-import { getHeroIntro, onHeroIntro, HERO_TIMELINE } from '@/lib/heroIntro'
+import { getHeroIntro, onHeroIntro, HERO_TIMELINE, afterHeroIntro } from '@/lib/heroIntro'
 import useHeroVideoScrollLock from './useHeroVideoScrollLock'
 import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoSeries'
 
@@ -20,7 +20,9 @@ const LOOP_SECONDS = 8
 const canHoverPlay = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 // Vertical (9:16) story widget in the bottom-right corner of the hero.
-export default function HeroVideoWidget({ language = 'cs', compact = false }) {
+export default function HeroVideoWidget({ language = 'cs', compact = false, defer = false }) {
+  const [videoEnabled, setVideoEnabled] = useState(!defer)
+  const videoEnabledRef = useRef(!defer)
   const t = LABELS[language] || LABELS.cs
   const rootRef = useRef(null)
   const backdropRef = useRef(null)
@@ -104,9 +106,25 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
     setManual(value)
   }
 
+  const enableVideo = () => {
+    if (videoEnabledRef.current) return
+    const v = videoRef.current
+    videoEnabledRef.current = true
+    if (v && !v.getAttribute('src')) {
+      v.preload = 'metadata'
+      v.src = current.src
+    }
+    setVideoEnabled(true)
+  }
+  useEffect(() => {
+    if (!defer || videoEnabledRef.current) return undefined
+    return afterHeroIntro(enableVideo)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defer])
+
   const startRestingLoop = (reset = false) => {
     const v = videoRef.current
-    if (!v) return
+    if (!v || !videoEnabledRef.current) return
     changeManual(false)
     fullRef.current = false
     v.loop = true
@@ -127,7 +145,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
 
   const startFullPreview = () => {
     const v = videoRef.current
-    if (!v) return
+    if (!v || !videoEnabledRef.current) return
     fullRef.current = true
     v.muted = true
     setMuted(true)
@@ -252,7 +270,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   const wasExpanded = useRef(false)
   useEffect(() => {
     const v = videoRef.current
-    if (!v) return
+    if (!v || !videoEnabled) return
     const closing = wasExpanded.current && !expanded
     wasExpanded.current = expanded
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -308,7 +326,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
       v.pause()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expanded, revealed])
+  }, [expanded, revealed, videoEnabled])
 
   const limitPreview = () => {
     const v = videoRef.current
@@ -431,6 +449,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   compactOpen.current = (trigger) => {
     if (expanded) return
     compactTrigger.current = trigger
+    enableVideo()
     toggleExpanded(true)
     flipFrom.current = trigger.getBoundingClientRect()
     const v = videoRef.current
@@ -730,16 +749,18 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
       data-language={language}
       data-episode={current.n}
     >
-      <div className={styles.clip}>
+      <div className={styles.clip} onClickCapture={enableVideo} onKeyDownCapture={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') enableVideo()
+      }}>
         <video
           ref={videoRef}
           className={styles.video}
-          src={current.src}
+          src={videoEnabled ? current.src : undefined}
           poster={current.poster}
           muted
           loop={!expanded && !manual}
           playsInline
-          preload="metadata"
+          preload={videoEnabled ? 'metadata' : 'none'}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEmptied={() => setPlaying(false)}
