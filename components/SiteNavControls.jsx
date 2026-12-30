@@ -40,7 +40,7 @@ export function getSiteNav(language) {
   ]
 }
 
-function useExclusiveMenu(id) {
+export function useExclusiveMenu(id) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const closeTimer = useRef(null)
@@ -105,6 +105,7 @@ function NavGroup({ group, isActive, tone, testIdPrefix }) {
         className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2 py-2 text-base font-medium leading-none transition-colors ${linkClass(active, tone)}`}
         aria-expanded={menu.open}
         aria-haspopup="menu"
+        data-active={active ? 'true' : undefined}
         onClick={() => menu.setOpen(!menu.open)}
       >
         {group.label}
@@ -156,6 +157,7 @@ export function SiteNavMenu({ language, isActive, tone = 'bar', testIdPrefix = '
             href={item.href}
             className={`relative whitespace-nowrap px-2 py-2 text-base font-medium leading-none transition-colors ${linkClass(isActive(item.href), tone)}`}
             aria-current={isActive(item.href) ? 'page' : undefined}
+            data-active={isActive(item.href) ? 'true' : undefined}
             data-testid={testIdPrefix ? `${testIdPrefix}${item.testId}-link` : undefined}
           >
             {item.label}
@@ -169,7 +171,7 @@ export function SiteNavMenu({ language, isActive, tone = 'bar', testIdPrefix = '
   )
 }
 
-const LANGUAGE_OPTIONS = [
+export const LANGUAGE_OPTIONS = [
   { id: 'cs', label: 'Čeština' },
   { id: 'en', label: 'English' },
   { id: 'it', label: 'Italiano' },

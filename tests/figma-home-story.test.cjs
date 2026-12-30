@@ -168,13 +168,17 @@ test('editorial width is an explicit readable column, unaffected by the public c
   }
 })
 
-test('sticky nav returns to the original clean layout without a concierge block', () => {
+test('sticky nav shares the hero mark and keeps quick contact separate from the contact page', () => {
   const nav = read('components/Navigation.js')
   assert.ok(!nav.includes('Concierge'))
   assert.ok(!nav.includes('showConcierge'))
   assert.ok(!fs.existsSync(path.join(root, 'components/NavigationContact.module.css')))
-  assert.match(nav, /min-\[1400px\]:flex/)
-  assert.match(nav, /sm:absolute top-0 left-0 h-14 sm:h-20 md:h-24/)
+  const styles = read('components/Navigation.module.css')
+  assert.match(styles, /solo logo\.svg/)
+  assert.match(styles, /prefers-reduced-motion: reduce/)
+  assert.match(nav, /<NavContactMenu /)
+  assert.match(nav, /href="\/contact"[^>]*data-testid="nav-contact-link"/)
+  assert.match(nav, /aria-controls="sticky-menu"/)
 })
 
 test('card clips no horizontal scrolling, keeps legible hours and offers desktop text/mobile call styling', () => {

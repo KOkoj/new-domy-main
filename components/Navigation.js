@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import NavContactMenu from './NavContactMenu'
+import styles from './Navigation.module.css'
 import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { 
@@ -19,22 +20,22 @@ import PremiumPdfComingSoonTrigger from '@/components/PremiumPdfComingSoonTrigge
 import { PREMIUM_PDFS_ENABLED } from '@/lib/featureFlags'
 import { supabase } from '@/lib/supabase'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName, getUserFirstName } from '@/lib/siteAuthUser'
-import { readLanguageFromBrowser, persistLanguage, DEFAULT_LANGUAGE, getInitialLanguage } from '@/lib/userPreferences'
-import { LanguageMenu, SiteNavMenu } from '@/components/SiteNavControls'
+import { readLanguageFromBrowser, persistLanguage, getInitialLanguage } from '@/lib/userPreferences'
+import { LanguageMenu, SiteNavMenu, LANGUAGE_OPTIONS, useExclusiveMenu } from '@/components/SiteNavControls'
 import SocialLinks from '@/components/SocialLinks'
 
 export default function Navigation({ appearAfterHero = false }) {
   const pathname = usePathname()
   const { user: siteUser } = useSiteAuthUser()
   const [user, setUser] = useState(null)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { open: isMenuOpen, setOpen: setIsMenuOpen, ref: navRef } = useExclusiveMenu('sticky-menu')
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
   const [authModalDefaultTab, setAuthModalDefaultTab] = useState('login')
   const [language, setLanguage] = useState(getInitialLanguage)
   const [isPopupBarVisible, setIsPopupBarVisible] = useState(true)
   const [isAdmin, setIsAdmin] = useState(false)
   const [isPastHero, setIsPastHero] = useState(!appearAfterHero)
-  const navRef = useRef(null)
+  const menuButton = useRef(null)
 
   const isActive = (path) => {
     if (path === '/') return pathname === '/'
@@ -70,6 +71,7 @@ export default function Navigation({ appearAfterHero = false }) {
     }
 
     update()
+    window.addEventListener('resize', update)
     window.addEventListener('scroll', update, { passive: true })
     let frame = 0
     let attempts = 0
@@ -84,6 +86,7 @@ export default function Navigation({ appearAfterHero = false }) {
     }
     attachLenis()
     return () => {
+      window.removeEventListener('resize', update)
       window.removeEventListener('scroll', update)
       cancelAnimationFrame(frame)
       window.lenis?.off?.('scroll', update)
@@ -93,7 +96,7 @@ export default function Navigation({ appearAfterHero = false }) {
   // Close mobile menu on route change
   useEffect(() => {
     setIsMenuOpen(false)
-  }, [pathname])
+  }, [pathname, isPastHero])
 
   // Same session source as the dashboard (see lib/siteAuthUser.js).
   useEffect(() => {
@@ -189,53 +192,47 @@ export default function Navigation({ appearAfterHero = false }) {
     <>
     <nav 
       ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 overflow-visible shadow-lg transition-transform duration-700 ease-in-out ${
-        navHidden ? '-translate-y-[calc(100%+6rem)] pointer-events-none shadow-none' : 'translate-y-0'
-      }`}
-      aria-hidden={navHidden ? true : undefined}
-      inert={navHidden ? '' : undefined}
-      style={{ 
-        backgroundColor: 'rgb(26, 39, 68)',
-      }} 
+      className={`${styles.nav} ${navHidden ? styles.hidden : ''}`}
+      aria-hidden={navHidden || undefined}
+      inert={navHidden}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isMenuOpen) menuButton.current?.focus()
+      }}
       data-testid="navigation-component"
     >
-      <div className="mx-auto w-full max-w-[1800px] overflow-visible px-5 pt-4 pb-3 sm:px-8 sm:pt-5 sm:pb-3 xl:px-12" data-testid="nav-container">
-        <div className="relative flex items-center gap-4" data-testid="nav-content">
-          <div className="flex shrink-0 items-center" data-testid="nav-brand-links">
-            <Link href="/" data-testid="nav-brand-link" className="relative overflow-visible">
-              <Image
-                src="/domy logo V3.svg"
-                alt="Domy v Itálii"
-                width={120}
-                height={120}
-                priority={!appearAfterHero}
-                className={`w-auto cursor-pointer z-30 relative sm:absolute top-0 left-0 h-14 sm:h-20 md:h-24 drop-shadow-[0_2px_6px_rgba(0,0,0,0.22)] ${isMenuOpen ? 'sm:opacity-0' : ''}`}
-                data-testid="nav-brand-logo"
-              />
-              <div className="hidden sm:block h-12 w-24"></div>
+      <div className={styles.container} data-testid="nav-container">
+        <div className={styles.row} data-testid="nav-content">
+          <div data-testid="nav-brand-links">
+            <Link href="/" data-testid="nav-brand-link" aria-label="Domy v Itálii">
+              <span className={styles.logo} data-testid="nav-brand-logo" />
             </Link>
           </div>
-            <SiteNavMenu
-              language={language}
-              isActive={isActive}
-              tone="bar"
-              testIdPrefix="nav-"
-              className="absolute left-1/2 top-0 hidden h-12 -translate-x-[calc(50%+4.5rem)] items-center min-[1400px]:flex"
-            />
-          
-          <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-3" data-testid="nav-user-controls">
+          <SiteNavMenu
+            language={language}
+            isActive={isActive}
+            tone="bar"
+            testIdPrefix="nav-"
+            exclude={['home', 'contact']}
+            className={styles.links}
+          />
+
+          <div className={styles.actions} data-testid="nav-user-controls">
             <LanguageMenu
               language={language}
               onChange={handleLanguageChange}
               testIdPrefix="language-option-"
-              className="hidden sm:block"
+              className={styles.language}
             />
+            <NavContactMenu language={language} triggerClassName={styles.circle} panelClassName={styles.panel} />
+            <Link href="/contact" className={styles.contact} data-testid="nav-contact-link">
+              {navLabels.contact}
+            </Link>
 
             {/* User Authentication */}
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="hidden sm:flex items-center gap-1 sm:gap-2 bg-transparent hover:bg-white/10 text-gray-200 hover:text-white rounded-full px-2 sm:px-3 py-1.5 sm:py-2 transition-all">
+                  <Button variant="ghost" className="hidden md:flex items-center gap-2 rounded-full text-white hover:bg-white/10 hover:text-white" aria-label={getUserDisplayName(user) || navLabels.dashboard}>
                     <span className="h-7 w-7 sm:h-8 sm:w-8 border border-white/20 rounded-full bg-white/10 text-white text-sm inline-flex items-center justify-center">
                       {(headerFirstName || getUserDisplayName(user) || 'U').charAt(0).toUpperCase()}
                     </span>
@@ -278,40 +275,25 @@ export default function Navigation({ appearAfterHero = false }) {
             ) : (
               <button
                 onClick={() => { setAuthModalDefaultTab('login'); setIsAuthModalOpen(true) }}
-                className="hidden sm:flex items-center gap-2 cursor-pointer rounded-full border-0 bg-[#1b2642] px-6 py-3 text-base font-medium leading-none text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)] transition-colors duration-200 hover:bg-[#243056]"
+                className={styles.circle}
+                aria-label={authButtonLabel}
+                title={authButtonLabel}
                 data-testid="login-button"
               >
-                <User className="h-4 w-4" />
-                <span>{authButtonLabel}</span>
+                <User aria-hidden="true" strokeWidth={1.6} />
               </button>
             )}
-            
-            {/* Mobile dashboard shortcut — visible when logged in, below lg */}
             {user && (
-              <Link
-                href="/dashboard"
-                className="min-[1400px]:hidden flex min-w-0 items-center gap-1.5 bg-white/10 rounded-full px-2.5 sm:px-3 py-2 text-base font-medium text-white/90 hover:text-white hover:bg-white/20 border border-white/15 transition-all duration-200"
-                data-testid="mobile-dashboard-button"
-              >
-                <LayoutDashboard className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {headerFirstName ? (
-                  <span className="max-w-[110px] truncate">{headerFirstName}</span>
-                ) : (
-                  <span className="sr-only">{navLabels.dashboard}</span>
-                )}
+              <Link href="/dashboard" className={styles.circle} aria-label={navLabels.dashboard} data-testid="mobile-dashboard-button">
+                <User aria-hidden="true" strokeWidth={1.6} />
               </Link>
             )}
-
-            <LanguageMenu
-              language={language}
-              onChange={handleLanguageChange}
-              testIdPrefix="mobile-language-option-"
-              className="sm:hidden"
-            />
-
-            {/* Mobile menu button */}
             <button
-              className="min-[1400px]:hidden shrink-0 p-1.5 sm:p-2 rounded-lg cursor-pointer text-gray-200 hover:text-white hover:bg-white/10 transition-colors duration-200"
+              ref={menuButton}
+              className={`${styles.circle} ${styles.burger}`}
+              aria-label={language === 'it' ? 'Menù' : 'Menu'}
+              aria-expanded={isMenuOpen}
+              aria-controls="sticky-menu"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               data-testid="mobile-menu-button"
             >
@@ -322,12 +304,21 @@ export default function Navigation({ appearAfterHero = false }) {
         
         {/* Mobile menu */}
         <div 
-          className={`relative z-40 min-[1400px]:hidden overflow-hidden transition-all duration-200 ease-out ${
-            isMenuOpen ? 'max-h-[calc(100dvh-4rem)] opacity-100' : 'max-h-0 opacity-0'
-          }`}
+          id="sticky-menu"
+          hidden={!isMenuOpen}
+          className={styles.drawer}
           data-testid="mobile-menu"
         >
-          <div className="flex flex-col space-y-1 pt-4 pb-6 mt-3 border-t border-white/10 overflow-y-auto max-h-[calc(100dvh-6rem)]" data-testid="mobile-menu-links">
+          <div className="flex flex-col space-y-1 pb-6 overflow-y-auto max-h-[calc(100dvh-80px)]" data-lenis-prevent="" data-testid="mobile-menu-links">
+            <div className="md:hidden flex gap-2 py-3">
+              {LANGUAGE_OPTIONS.map(({ id, label }) => (
+                <button key={id} aria-pressed={language === id} onClick={() => handleLanguageChange(id)}
+                  className="flex-1 rounded-full border border-white/25 py-2 text-sm text-white aria-pressed:bg-[#f4b57e] aria-pressed:text-[#0e152e]"
+                  data-testid={`mobile-language-option-${id}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
             {[
               { href: '/', label: navLabels.home, testId: 'mobile-home-link' },
               { href: '/properties', label: navLabels.properties, testId: 'mobile-properties-link' },
