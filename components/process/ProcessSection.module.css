@@ -1,120 +1,70 @@
-/* Homepage process. Composition after the hero: a full-bleed engraved plate with the active
-   step set into its open sky, the four steps as a quiet index rail under the plate.
-   Type follows the hero: Manrope, regular and light, tight tracking, no small caps. */
+/* Homepage process. Desktop: a plain split, the four steps on the left (the active one in
+   navy with its progress hairline), the active step's engraved plate on the right.
+   Phones: heading, plate, a numbered rail, the active step's text.
+   Type follows the hero: Manrope, regular and medium, tight tracking, no small caps. */
 .section {
-  --gutter: 1.25rem; /* matches the homepage wrapper padding, so the plate can bleed */
+  --gutter: 1.25rem; /* matches the homepage wrapper padding, so the phone plate can bleed */
   --navy: #0e152e;
   --ink: #1d2538;
   --ink-soft: #4a5265;
+  --muted: #6b7280;
   --copper: #8e5636;
   --copper-line: #b8794a;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
   width: 100%;
   font-family: var(--font-manrope), sans-serif;
 }
 @media (min-width: 640px) { .section { --gutter: 2rem; } }
-@media (min-width: 1280px) { .section { --gutter: 10rem; } }
 
-/* ---------------------------------------------------------------- stage: plate + copy */
-.stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
+/* on phones the text column dissolves so its parts can sit around the plate */
+.text { display: contents; }
 
-.plateBox {
-  position: relative;
-  order: 2;
-  margin-inline: calc(-1 * var(--gutter));
-  margin-top: 1.75rem;
-  aspect-ratio: 720 / 450;
-  touch-action: pan-y;
-}
-
-.copy {
-  order: 1;
-}
-
-.intro,
+.title,
 .slideTitle {
   font-family: var(--font-manrope), sans-serif; /* headings default to Sora site-wide */
 }
 
-.intro {
-  max-width: 30rem;
-  font-size: 1.0625rem;
-  font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.005em;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-/* the four step texts share one cell, so the block never changes height */
-.slides {
-  display: grid;
-  margin-top: 1rem;
-}
-
-.slide {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 0.5rem, 0);
-  transition:
-    opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0s linear 0.35s;
-}
-.slide[data-active] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 0.7s var(--ease) 0.2s,
-    transform 0.9s var(--ease) 0.2s,
-    visibility 0s;
-}
-
-.slideTitle {
-  font-size: 2.375rem;
+.title {
+  order: 1;
+  max-width: 22rem;
+  font-size: 1.75rem;
   font-weight: 400;
-  line-height: 1.06;
+  line-height: 1.14;
   letter-spacing: -0.03em;
   color: var(--navy);
   text-wrap: balance;
 }
 
-.slideText {
-  max-width: 30rem;
-  margin-top: 0.875rem;
-  font-size: 1.125rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-  text-wrap: pretty;
-}
-
-/* ---------------------------------------------------------------- rail */
-.rail {
+/* ---------------------------------------------------------------- plate */
+.plateBox {
+  position: relative;
+  order: 2;
+  margin-inline: calc(-1 * var(--gutter));
   margin-top: 1.25rem;
+  aspect-ratio: 800 / 640;
+  touch-action: pan-y;
 }
 
+/* ---------------------------------------------------------------- steps */
 .steps {
+  order: 3;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .tab {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.875rem;
   align-items: baseline;
-  gap: 0.75rem;
   width: 100%;
   min-height: 3rem;
-  padding-top: 1rem;
+  padding-top: 0.875rem;
   text-align: left;
   cursor: pointer;
 }
@@ -125,7 +75,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(14, 21, 46, 0.18);
+  background: rgba(14, 21, 46, 0.16);
 }
 
 .fill {
@@ -148,11 +98,11 @@
 }
 
 .num {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
-  color: #6b7280;
+  color: var(--muted);
   transition: color 0.4s var(--ease);
 }
 
@@ -161,17 +111,92 @@
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.01em;
-  color: #5b6275;
-  text-wrap: pretty;
+  color: var(--ink-soft);
+  text-wrap: balance;
   transition: color 0.4s var(--ease);
+}
+
+.desc {
+  grid-column: 2;
+  max-width: 26rem;
+  margin-top: 0.375rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  text-wrap: pretty;
+  transition: color 0.5s var(--ease);
 }
 
 .tab:hover .label,
 .tab:hover .num { color: var(--navy); }
 .step[data-active] .num { color: var(--copper); }
 .step[data-active] .label { color: var(--navy); }
+.step[data-active] .desc { color: var(--ink); }
 
+/* phones: the rail carries only the numbers; names and texts are read below it */
+@media (max-width: 959px) {
+  .label,
+  .desc {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------------------------------------------------------------- phone caption */
+/* the four texts share one cell, so the block never changes height */
+.caption {
+  order: 4;
+  display: grid;
+  margin-top: 1rem;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0.375rem, 0);
+  transition:
+    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.3s;
+}
+.slide[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  /* in a beat after the old plate starts to lift, with the new plate's first lines */
+  transition:
+    opacity 0.6s var(--ease) 0.35s,
+    transform 0.8s var(--ease) 0.35s,
+    visibility 0s;
+}
+
+.slideTitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+}
+
+.slideText {
+  max-width: 30rem;
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- actions */
 .actions {
+  order: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -226,46 +251,62 @@
   .slide, .slide[data-active] { transition: none; transform: none; }
 }
 
-/* phones: the rail shows the numbers; the active step's name is in the copy above the plate */
-@media (max-width: 639px) {
-  .label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 /* ---------------------------------------------------------------- tablet */
-@media (min-width: 640px) {
-  .slideTitle { font-size: 3rem; }
-  .plateBox { aspect-ratio: 1600 / 500; margin-top: 2rem; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; row-gap: 0.5rem; }
+@media (min-width: 640px) and (max-width: 959px) {
+  .title { font-size: 2.25rem; max-width: 30rem; }
+  .plateBox { margin-inline: 0; margin-top: 1.5rem; }
+  .slideTitle { font-size: 1.875rem; }
 }
 
-/* ---------------------------------------------------------------- desktop
-   The copy moves into the plate's sky, top left, where the dusk keeps the paper clear. */
-@media (min-width: 1180px) {
-  .plateBox { margin-top: 0; aspect-ratio: 1600 / 630; }
-  .copy {
-    position: absolute;
-    top: clamp(0.5rem, 2.2vw, 2.5rem);
-    left: 0;
-    z-index: 1;
-    width: min(38rem, 44vw);
+/* ---------------------------------------------------------------- desktop: the split */
+@media (min-width: 960px) {
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    align-items: center;
   }
-  .slides { margin-top: 1.25rem; }
-  .slideTitle { font-size: clamp(2.75rem, 3.6vw, 4rem); }
-  .slideText { margin-top: 1rem; font-size: clamp(1.125rem, 1.2vw, 1.3125rem); max-width: 31rem; }
 
-  .rail {
+  .text {
     display: flex;
-    align-items: flex-start;
-    gap: 3rem;
-    margin-top: 1.5rem;
+    flex-direction: column;
   }
-  .steps { flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2rem; }
-  .actions { flex-shrink: 0; margin-top: 0.25rem; gap: 2rem; }
+
+  .title {
+    max-width: 26rem;
+    font-size: clamp(2rem, 2.6vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  .plateBox {
+    margin: 0;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .tab {
+    padding: 1.125rem 0 1.25rem;
+    column-gap: 1.125rem;
+  }
+
+  .label { font-size: clamp(1.1875rem, 1.35vw, 1.375rem); }
+
+  /* the list closes with a hairline of its own (not a button border: the homepage styles those) */
+  .steps::after {
+    content: '';
+    height: 1px;
+    background: rgba(14, 21, 46, 0.16);
+  }
+
+  .caption { display: none; }
+
+  .actions {
+    justify-content: flex-start;
+    gap: 2rem;
+    margin-top: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
 }

@@ -1,0 +1,116 @@
+/* Incisione plates, one per process step. See ProcessPlates.jsx. */
+.plates {
+  --ease-draw: cubic-bezier(0.25, 0.3, 0.15, 1); /* the hero's depth ease */
+  --ease-lift: cubic-bezier(0.4, 0, 1, 1);
+  --k: 1; /* line weight factor; thin plates on small screens get a heavier burin */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none; /* preflight caps svg at 100% */
+  overflow: visible;
+}
+
+.svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* inks, sampled from the hero layers */
+.far { stroke: #9a9ca8; }
+.mid { stroke: #646d78; }
+.near { stroke: #34424a; }
+.navy { stroke: #0e152e; }
+.blue { stroke: #3d4f6e; }
+.copper { stroke: #b8794a; }
+.svg path.lamp { fill: #f8c08a; stroke: none; }
+.svg path.glow { fill: #f3b27a; fill-opacity: 0.35; stroke: none; }
+
+/* weights in plate units (about 0.8 px per unit in the desktop column) */
+.w0 { stroke-width: calc(0.8 * var(--k)); }
+.w1 { stroke-width: calc(1 * var(--k)); }
+.w2 { stroke-width: calc(1.2 * var(--k)); }
+.w3 { stroke-width: calc(1.45 * var(--k)); }
+.w4 { stroke-width: calc(1.8 * var(--k)); }
+.w5 { stroke-width: calc(2.3 * var(--k)); }
+.h0 { stroke-width: calc(0.6 * var(--k)); }
+.h1 { stroke-width: calc(0.7 * var(--k)); }
+.h2 { stroke-width: calc(0.82 * var(--k)); }
+.h3 { stroke-width: calc(0.95 * var(--k)); }
+
+@media (max-width: 959px) {
+  .plates { --k: 1.3; }
+}
+
+/* ---------------------------------------------------------------- the cut
+   Resting state (no animation) is the finished plate. Entry: contours draw along their own
+   path, tone and lamp light ink in after the contour that frames them. */
+.ln { stroke-dasharray: 1 1; }
+
+.layer[data-phase='in'] .ln {
+  animation: draw var(--t) var(--ease-draw) var(--in) both;
+}
+.layer[data-phase='in'] .ht {
+  animation: ink 0.55s var(--ease-draw) calc(var(--in) + 0.12s) both;
+}
+.layer[data-phase='in'] .fl {
+  animation: ink 0.9s var(--ease-draw) calc(var(--in) + 0.1s) both;
+}
+
+/* Exit: contours rewind in their drawing direction (the burin lifting off), tone fades;
+   far marks first, all within about 0.8 s, so the new plate starts on clean paper. */
+.layer[data-phase='out'] {
+  animation: hold 0.84s linear both; /* its end removes the layer */
+}
+.layer[data-phase='out'] .ln {
+  animation: lift 0.5s var(--ease-lift) var(--out) both;
+}
+.layer[data-phase='out'] :is(.ht, .fl) {
+  animation: fade 0.38s var(--ease-lift) var(--out) both;
+}
+/* a plate interrupted while still being cut leaves whole */
+.layer[data-phase='cut'] {
+  animation: fade 0.36s var(--ease-lift) both;
+}
+
+.plates[data-active='false'] :is(.layer, .layer path) {
+  animation-play-state: paused;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lift {
+  from { stroke-dashoffset: 0; opacity: 1; }
+  70% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes ink {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade {
+  to { opacity: 0; }
+}
+@keyframes hold {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer, .layer path { animation: none !important; }
+}

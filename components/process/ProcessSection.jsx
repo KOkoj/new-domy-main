@@ -5,12 +5,13 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import styles from './ProcessSection.module.css'
 
-// The plate's path data is large; it is fetched only once the section is near the viewport.
-const ProcessPlate = dynamic(() => import('./ProcessPlate'), { ssr: false })
+// Four engraved plates, one per step. The renderer and each plate's path data are fetched only
+// once the section is near the viewport (the earlier single-scene plate lives in ./legacy).
+const ProcessPlates = dynamic(() => import('./ProcessPlates'), { ssr: false })
 
-// How long each step stays before the next one (ms). Step 04 holds a little longer: dusk and
-// the lit window come last.
-const HOLD = [5200, 5600, 5600, 6200]
+// How long each step stays before the next one (ms), counted from the step change. The new
+// plate takes about 3 s to be cut, so each one rests on the paper for 2-3 s.
+const HOLD = [5400, 5800, 5800, 6200]
 
 const COPY = {
   cs: {
@@ -89,7 +90,7 @@ export default function ProcessSection({ language = 'cs' }) {
     const root = rootRef.current
     const stage = stageRef.current
     if (!root || !stage) return undefined
-    // Fetch and mount the plate a viewport ahead; run the steps only while the plate is seen.
+    // Fetch and mount the plates a viewport ahead; run the steps only while the plate is seen.
     const nearIo = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setNear(true); nearIo.disconnect() }
     }, { rootMargin: '100% 0px' })
@@ -111,7 +112,9 @@ export default function ProcessSection({ language = 'cs' }) {
 
   // The active step's progress line is a CSS animation; its end advances the plate, and pausing
   // it (off-screen, hover, focus, the pause button) pauses the step with no timer left running.
-  const onProgressEnd = () => goTo(step + 1)
+  const onProgressEnd = (event) => {
+    if (event.target === event.currentTarget) goTo(step + 1)
+  }
 
   const onKeyDown = (event) => {
     const keys = { ArrowRight: step + 1, ArrowDown: step + 1, ArrowLeft: step - 1, ArrowUp: step - 1, Home: 0, End: 3 }
@@ -143,8 +146,7 @@ export default function ProcessSection({ language = 'cs' }) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(step + (dx < 0 ? 1 : -1))
   }
 
-  const scene = started || reduced ? step + 1 : 0
-  // Reading the copy or the step list holds the current step; hovering the plate does not.
+  // Reading the steps holds the current one; hovering the plate does not.
   const hoverPause = {
     onPointerEnter: (e) => { if (e.pointerType === 'mouse') setHovered(true) },
     onPointerLeave: () => setHovered(false),
@@ -161,33 +163,11 @@ export default function ProcessSection({ language = 'cs' }) {
       onFocus={onFocus}
       onBlur={onBlur}
     >
-      <div className={styles.stage}>
-        <div
-          ref={stageRef}
-          className={styles.plateBox}
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={() => { swipe.current = null }}
-        >
-          {near && <ProcessPlate scene={scene} reduced={reduced} />}
-        </div>
+      <div className={styles.text}>
+        <h2 id="process-title" className={styles.title}>{t.title}</h2>
 
-        <div className={styles.copy} {...hoverPause}>
-          <h2 id="process-title" className={styles.intro}>{t.title}</h2>
-          <div className={styles.slides}>
-            {t.items.map(([label, sub], index) => (
-              <div key={index} className={styles.slide} data-active={index === step ? 'true' : undefined} id={`process-step-${index + 1}`}>
-                <h3 className={styles.slideTitle}>{label}</h3>
-                <p className={styles.slideText}>{sub}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.rail}>
         <ol ref={listRef} className={styles.steps} aria-label={t.steps} onKeyDown={onKeyDown} {...hoverPause} data-testid="process-steps">
-          {t.items.map(([label], index) => {
+          {t.items.map(([label, sub], index) => {
             const active = index === step
             return (
               <li key={index} className={styles.step} data-active={active ? 'true' : undefined}>
@@ -195,7 +175,6 @@ export default function ProcessSection({ language = 'cs' }) {
                   type="button"
                   className={styles.tab}
                   aria-current={active ? 'step' : undefined}
-                  aria-describedby={`process-step-${index + 1}`}
                   onClick={() => goTo(index)}
                   data-testid={`process-step-${index + 1}`}
                 >
@@ -209,13 +188,26 @@ export default function ProcessSection({ language = 'cs' }) {
                       />
                     )}
                   </span>
-                  <span className={styles.num}>{String(index + 1).padStart(2, '0')}</span>
+                  <span className={styles.num} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <span className={styles.label}>{label}</span>
+                  <span className={styles.desc}>{sub}</span>
                 </button>
               </li>
             )
           })}
         </ol>
+
+        {/* phones: the active step's text, under the numbered rail (the list above holds it for
+            assistive tech, so this copy is presentational) */}
+        <div className={styles.caption} aria-hidden="true">
+          {t.items.map(([label, sub], index) => (
+            <div key={index} className={styles.slide} data-active={index === step ? 'true' : undefined}>
+              <p className={styles.slideTitle}>{label}</p>
+              <p className={styles.slideText}>{sub}</p>
+            </div>
+          ))}
+        </div>
+
         <div className={styles.actions}>
           {!reduced && (
             <button type="button" className={styles.pause} aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)} data-testid="process-pause">
@@ -224,6 +216,16 @@ export default function ProcessSection({ language = 'cs' }) {
           )}
           <Link href="/process" className={styles.more}>{t.more}</Link>
         </div>
+      </div>
+
+      <div
+        ref={stageRef}
+        className={styles.plateBox}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => { swipe.current = null }}
+      >
+        {near && <ProcessPlates step={started || reduced ? step : 0} reduced={reduced} active={inView && !pageHidden} />}
       </div>
     </section>
   )
