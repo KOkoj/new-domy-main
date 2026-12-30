@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './HeroParallaxPhoto.module.css'
-import { announceHeroIntro } from '@/lib/heroIntro'
+import { announceHeroIntro, getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
 
 // The hero photo split into four depth layers, far to near. As the hero scrolls out, the far layers
 // lag and the near ones lead. The shift amounts per breakpoint live in app/HomeHero.module.css.
@@ -168,6 +168,160 @@ export default function HeroParallaxPhoto() {
     }
   }, [])
 
+  // Mobile intro: a visual copy rises behind the distant slope and the nearer landscape layers.
+  // An inverse mask of those layers reproduces their occlusion while keeping the text above the dark overlays.
+  useEffect(() => {
+    const root = rootRef.current
+    const heroCard = root?.parentElement?.parentElement
+    const title = heroCard?.querySelector('[data-testid="hero-title"]')
+    if (!root || !heroCard || !title) return undefined
+
+    const mobile = window.matchMedia('(max-width: 639px) and (min-height: 481px)')
+    const reduce = window.matchMedia(REDUCED_MOTION)
+    let stage = null
+    let animation = null
+    let timer = 0
+    let frameId = 0
+    let finished = false
+
+    const end = () => {
+      if (finished) return
+      finished = true
+      window.clearTimeout(timer)
+      window.cancelAnimationFrame(frameId)
+      animation?.cancel()
+      stage?.remove()
+      stage = null
+      if (title.dataset.depthIntro) title.dataset.depthIntro = 'done'
+      off()
+    }
+
+    const sync = () => {
+      const intro = getHeroIntro()
+      if (reduce.matches || !mobile.matches || intro.status === 'skipped') {
+        end()
+        return
+      }
+      if (intro.status !== 'started' || stage || finished) return
+      const elapsed = performance.now() - intro.at
+      if (elapsed >= 2000) {
+        end()
+        return
+      }
+
+      const rect = title.getBoundingClientRect()
+      const frame = heroCard.getBoundingClientRect()
+      const ns = 'http://www.w3.org/2000/svg'
+      const make = (name, attrs = {}) => {
+        const el = document.createElementNS(ns, name)
+        for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value))
+        return el
+      }
+      const suffix = Math.random().toString(36).slice(2)
+      const maskId = 'hero-title-mask-' + suffix
+      const filterId = 'hero-title-invert-' + suffix
+      const bounds = { x: 0, y: 0, width: frame.width, height: frame.height }
+      const svg = make('svg', { width: frame.width, height: frame.height, 'aria-hidden': 'true' })
+      svg.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none')
+      const defs = make('defs')
+      const filter = make('filter', { id: filterId, filterUnits: 'userSpaceOnUse', ...bounds, 'color-interpolation-filters': 'sRGB' })
+      const transfer = make('feComponentTransfer')
+      transfer.appendChild(make('feFuncA', { type: 'table', tableValues: '1 0' }))
+      filter.appendChild(transfer)
+      const mask = make('mask', { id: maskId, maskUnits: 'userSpaceOnUse', ...bounds })
+      mask.style.maskType = 'alpha'
+      const group = make('g', { filter: 'url(#' + filterId + ')' })
+      const shapes = [...root.querySelectorAll('[data-depth]')]
+        .filter((layer) => layer.dataset.depth !== '0')
+        .map((layer) => {
+          const img = layer.querySelector('img')
+          const shape = make('image', { href: img.currentSrc || img.src, preserveAspectRatio: 'none' })
+          group.appendChild(shape)
+          return { img, shape, position: getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100) }
+        })
+      mask.appendChild(group)
+      defs.appendChild(filter)
+      defs.appendChild(mask)
+      svg.appendChild(defs)
+
+      stage = document.createElement('div')
+      stage.className = styles.titleStage
+      stage.dataset.testid = 'hero-title-intro'
+      stage.setAttribute('aria-hidden', 'true')
+      const masked = document.createElement('div')
+      masked.className = styles.titleMask
+      masked.style.mask = 'url(#' + maskId + ')'
+      masked.style.webkitMaskImage = 'url(#' + maskId + ')'
+
+      const copy = title.cloneNode(true)
+      copy.removeAttribute('data-testid')
+      copy.className = [...title.classList].filter((name) => !name.includes('HomeHero_enter__')).join(' ') + ' ' + styles.titleDepth
+      Object.assign(copy.style, {
+        left: (rect.left - frame.left) + 'px',
+        top: (rect.top - frame.top) + 'px',
+        width: rect.width + 'px',
+        margin: '0',
+      })
+      for (const name of ['--lead', '--room', '--lead-em']) {
+        copy.style.setProperty(name, getComputedStyle(title).getPropertyValue(name))
+      }
+      masked.appendChild(copy)
+      stage.appendChild(svg)
+      stage.appendChild(masked)
+      heroCard.appendChild(stage)
+      title.dataset.depthIntro = 'running'
+
+      const updateMask = () => {
+        const base = heroCard.getBoundingClientRect()
+        for (const { img, shape, position } of shapes) {
+          const r = img.getBoundingClientRect()
+          if (!img.naturalWidth || !img.naturalHeight) continue
+          const scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight)
+          const width = img.naturalWidth * scale
+          const height = img.naturalHeight * scale
+          shape.setAttribute('x', String(r.left - base.left + (r.width - width) * position[0]))
+          shape.setAttribute('y', String(r.top - base.top + (r.height - height) * position[1]))
+          shape.setAttribute('width', String(width))
+          shape.setAttribute('height', String(height))
+        }
+        frameId = window.requestAnimationFrame(updateMask)
+      }
+      updateMask()
+
+      const distance = Math.max(rect.height + 130, frame.height * 0.25)
+      animation = copy.animate([
+        { transform: 'translate3d(0, ' + distance + 'px, 0)' },
+        { transform: 'translate3d(0, 0, 0)' },
+      ], {
+        duration: 2000,
+        easing: 'cubic-bezier(0.25, 0.3, 0.15, 1)',
+        fill: 'both',
+      })
+      animation.currentTime = Math.max(0, elapsed)
+      animation.onfinish = end
+      timer = window.setTimeout(end, 2400 - elapsed)
+    }
+
+    const off = onHeroIntro(sync)
+    const preference = () => {
+      if (reduce.matches || !mobile.matches) end()
+    }
+    function endResize() {
+      if (stage) end()
+    }
+    reduce.addEventListener('change', preference)
+    mobile.addEventListener('change', preference)
+    window.addEventListener('resize', endResize)
+    sync()
+    return () => {
+      end()
+      reduce.removeEventListener('change', preference)
+      mobile.removeEventListener('change', preference)
+      window.removeEventListener('resize', endResize)
+      if (!root.isConnected) delete title.dataset.depthIntro
+    }
+  }, [])
+
   // Scroll: progress 0 while the hero top is at or below the viewport top, 1 once its bottom reaches it.
   // Lenis emits its scroll event right after it moves the page inside its own animation frame, so the
   // layers are written in that same frame. Without Lenis (or before it exists) native scroll events drive it.
@@ -276,7 +430,7 @@ export default function HeroParallaxPhoto() {
         })}
       </div>
       <noscript>
-        <style>{'[data-testid="hero-parallax"]>div{opacity:1!important;animation:none!important}'}</style>
+        <style>{'[data-testid="hero-parallax"]>div{opacity:1!important;animation:none!important}[data-testid="hero-title"]{opacity:1!important;visibility:visible!important;animation:none!important}'}</style>
       </noscript>
       <div className={styles.sunFrame} data-follow aria-hidden="true">
         <div className={styles.intro}>

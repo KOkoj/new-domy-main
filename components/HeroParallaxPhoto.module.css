@@ -192,3 +192,25 @@
     );
   }
 }
+
+/* The introductory headline is masked by the landscape layers above the sky. */
+.titleStage {
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+}
+.titleMask {
+  position: absolute;
+  inset: 0;
+}
+.titleDepth {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+}
+.titleDepth > * { animation: none; }
+
+@media (max-width: 768px) {
+  .titleStage, .titleMask { max-width: none; }
+}

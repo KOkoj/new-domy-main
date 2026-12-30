@@ -870,3 +870,99 @@
     text-wrap: wrap;
   }
 }
+
+
+/* Portrait phones: more room around the content. The headline keeps its previous size
+   and sits in the sky, above the clean edge of the distant slope. */
+@media (max-width: 639px) and (min-height: 481px) {
+  .hero {
+    --pad: 28px;
+    --mobile-bottom: 38px;
+    --gap: 20px;
+    --widget-w: 98px;
+    --mobile-video-h: 262px;
+  }
+  .copy { padding-bottom: var(--mobile-bottom); }
+  .copy > div {
+    grid-template-rows: auto minmax(calc(var(--mobile-video-h) - 2 * var(--cta-h) - 16px), auto) auto;
+  }
+  .title {
+    position: absolute;
+    top: calc(23svh - 76px);
+    left: var(--pad);
+    width: calc(100vw - 2 * var(--pad));
+    --room: calc(100vw - 44px);
+    margin-bottom: 0;
+  }
+  .hero .titleSupport {
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .hero .copy .ctaWrap { gap: 16px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero:has([data-testid='hero-parallax'][data-intro='pending']) .title {
+      animation: heroTitleWait 1ms 4800ms both;
+    }
+    .hero .title[data-depth-intro='running'] {
+      animation: none;
+      visibility: hidden;
+    }
+    .hero .title[data-depth-intro='done'] { animation: none; }
+  }
+}
+
+@media (max-width: 374px) and (min-height: 481px) {
+  .hero {
+    --pad: 26px;
+    --mobile-bottom: 34px;
+    --gap: 18px;
+    --widget-w: 94px;
+    --mobile-video-h: 270px;
+  }
+  .hero .titleSupport { line-height: 1.55; }
+}
+@media (max-width: 359px) and (min-height: 481px) {
+  .hero { --pad: 24px; --widget-w: 78px; --gap: 16px; }
+}
+
+@keyframes heroTitleWait {
+  0%, 99.9% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 639px) and (min-height: 481px) {
+  /* Keep the existing navigation width so its controls still fit on narrow phones. */
+  .header { padding-left: 22px; padding-right: 22px; }
+  .shade {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 21, 46, 0.52) 0%,
+      rgba(14, 21, 46, 0.515) 3%,
+      rgba(14, 21, 46, 0.509) 6%,
+      rgba(14, 21, 46, 0.504) 9%,
+      rgba(14, 21, 46, 0.499) 12%,
+      rgba(14, 21, 46, 0.494) 15%,
+      rgba(14, 21, 46, 0.488) 18%,
+      rgba(14, 21, 46, 0.483) 21%,
+      rgba(14, 21, 46, 0.478) 24%,
+      rgba(14, 21, 46, 0.472) 27%,
+      rgba(14, 21, 46, 0.467) 30%,
+      rgba(14, 21, 46, 0.462) 33%,
+      rgba(14, 21, 46, 0.449) 36%,
+      rgba(14, 21, 46, 0.347) 39%,
+      rgba(14, 21, 46, 0.169) 42%,
+      rgba(14, 21, 46, 0.032) 45%,
+      rgba(14, 21, 46, 0) 48%
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero:has([data-testid='hero-parallax'][data-intro='pending']) .title {
+      animation: heroTitleWait 4800ms linear both;
+    }
+  }
+  @media (max-height: 640px) {
+    .title { top: calc(22svh - 65px); }
+  }
+}

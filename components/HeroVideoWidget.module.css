@@ -1141,3 +1141,11 @@
     height: var(--mobile-video-h, calc(var(--widget-w) * 16 / 9));
   }
 }
+
+@media (max-width: 639px) and (min-height: 481px) {
+  .hoverZone > .widget:not(.expanded):not(.mini) {
+    --inset: var(--pad, 22px);
+    bottom: var(--mobile-bottom, var(--pad, 22px));
+  }
+  .cardSlot { bottom: var(--mobile-bottom, var(--pad, 22px)); }
+}
