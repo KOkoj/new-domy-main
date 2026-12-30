@@ -1,0 +1,92 @@
+/* Incisione plate. Placed as a grid item of the process section: below the steps and the
+   Lucie card on desktop, between the steps and the card on phones. */
+.plate {
+  position: relative;
+  grid-row: 2;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint;
+}
+
+@media (min-width: 1024px) {
+  .plate { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1280px) {
+  /* the section grid uses a 7rem gap; the plate sits closer under the steps */
+  .plate { margin-top: -3rem; }
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+}
+
+.inview .band { will-change: transform; }
+
+.svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none; /* preflight caps svg at 100% */
+  overflow: visible;
+}
+
+.svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* contours: drawn with the dash offset; at rest (server markup) fully drawn */
+.ln { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+
+/* inks, sampled from the hero layers */
+.far { stroke: #9697a3; }
+.mid { stroke: #5f6871; }
+.near { stroke: #2f3f3e; }
+.navy { stroke: #0e152e; }
+.copper { stroke: #b8794a; }
+.svg path.lamp { fill: #f8c08a; stroke: #c48759; }
+
+/* weights in plate units (about 0.76 px per unit at the 1217 px container) */
+.w0 { stroke-width: 0.9; }
+.w1 { stroke-width: 1.05; }
+.w2 { stroke-width: 1.25; }
+.w3 { stroke-width: 1.45; }
+.w4 { stroke-width: 1.9; }
+.w5 { stroke-width: 2.4; }
+.h0 { stroke-width: 0.72; }
+.h1 { stroke-width: 0.8; }
+.h2 { stroke-width: 0.9; }
+.h3 { stroke-width: 1.05; }
+
+@media (max-width: 639px) {
+  /* full bleed, cropped onto the knoll, the house and the castle hill (plate x 860–1580) */
+  .plate {
+    width: auto;
+    margin-inline: -1.25rem;
+    aspect-ratio: 720 / 400;
+  }
+  .svg {
+    width: 222.2222%;
+    left: -119.4444%;
+  }
+  .desk { display: none; }
+  /* the plate renders at about 0.54 px per unit here: lines get a quarter pixel heavier */
+  .w0 { stroke-width: 1.4; }
+  .w1 { stroke-width: 1.6; }
+  .w2 { stroke-width: 1.9; }
+  .w3 { stroke-width: 2.2; }
+  .w4 { stroke-width: 2.9; }
+  .w5 { stroke-width: 3.5; }
+  .h0 { stroke-width: 1.1; }
+  .h1 { stroke-width: 1.25; }
+  .h2 { stroke-width: 1.4; }
+  .h3 { stroke-width: 1.6; }
+}
