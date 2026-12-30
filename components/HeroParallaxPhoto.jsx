@@ -23,6 +23,11 @@ const LAYERS = [0, 1, 2, 3].map((n) => ({
 const SIZES = '150vw'
 const ALT = 'Mlha a dům v toskánské krajině'
 
+// Normalized upper contour of the far slope, layer 1.
+const FAR_SLOPE = [0.5592, 0.5615, 0.558, 0.5569, 0.5569, 0.5569, 0.5545, 0.5533, 0.5498, 0.5487, 0.5463, 0.5428, 0.5404, 0.5369, 0.5346, 0.5322, 0.5287, 0.5252, 0.5193, 0.5158, 0.51, 0.5041, 0.4982, 0.4959, 0.4924, 0.4889, 0.4842, 0.4807, 0.476, 0.4725, 0.4654, 0.4607, 0.4572, 0.4513, 0.4373, 0.4302, 0.4326, 0.4396, 0.449, 0.4525, 0.4373, 0.4256, 0.4232, 0.4232, 0.422, 0.422, 0.4232, 0.4256, 0.4256, 0.4256, 0.4279, 0.4291, 0.4279, 0.4291, 0.4291, 0.4302, 0.4302, 0.4314, 0.4314, 0.4314, 0.4314, 0.4326, 0.4326, 0.4326, 0.4314]
+// Overlap below the edge, as a fraction of the headline font size.
+const FAR_SLOPE_OVERLAP = 0.12
+
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -168,8 +173,8 @@ export default function HeroParallaxPhoto() {
     }
   }, [])
 
-  // Mobile intro: a visual copy rises behind the distant slope and the nearer landscape layers.
-  // An inverse mask of those layers reproduces their occlusion while keeping the text above the dark overlays.
+  // Mobile: keep a visual copy of the headline behind the landscape, during the intro and at rest.
+  // An inverse mask reproduces the layers' occlusion while keeping the text above the dark overlays.
   useEffect(() => {
     const root = rootRef.current
     const heroCard = root?.parentElement?.parentElement
@@ -180,37 +185,48 @@ export default function HeroParallaxPhoto() {
     const reduce = window.matchMedia(REDUCED_MOTION)
     let stage = null
     let animation = null
-    let timer = 0
     let frameId = 0
-    let finished = false
+    let update = null
+    let renderedLanguage = ''
+    let disposed = false
 
-    const end = () => {
-      if (finished) return
-      finished = true
-      window.clearTimeout(timer)
+    const clear = () => {
       window.cancelAnimationFrame(frameId)
+      frameId = 0
       animation?.cancel()
+      animation = null
       stage?.remove()
       stage = null
-      if (title.dataset.depthIntro) title.dataset.depthIntro = 'done'
-      off()
+      update = null
+      title.style.removeProperty('top')
+      delete title.dataset.depthIntro
+    }
+
+    const refresh = () => {
+      if (disposed) return
+      if (stage) update(true)
     }
 
     const sync = () => {
+      if (disposed) return
       const intro = getHeroIntro()
-      if (reduce.matches || !mobile.matches || intro.status === 'skipped') {
-        end()
+      if (!mobile.matches) {
+        if (stage) clear()
         return
       }
-      if (intro.status !== 'started' || stage || finished) return
-      const elapsed = performance.now() - intro.at
-      if (elapsed >= 2000) {
-        end()
+      const still = reduce.matches || intro.status === 'skipped' || intro.status === 'done'
+      if (intro.status === 'pending' && !still) return
+      if (stage) {
+        if (reduce.matches && animation) {
+          animation.cancel()
+          animation = null
+          window.cancelAnimationFrame(frameId)
+          frameId = 0
+          update(true)
+        }
         return
       }
 
-      const rect = title.getBoundingClientRect()
-      const frame = heroCard.getBoundingClientRect()
       const ns = 'http://www.w3.org/2000/svg'
       const make = (name, attrs = {}) => {
         const el = document.createElementNS(ns, name)
@@ -220,15 +236,14 @@ export default function HeroParallaxPhoto() {
       const suffix = Math.random().toString(36).slice(2)
       const maskId = 'hero-title-mask-' + suffix
       const filterId = 'hero-title-invert-' + suffix
-      const bounds = { x: 0, y: 0, width: frame.width, height: frame.height }
-      const svg = make('svg', { width: frame.width, height: frame.height, 'aria-hidden': 'true' })
+      const svg = make('svg', { 'aria-hidden': 'true' })
       svg.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none')
       const defs = make('defs')
-      const filter = make('filter', { id: filterId, filterUnits: 'userSpaceOnUse', ...bounds, 'color-interpolation-filters': 'sRGB' })
+      const filter = make('filter', { id: filterId, filterUnits: 'userSpaceOnUse', x: 0, y: 0, 'color-interpolation-filters': 'sRGB' })
       const transfer = make('feComponentTransfer')
       transfer.appendChild(make('feFuncA', { type: 'table', tableValues: '1 0' }))
       filter.appendChild(transfer)
-      const mask = make('mask', { id: maskId, maskUnits: 'userSpaceOnUse', ...bounds })
+      const mask = make('mask', { id: maskId, maskUnits: 'userSpaceOnUse', x: 0, y: 0 })
       mask.style.maskType = 'alpha'
       const group = make('g', { filter: 'url(#' + filterId + ')' })
       const shapes = [...root.querySelectorAll('[data-depth]')]
@@ -237,7 +252,7 @@ export default function HeroParallaxPhoto() {
           const img = layer.querySelector('img')
           const shape = make('image', { href: img.currentSrc || img.src, preserveAspectRatio: 'none' })
           group.appendChild(shape)
-          return { img, shape, position: getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100) }
+          return { depth: layer.dataset.depth, img, shape }
         })
       mask.appendChild(group)
       defs.appendChild(filter)
@@ -255,70 +270,208 @@ export default function HeroParallaxPhoto() {
 
       const copy = title.cloneNode(true)
       copy.removeAttribute('data-testid')
+      copy.style.removeProperty('top')
       copy.className = [...title.classList].filter((name) => !name.includes('HomeHero_enter__')).join(' ') + ' ' + styles.titleDepth
-      Object.assign(copy.style, {
-        left: (rect.left - frame.left) + 'px',
-        top: (rect.top - frame.top) + 'px',
-        width: rect.width + 'px',
-        margin: '0',
-      })
-      for (const name of ['--lead', '--room', '--lead-em']) {
-        copy.style.setProperty(name, getComputedStyle(title).getPropertyValue(name))
-      }
       masked.appendChild(copy)
       stage.appendChild(svg)
       stage.appendChild(masked)
       heroCard.appendChild(stage)
       title.dataset.depthIntro = 'running'
+      renderedLanguage = title.getAttribute('data-language') + title.textContent
 
-      const updateMask = () => {
+      const placeTitle = () => {
         const base = heroCard.getBoundingClientRect()
-        for (const { img, shape, position } of shapes) {
+        const rootRect = root.getBoundingClientRect()
+        const slope = shapes.find((item) => item.depth === '1')
+        if (!slope || !base.width || !base.height) return
+        const photoStyle = getComputedStyle(root.parentElement)
+        const fraction = (name, fallback) => {
+          const value = parseFloat(photoStyle.getPropertyValue(name))
+          return Number.isFinite(value) ? value / 100 : fallback
+        }
+        const iw = slope.img.naturalWidth || 1280
+        const ih = slope.img.naturalHeight || 853
+        const w = rootRect.width
+        const h = rootRect.height
+        const cover = Math.max(w / iw, h / ih)
+        const rw = iw * cover
+        const rh = ih * cover
+        const pos = getComputedStyle(slope.img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)
+        const ox = (w - rw) * pos[0]
+        const oy = (h - rh) * pos[1]
+        const scale = parseFloat(photoStyle.getPropertyValue('--photo-scale')) || 1
+        const tx = fraction('--photo-x', 0) * w
+        const ty = fraction('--photo-y', 0) * h
+        // Base framing uses a centered transform origin.
+        const zoomX = w * .5
+        const zoomY = h * .5
+
+        title.style.removeProperty('top')
+        const rect = title.getBoundingClientRect()
+        const lead = title.firstElementChild
+        const font = parseFloat(getComputedStyle(lead).fontSize)
+        // Find where the far slope crosses the width of the headline, in the resting composition.
+        const edges = []
+        for (let i = 0; i <= 24; i++) {
+          const screenX = rect.left - rootRect.left + rect.width * i / 24
+          const imageX = zoomX + (screenX - tx - zoomX) / scale
+          const nx = Math.min(1, Math.max(0, (imageX - ox) / rw))
+          const index = nx * (FAR_SLOPE.length - 1)
+          const lo = Math.floor(index)
+          const hi = Math.min(FAR_SLOPE.length - 1, lo + 1)
+          const ny = FAR_SLOPE[lo] + (FAR_SLOPE[hi] - FAR_SLOPE[lo]) * (index - lo)
+          const imageY = oy + ny * rh
+          edges.push(rootRect.top - base.top + zoomY + ty + (imageY - zoomY) * scale)
+        }
+        edges.sort((a, b) => a - b)
+        const edge = edges[Math.floor(edges.length * .4)]
+        const marker = document.createElement('span')
+        marker.style.cssText = 'display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline'
+        ;(lead.lastElementChild || lead).appendChild(marker)
+        const baseline = marker.getBoundingClientRect().top - rect.top
+        marker.remove()
+
+        const desiredTop = edge + font * FAR_SLOPE_OVERLAP - baseline
+        const currentTop = parseFloat(getComputedStyle(title).top)
+        title.style.top = (currentTop + desiredTop - (rect.top - base.top)) + 'px'
+
+        const next = title.getBoundingClientRect()
+        Object.assign(copy.style, {
+          left: (next.left - base.left) + 'px',
+          top: (next.top - base.top) + 'px',
+          width: next.width + 'px',
+          margin: '0',
+        })
+        for (const name of ['--lead', '--room', '--lead-em']) {
+          copy.style.setProperty(name, getComputedStyle(title).getPropertyValue(name))
+        }
+        for (const el of [filter, mask]) {
+          el.setAttribute('width', String(base.width))
+          el.setAttribute('height', String(base.height))
+        }
+      }
+
+      const startedAt = performance.now()
+      update = (layout = false) => {
+        if (!stage) return
+        if (layout) placeTitle()
+        const base = heroCard.getBoundingClientRect()
+        for (const { img, shape } of shapes) {
           const r = img.getBoundingClientRect()
           if (!img.naturalWidth || !img.naturalHeight) continue
+          const src = img.currentSrc || img.src
+          if (shape.getAttribute('href') !== src) shape.setAttribute('href', src)
           const scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight)
           const width = img.naturalWidth * scale
           const height = img.naturalHeight * scale
-          shape.setAttribute('x', String(r.left - base.left + (r.width - width) * position[0]))
-          shape.setAttribute('y', String(r.top - base.top + (r.height - height) * position[1]))
-          shape.setAttribute('width', String(width))
-          shape.setAttribute('height', String(height))
+          const pos = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)
+          const values = {
+            x: r.left - base.left + (r.width - width) * pos[0],
+            y: r.top - base.top + (r.height - height) * pos[1],
+            width,
+            height,
+          }
+          for (const [key, value] of Object.entries(values)) {
+            const rounded = value.toFixed(2)
+            if (shape.getAttribute(key) !== rounded) shape.setAttribute(key, rounded)
+          }
         }
-        frameId = window.requestAnimationFrame(updateMask)
       }
-      updateMask()
+      update(true)
 
-      const distance = Math.max(rect.height + 130, frame.height * 0.25)
-      animation = copy.animate([
-        { transform: 'translate3d(0, ' + distance + 'px, 0)' },
-        { transform: 'translate3d(0, 0, 0)' },
-      ], {
-        duration: 2000,
-        easing: 'cubic-bezier(0.25, 0.3, 0.15, 1)',
-        fill: 'both',
+      const elapsed = Math.max(0, performance.now() - intro.at)
+      if (!still && intro.status === 'started' && elapsed < 2000) {
+        const rect = title.getBoundingClientRect()
+        const distance = Math.max(rect.height + 130, heroCard.getBoundingClientRect().height * .25)
+        animation = copy.animate([
+          { transform: 'translate3d(0, ' + distance + 'px, 0)' },
+          { transform: 'translate3d(0, 0, 0)' },
+        ], {
+          duration: 2000,
+          easing: 'cubic-bezier(0.25, 0.3, 0.15, 1)',
+          fill: 'both',
+        })
+        animation.currentTime = elapsed
+      }
+
+      const tick = () => {
+        frameId = 0
+        if (!stage) return
+        update(false)
+        const moving = !reduce.matches && (
+          root.dataset.intro !== 'done' ||
+          (animation && animation.playState === 'running') ||
+          performance.now() - startedAt < 100
+        )
+        if (moving && performance.now() - startedAt < 8000) {
+          frameId = window.requestAnimationFrame(tick)
+        }
+      }
+      const requestUpdate = () => {
+        if (!frameId && stage) frameId = window.requestAnimationFrame(tick)
+      }
+      stage.__requestUpdate = requestUpdate
+      requestUpdate()
+    }
+
+    const onScroll = () => {
+      if (stage?.__requestUpdate) stage.__requestUpdate()
+    }
+    let resizeFrame = 0
+    const onResize = () => {
+      window.cancelAnimationFrame(resizeFrame)
+      resizeFrame = window.requestAnimationFrame(() => {
+        if (!mobile.matches) {
+          if (stage) clear()
+        } else if (stage) {
+          refresh()
+        } else {
+          sync()
+        }
       })
-      animation.currentTime = Math.max(0, elapsed)
-      animation.onfinish = end
-      timer = window.setTimeout(end, 2400 - elapsed)
+    }
+    const onPreference = () => {
+      sync()
+      onScroll()
     }
 
     const off = onHeroIntro(sync)
-    const preference = () => {
-      if (reduce.matches || !mobile.matches) end()
+    const observer = new MutationObserver(() => {
+      const current = title.getAttribute('data-language') + title.textContent
+      if (stage && current !== renderedLanguage) {
+        clear()
+        sync()
+      }
+    })
+    observer.observe(title, { childList: true, characterData: true, attributes: true, attributeFilter: ['data-language'] })
+    const resizeObserver = new ResizeObserver(onResize)
+    resizeObserver.observe(heroCard)
+
+    const images = [...root.querySelectorAll('img')]
+    const onImage = () => {
+      if (stage) refresh()
     }
-    function endResize() {
-      if (stage) end()
-    }
-    reduce.addEventListener('change', preference)
-    mobile.addEventListener('change', preference)
-    window.addEventListener('resize', endResize)
+    images.forEach((img) => img.addEventListener('load', onImage))
+    document.fonts?.ready.then(onImage)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    reduce.addEventListener('change', onPreference)
+    mobile.addEventListener('change', onResize)
     sync()
+
     return () => {
-      end()
-      reduce.removeEventListener('change', preference)
-      mobile.removeEventListener('change', preference)
-      window.removeEventListener('resize', endResize)
-      if (!root.isConnected) delete title.dataset.depthIntro
+      disposed = true
+      off()
+      clear()
+      observer.disconnect()
+      resizeObserver.disconnect()
+      window.cancelAnimationFrame(resizeFrame)
+      images.forEach((img) => img.removeEventListener('load', onImage))
+      images.forEach((img) => img.removeEventListener('load', onImage))
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      reduce.removeEventListener('change', onPreference)
+      mobile.removeEventListener('change', onResize)
     }
   }, [])
 

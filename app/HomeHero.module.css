@@ -1036,3 +1036,11 @@
     grid-template-rows: auto auto auto;
   }
 }
+
+/* Mobile headline remains behind the far slope at rest, including reduced motion. */
+@media (max-width: 639px) and (min-height: 481px) {
+  .hero .title[data-depth-intro='running'] {
+    animation: none;
+    visibility: hidden;
+  }
+}
