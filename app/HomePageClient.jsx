@@ -62,7 +62,7 @@ function propertyListsMatch(current, next) {
   return true
 }
 
-export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, sliderProperties }) {
+export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, sliderProperties, noVideoPreview = false }) {
   const SHOW_HOME_ARCHIVED_SECTIONS = false
   const properties = initialProperties
   
@@ -759,7 +759,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       <Navigation appearAfterHero />
 
       {/* Hero Section */}
-      <section className={heroStyles.hero} data-testid="hero-section">
+      <section className={heroStyles.hero} data-testid="hero-section" data-hero-variant={noVideoPreview ? 'bez-videa' : undefined}>
         <div className={heroStyles.card}>
           {/* The photo and its light effects scroll normally with the hero. */}
           <div className={heroStyles.photo} data-testid="hero-background">

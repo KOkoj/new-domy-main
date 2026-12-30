@@ -1001,3 +1001,38 @@
   .hero { --widget-w: 100px; }
   .hero .titleSupport { font-size: 14px; }
 }
+
+/* Preview comparison: mobile hero without the video, with a full-width subtitle. */
+@media (max-width: 639px) {
+  .hero[data-hero-variant='bez-videa'] [data-testid='hero-video-hover-zone'],
+  .hero[data-hero-variant='bez-videa'] [data-testid='hero-video-backdrop'] {
+    display: none !important;
+  }
+  .hero[data-hero-variant='bez-videa'] .titleSupport {
+    width: 100%;
+    max-width: 100%;
+    align-self: end;
+    font-size: clamp(17px, 4.6vw, 19px);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .hero[data-hero-variant='bez-videa'] .titleSupport .supportLine {
+    display: block;
+    white-space: normal;
+  }
+  .hero[data-hero-variant='bez-videa'] .titleSupport .supportLine + .supportLine {
+    margin-top: 6px;
+  }
+  .hero[data-hero-variant='bez-videa'] .copy .ctaWrap {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .hero[data-hero-variant='bez-videa'] .copy .ctaWrap > .ctaSecondary {
+    max-width: 100%;
+  }
+}
+@media (max-width: 639px) and (min-height: 481px) {
+  .hero[data-hero-variant='bez-videa'] .copy > div {
+    grid-template-rows: auto auto auto;
+  }
+}
