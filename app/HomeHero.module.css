@@ -1189,3 +1189,42 @@
   0%, 99.9% { visibility: hidden; }
   100% { visibility: visible; }
 }
+
+/* Mobile hero navigation: language selection lives in the menu and calls share one contact dropdown. */
+.desktopHeaderControl { display: contents; }
+.menuLanguage { display: none; }
+@media (max-width: 767px) {
+  .desktopHeaderControl { display: none; }
+  .header:has([data-testid='hero-mobile-contact-menu']) { z-index: 100; }
+  .menuLanguage {
+    display: block;
+    flex-shrink: 0;
+    margin-bottom: 6px;
+    padding: 8px 14px 14px;
+    border-bottom: 1px solid rgba(248, 192, 138, 0.14);
+    color: #fff;
+    font-family: var(--font-manrope), sans-serif;
+  }
+  .menuLanguageLabel { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 500; }
+  .menuLanguageOptions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .hero .menuLanguageOption {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+  .hero .menuLanguageOption[aria-pressed='true'] {
+    background: var(--peach);
+    border-color: var(--peach);
+    color: var(--navy);
+  }
+  .hero .menuLanguageOption:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
 import styles from './HeroVideoWidget.module.css'
 import { getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
+import useHeroVideoScrollLock from './useHeroVideoScrollLock'
 import { HERO_SERIES, HERO_SERIES_NEWEST, formatEpisodeDate } from './heroVideoSeries'
 
 // The label above the card: a short lead with the actress's name emphasised.
@@ -104,6 +105,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   // Playback the visitor started in the card continues independently of the pointer.
   const [manual, setManual] = useState(false)
   const manualRef = useRef(false)
+  const scrollLock = useHeroVideoScrollLock({ videoRef, rootRef, listRef, panelRef, expanded, manual, playing, muted })
   const changeManual = (value) => {
     manualRef.current = value
     setManual(value)
@@ -412,6 +414,10 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   const flipFrom = useRef(null)
   const flipAnimation = useRef(null)
   const toggleExpanded = (next, { focus = true } = {}) => {
+    if (next !== expanded) {
+      if (next) scrollLock.current?.open()
+      else scrollLock.current?.close()
+    }
     if (next && sequenceRef.current.enabled) sequenceRef.current.engaged = true
     if (next && !expanded) returnToMini.current = mini
     else if (!next && episode !== HERO_SERIES_NEWEST) returnToMini.current = false
@@ -636,6 +642,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   const toggleCardPlayback = (e) => {
     e?.stopPropagation()
     const v = videoRef.current
+    scrollLock.current?.startCard()
     if (!v) return
     if (sequenceRef.current.enabled) sequenceRef.current.engaged = true
     setRevealed(true)
@@ -656,6 +663,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
 
   const closeMini = (e) => {
     e.stopPropagation()
+    scrollLock.current?.close()
     videoRef.current?.pause()
     setFloating(false)
     hoveredRef.current = false
@@ -666,6 +674,7 @@ export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   const toggleCardSound = (e) => {
     e.stopPropagation()
     const v = videoRef.current
+    scrollLock.current?.startCard()
     if (!v) return
     if (manualRef.current) {
       v.muted = !v.muted
