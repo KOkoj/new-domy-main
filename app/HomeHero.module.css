@@ -43,6 +43,8 @@
 
 /* Photo framing. Percentages are relative to the card. */
 .photo {
+  /* Keep background painting and layout inside the photo without clipping the hero's menus or floating video. */
+  contain: layout paint style;
   /* Base framing, shared by every depth layer: translate(--photo-x, --photo-y) scale(--photo-scale). */
   --photo-x: 0%;
   --photo-y: -9%;

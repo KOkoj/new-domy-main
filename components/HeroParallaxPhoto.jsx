@@ -214,8 +214,10 @@ export default function HeroParallaxPhoto() {
     let update = null
     let renderedLanguage = ''
     let disposed = false
+    let beginPrepared = null
 
     const clear = () => {
+      beginPrepared = null
       window.cancelAnimationFrame(frameId)
       frameId = 0
       animation?.cancel()
@@ -233,16 +235,22 @@ export default function HeroParallaxPhoto() {
       if (stage) update(true)
     }
 
-    const sync = () => {
+    const sync = (prepare = false) => {
       if (disposed) return
       const intro = getHeroIntro()
+      const preparing = prepare === true && intro.status === 'pending' && !reduce.matches
       if (!mobile.matches) {
         if (stage) clear()
         return
       }
       const still = reduce.matches || intro.status === 'skipped' || intro.status === 'done'
-      if (intro.status === 'pending' && !still) return
+      if (intro.status === 'pending' && !still && !preparing) return
       if (stage) {
+        if (beginPrepared && intro.status !== 'pending') {
+          const begin = beginPrepared
+          beginPrepared = null
+          begin(getHeroIntro())
+        }
         if (reduce.matches && animation) {
           animation.cancel()
           animation = null
@@ -376,20 +384,27 @@ export default function HeroParallaxPhoto() {
         }
       }
 
-      const startedAt = performance.now()
+      let startedAt = performance.now()
+      let positions = null
       update = (layout = false) => {
         if (!stage) return
-        if (layout) placeTitle()
+        if (layout) {
+          positions = shapes.map(({ img }) => getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100))
+          placeTitle()
+        }
+        if (!positions) positions = shapes.map(({ img }) => getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100))
+        // Read all geometry before writing any SVG attributes.
         const base = heroCard.getBoundingClientRect()
-        for (const { img, shape } of shapes) {
-          const r = img.getBoundingClientRect()
-          if (!img.naturalWidth || !img.naturalHeight) continue
+        const rects = shapes.map(({ img }) => img.getBoundingClientRect())
+        shapes.forEach(({ img, shape }, index) => {
+          const r = rects[index]
+          if (!img.naturalWidth || !img.naturalHeight) return
           const src = img.currentSrc || img.src
           if (shape.getAttribute('href') !== src) shape.setAttribute('href', src)
           const scale = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight)
           const width = img.naturalWidth * scale
           const height = img.naturalHeight * scale
-          const pos = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)
+          const pos = positions[index]
           const values = {
             x: r.left - base.left + (r.width - width) * pos[0],
             y: r.top - base.top + (r.height - height) * pos[1],
@@ -400,15 +415,17 @@ export default function HeroParallaxPhoto() {
             const rounded = value.toFixed(2)
             if (shape.getAttribute(key) !== rounded) shape.setAttribute(key, rounded)
           }
-        }
+        })
       }
       update(true)
 
-      const elapsed = Math.max(0, performance.now() - intro.at)
       const controlled = !!heroCard.closest('[data-testid="homepage-container"]')
       const headlineDelay = controlled ? HERO_TIMELINE.headline : 0
       const headlineDuration = controlled ? HERO_TIMELINE.headlineDuration : 2000
-      if (!still && intro.status === 'started' && elapsed < headlineDelay + headlineDuration) {
+      const animateTitle = (current) => {
+        const elapsed = Math.max(0, performance.now() - current.at)
+        const unchanged = reduce.matches || current.status === 'skipped' || current.status === 'done'
+        if (!unchanged && current.status === 'started' && elapsed < headlineDelay + headlineDuration) {
         const rect = title.getBoundingClientRect()
         const distance = Math.max(rect.height + 130, heroCard.getBoundingClientRect().height * .25)
         animation = copy.animate([
@@ -420,13 +437,24 @@ export default function HeroParallaxPhoto() {
           easing: controlled ? HERO_TIMELINE.easing : 'cubic-bezier(0.25, 0.3, 0.15, 1)',
           fill: 'both',
         })
-        animation.currentTime = elapsed
+          animation.currentTime = elapsed
+        }
+      }
+      if (preparing) {
+        beginPrepared = (current) => {
+          startedAt = performance.now()
+          animateTitle(current)
+          if (!frameId && stage) frameId = window.requestAnimationFrame(tick)
+        }
+      } else {
+        animateTitle(intro)
       }
 
       const tick = () => {
         frameId = 0
         if (!stage) return
         update(false)
+        if (beginPrepared) return
         const moving = !reduce.matches && (
           root.dataset.intro !== 'done' ||
           (animation && animation.playState === 'running') ||
@@ -444,6 +472,9 @@ export default function HeroParallaxPhoto() {
     }
 
     const onScroll = () => {
+      // Lenis updates both the background and its matching headline mask in the same frame.
+      const current = window.lenis
+      if (current && root.dataset.parallaxDriven === 'true') return
       if (stage?.__requestUpdate) stage.__requestUpdate()
     }
     let resizeFrame = 0
@@ -464,7 +495,9 @@ export default function HeroParallaxPhoto() {
       onScroll()
     }
 
-    const off = onHeroIntro(sync)
+    const off = onHeroIntro(() => sync())
+    const prepare = () => sync(true)
+    window.addEventListener('hero-loader-prepare', prepare)
     const observer = new MutationObserver(() => {
       const current = title.getAttribute('data-language') + title.textContent
       if (stage && current !== renderedLanguage) {
@@ -491,6 +524,7 @@ export default function HeroParallaxPhoto() {
     return () => {
       disposed = true
       off()
+      window.removeEventListener('hero-loader-prepare', prepare)
       clear()
       observer.disconnect()
       resizeObserver.disconnect()
@@ -525,17 +559,57 @@ export default function HeroParallaxPhoto() {
     let last = -1
     let lenis = null
     let offLenis = null
+    let scrollFrame = 0
+    let releaseTimer = 0
+    let promoted = false
 
-    const write = (scroll) => {
+    const release = () => {
+      releaseTimer = 0
+      promoted = false
+      for (const el of [...layers, ...followers]) el.style.removeProperty('will-change')
+    }
+    let inView = true
+    const promote = () => {
+      if (!promoted && inView) {
+        promoted = true
+        for (const el of [...layers, ...followers]) el.style.willChange = 'transform'
+      }
+    }
+    // Prepare scrolling layers after the intro and release them when the hero leaves the viewport.
+    const visibility = new IntersectionObserver((entries) => {
+      inView = entries[entries.length - 1].isIntersecting
+      if (!inView) release()
+      else {
+        const home = root.closest('[data-testid="homepage-container"]')
+        if (!home || home.dataset.heroSequence === 'complete') promote()
+      }
+    })
+    const onIntroComplete = () => promote()
+
+    const write = (scroll, moving = false) => {
       const p = Math.min(1, Math.max(0, (scroll - top) / height))
       if (Math.abs(p - last) < 0.00005) return
+      if (last < 0 && p === 0) {
+        // Initial rest state needs no compositor promotion.
+      } else if (moving) {
+        promote()
+      }
       last = p
       // At the top the transform is cleared, so the rest state is exactly the original composite.
       const scale = (1 + p * cover).toFixed(5)
-      const at = (n) => (p === 0 ? '' : `translate3d(0, ${(p * shift[n] * height).toFixed(2)}px, 0) scale(${scale})`)
+      const dpr = window.devicePixelRatio || 1
+      const at = (n) => {
+        if (p === 0) return ''
+        const y = Math.round(p * shift[n] * height * dpr) / dpr
+        return 'translate3d(0, ' + y + 'px, 0) scale(' + scale + ')'
+      }
       for (let n = 0; n < 4; n++) layers[n].style.transform = at(n)
       const house = at(2)
       for (const el of followers) el.style.transform = house
+      if (moving) {
+        const mask = card.querySelector('[data-testid="hero-title-intro"]')
+        mask?.__requestUpdate?.()
+      }
     }
 
     const attachLenis = () => {
@@ -544,17 +618,22 @@ export default function HeroParallaxPhoto() {
       offLenis?.()
       offLenis = null
       lenis = current || null
-      if (lenis?.on) offLenis = lenis.on('scroll', (instance) => write(instance.animatedScroll))
+      if (lenis?.on) offLenis = lenis.on('scroll', (instance) => write(instance.animatedScroll, true))
     }
 
     const onNativeScroll = () => {
       attachLenis()
-      if (!lenis) write(window.scrollY)
+      if (!lenis && !scrollFrame) {
+        scrollFrame = requestAnimationFrame(() => {
+          scrollFrame = 0
+          write(lenis ? lenis.animatedScroll : window.scrollY, true)
+        })
+      }
     }
 
     const measure = () => {
       const style = getComputedStyle(frame)
-      shift = [0, 1, 2, 3].map((n) => (parseFloat(style.getPropertyValue(`--par-${n}`)) || 0) / 100)
+      shift = [0, 1, 2, 3].map((n) => (parseFloat(style.getPropertyValue('--par-' + n)) || 0) / 100)
       cover = parseFloat(style.getPropertyValue('--cover-scroll')) || 0
       const rect = card.getBoundingClientRect()
       top = rect.top + window.scrollY
@@ -563,6 +642,9 @@ export default function HeroParallaxPhoto() {
       write(lenis ? lenis.animatedScroll : window.scrollY)
     }
 
+    root.dataset.parallaxDriven = 'true'
+    visibility.observe(card)
+    window.addEventListener('hero-intro-complete', onIntroComplete)
     attachLenis()
     measure()
     // HomePageClient creates Lenis after this effect has run, so look again on the next frame.
@@ -572,7 +654,13 @@ export default function HeroParallaxPhoto() {
     window.addEventListener('scroll', onNativeScroll, { passive: true })
     window.addEventListener('resize', measure)
     return () => {
+      delete root.dataset.parallaxDriven
+      visibility.disconnect()
+      window.removeEventListener('hero-intro-complete', onIntroComplete)
       cancelAnimationFrame(raf)
+      cancelAnimationFrame(scrollFrame)
+      window.clearTimeout(releaseTimer)
+      release()
       offLenis?.()
       observer.disconnect()
       window.removeEventListener('scroll', onNativeScroll)

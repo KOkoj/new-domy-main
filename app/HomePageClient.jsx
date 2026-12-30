@@ -24,6 +24,7 @@ import Navigation from '../components/Navigation'
 import { LanguageMenu, SiteNavMenu, getSiteNav } from '../components/SiteNavControls'
 import { supabase } from '../lib/supabase'
 import heroStyles from './HomeHero.module.css'
+import { afterHeroIntro } from '@/lib/heroIntro'
 import { HeroCta, HeroPhoto, HeroTitle } from './HomeHeroParts'
 import { useSiteAuthUser, notifySiteAuthChanged, getUserDisplayName } from '../lib/siteAuthUser'
 import { t } from '../lib/translations'
@@ -129,8 +130,11 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
 
     window.lenis = lenis
     if (window.__heroIntroController?.locked) lenis.stop()
+    const html = document.documentElement
+    html.setAttribute('data-home-lenis', '')
 
     return () => {
+      html.removeAttribute('data-home-lenis')
       lenis.destroy()
       delete window.lenis
     }
@@ -148,7 +152,9 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
   }, [isHeroMenuOpen])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let disconnect = () => {}
+    const cancel = afterHeroIntro(() => {
     const root = document.querySelector('[data-testid="homepage-container"]')
     if (!root) return
     const nodes = root.querySelectorAll('[data-reveal]')
@@ -166,11 +172,16 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
       })
     }, { threshold: 0.18, rootMargin: '0px 0px -4% 0px' })
     nodes.forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
+    disconnect = () => observer.disconnect()
+    })
+    return () => {
+      cancel()
+      disconnect()
+    }
   }, [])
 
   useEffect(() => {
-    setStartAnimations(true)
+    return afterHeroIntro(() => setStartAnimations(true))
   }, [])
 
   // Scroll-triggered animations using Intersection Observer
@@ -580,13 +591,15 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
 
   // Initialize dynamic content on component mount
   useEffect(() => {
-    // Select random region
-    const randomRegion = regionData[Math.floor(Math.random() * regionData.length)]
-    setSelectedRegion(randomRegion)
-    
-    // Select random property type
-    const randomPropertyType = propertyTypeData[Math.floor(Math.random() * propertyTypeData.length)]
-    setSelectedPropertyType(randomPropertyType)
+    return afterHeroIntro(() => {
+      // Select random region
+      const randomRegion = regionData[Math.floor(Math.random() * regionData.length)]
+      setSelectedRegion(randomRegion)
+
+      // Select random property type
+      const randomPropertyType = propertyTypeData[Math.floor(Math.random() * propertyTypeData.length)]
+      setSelectedPropertyType(randomPropertyType)
+    })
   }, [])
 
   // Derived lists for the archived homepage blocks. Keep the previous array
@@ -896,7 +909,7 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
               <HeroCta language={language} />
             </div>
           </div>
-          <HeroVideoWidget language={language} compact={noVideoPreview} />
+          <HeroVideoWidget language={language} compact={noVideoPreview} defer />
         </div>
       </section>
 

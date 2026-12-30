@@ -29,6 +29,7 @@ export default function useDesktopHeroTitleIntro(rootRef) {
     let stage = null
     let frame = 0
     let finished = false
+    let timing = null
 
     const clear = () => {
       window.cancelAnimationFrame(frame)
@@ -45,20 +46,21 @@ export default function useDesktopHeroTitleIntro(rootRef) {
       if (hadStage) title.dataset.desktopIntro = 'done'
     }
 
-    const start = () => {
+    const start = (prepare = false) => {
       if (finished || stage) return
       const controller = card.closest('[data-testid="homepage-container"]') ? window.__heroIntroController : null
-      if (controller && !controller.exited) return
+      if (controller && !controller.exited && !prepare) return
       const intro = getHeroIntro()
       if (!desktop.matches || intro.status === 'skipped') {
         finished = true
         return
       }
-      if (intro.status !== 'started') return
+      if (intro.status !== 'started' && !(prepare && intro.status === 'pending')) return
+      timing = { at: prepare ? null : intro.at }
       const controlled = !!card.closest('[data-testid="homepage-container"]')
       const headlineDelay = controlled ? HERO_TIMELINE.headline : 0
       const headlineDuration = controlled ? HERO_TIMELINE.headlineDuration : 2000
-      if (performance.now() - intro.at >= headlineDelay + headlineDuration) {
+      if (!prepare && performance.now() - intro.at >= headlineDelay + headlineDuration) {
         finished = true
         return
       }
@@ -144,18 +146,76 @@ export default function useDesktopHeroTitleIntro(rootRef) {
         foreground.replaceChildren(path)
       }
 
+      let cached = null
+      const setAttr = (el, name, value) => {
+        const next = String(value)
+        if (el.getAttribute(name) !== next) el.setAttribute(name, next)
+      }
       const draw = () => {
         if (!stage) return
-        const t = Math.min(1, Math.max(0, (performance.now() - intro.at - headlineDelay) / headlineDuration))
+        frame = 0
+        const preparing = timing.at === null
+        const elapsed = preparing ? -1 : performance.now() - timing.at - headlineDelay
+        if (!preparing && elapsed < 0 && cached) {
+          frame = window.requestAnimationFrame(draw)
+          return
+        }
+        const t = Math.min(1, Math.max(0, elapsed / headlineDuration))
         const progress = ease(t)
         const base = card.getBoundingClientRect()
         // The original headline stays in normal flow; only its visibility changes.
         const rect = title.getBoundingClientRect()
         const leadRect = title.firstElementChild.getBoundingClientRect()
+        const ir = img.getBoundingClientRect()
+        const geometry = [base.left, base.top, base.width, base.height, rect.left, rect.top, rect.width, rect.height, leadRect.left, leadRect.right, leadRect.bottom, ir.left, ir.top, ir.width, ir.height]
+        let geometryChanged = !cached || cached.geometry.some((value, index) => value !== geometry[index])
+        if (geometryChanged) cached = measureGeometry(base, rect, leadRect, ir, geometry)
+        const { x, y, width, height, top, points, finalShift, distance } = cached
+        const release = ease(Math.min(1, Math.max(0, (t - 0.12) / 0.88)))
+        const shift = finalShift * release
+        if (geometryChanged) {
+          const titleStyle = getComputedStyle(title)
+          Object.assign(copy.style, {
+            left: (rect.left - base.left) + 'px',
+            top: top + 'px',
+            width: rect.width + 'px',
+            margin: '0',
+          })
+          for (const name of ['--lead', '--room', '--lead-em']) copy.style.setProperty(name, titleStyle.getPropertyValue(name))
+        }
+        setAttr(path, 'd', 'M 0 ' + (base.height * 3) + ' ' +
+          points.map(([sx, sy]) => 'L ' + sx + ' ' + (sy + shift).toFixed(2)).join(' ') +
+          ' L ' + base.width + ' ' + (base.height * 3) + ' Z')
+        setAttr(shape, 'x', x)
+        setAttr(shape, 'y', y + shift)
+        setAttr(shape, 'width', width)
+        setAttr(shape, 'height', height)
+        setAttr(extension, 'x', 0)
+        setAttr(extension, 'y', y + shift + height - 2)
+        setAttr(extension, 'width', base.width)
+        setAttr(extension, 'height', base.height * 3)
+        for (const el of [filter, mask]) {
+          setAttr(el, 'x', 0)
+          setAttr(el, 'y', 0)
+          setAttr(el, 'width', base.width)
+          setAttr(el, 'height', base.height)
+        }
+        setAttr(filter, 'filterUnits', 'userSpaceOnUse')
+        const dpr = window.devicePixelRatio || 1
+        const translate = Math.round(distance * (1 - progress) * dpr) / dpr
+        copy.style.transform = 'translate3d(0, ' + translate + 'px, 0)'
+
+        if (t >= 1) {
+          finish()
+          return
+        }
+        if (!preparing) frame = window.requestAnimationFrame(draw)
+      }
+
+      function measureGeometry(base, rect, leadRect, ir, geometry) {
         const cs = getComputedStyle(img)
         const iw = img.naturalWidth || 1280
         const ih = img.naturalHeight || 853
-        const ir = img.getBoundingClientRect()
         const cover = Math.max(ir.width / iw, ir.height / ih)
         const width = iw * cover
         const height = ih * cover
@@ -197,48 +257,14 @@ export default function useDesktopHeroTitleIntro(rootRef) {
         const highest = edges.length ? Math.min(...edges) : bottom
         const lowest = edges.length ? Math.max(...edges) : bottom
 
-        // Start along the foreground. As the headline rises, the masking edge lowers
-        // beneath its unchanged resting position, leaving every letter visible.
-        const finalShift = Math.max(0, bottom + 12 - highest)
-        const release = ease(Math.min(1, Math.max(0, (t - 0.12) / 0.88)))
-        const shift = finalShift * release
-        path.setAttribute('d', 'M 0 ' + (base.height * 3) + ' ' +
-          points.map(([sx, sy]) => 'L ' + sx + ' ' + (sy + shift).toFixed(2)).join(' ') +
-          ' L ' + base.width + ' ' + (base.height * 3) + ' Z')
-
-        for (const [key, value] of Object.entries({ x, y: y + shift, width, height })) shape.setAttribute(key, String(value))
-        for (const [key, value] of Object.entries({
-          x: 0,
-          y: y + shift + height - 2,
-          width: base.width,
-          height: base.height * 3,
-        })) extension.setAttribute(key, String(value))
-
-        for (const el of [filter, mask]) {
-          el.setAttribute('x', '0')
-          el.setAttribute('y', '0')
-          el.setAttribute('width', String(base.width))
-          el.setAttribute('height', String(base.height))
+        return {
+          geometry, x, y, width, height, top, points,
+          finalShift: Math.max(0, bottom + 12 - highest),
+          distance: Math.max(rect.height + 20, lowest - top + 12),
         }
-        filter.setAttribute('filterUnits', 'userSpaceOnUse')
-
-        // Start low enough that the whole headline is hidden behind the foreground.
-        const distance = Math.max(rect.height + 20, lowest - top + 12)
-        Object.assign(copy.style, {
-          left: (rect.left - base.left) + 'px',
-          top: top + 'px',
-          width: rect.width + 'px',
-          margin: '0',
-          transform: 'translate3d(0, ' + (distance * (1 - progress)) + 'px, 0)',
-        })
-        for (const name of ['--lead', '--room', '--lead-em']) copy.style.setProperty(name, getComputedStyle(title).getPropertyValue(name))
-
-        if (t >= 1) {
-          finish()
-          return
-        }
-        frame = window.requestAnimationFrame(draw)
       }
+
+      resume = draw
       draw()
     }
 
@@ -249,18 +275,30 @@ export default function useDesktopHeroTitleIntro(rootRef) {
       if (stage) finish()
     })
     languageObserver.observe(title, { childList: true, characterData: true, attributes: true, attributeFilter: ['data-language'] })
+    const prepare = () => start(true)
     const off = onHeroIntro(() => {
-      if (getHeroIntro().status === 'skipped' && !stage) {
+      const current = getHeroIntro()
+      if (stage && timing && timing.at === null) {
+        if (current.status === 'skipped') {
+          finish()
+        } else if (current.status === 'started') {
+          timing.at = current.at
+          frame = window.requestAnimationFrame(resume)
+        }
+      } else if (current.status === 'skipped' && !stage) {
         finish()
       } else {
         start()
       }
     })
+    let resume = () => {}
+    window.addEventListener('hero-loader-prepare', prepare)
     desktop.addEventListener('change', onChange)
     start()
 
     return () => {
       off()
+      window.removeEventListener('hero-loader-prepare', prepare)
       languageObserver.disconnect()
       desktop.removeEventListener('change', onChange)
       clear()

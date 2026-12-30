@@ -26,6 +26,7 @@ function bootHeroLoader(el, T) {
   var observer = null;
   var poll = 0;
   var locked = false;
+  var bodyPadding = null;
 
   function later(fn, delay) {
     var id = setTimeout(function () {
@@ -63,8 +64,13 @@ function bootHeroLoader(el, T) {
     if (locked) return;
     locked = true;
     var scrollbar = Math.max(0, window.innerWidth - html.clientWidth);
-    html.style.setProperty('--hero-intro-scrollbar', scrollbar + 'px');
+    // Set compensation only on the body; changing an inherited root variable recalculates the whole page.
+    if (document.body) {
+      bodyPadding = [document.body.style.getPropertyValue('padding-right'), document.body.style.getPropertyPriority('padding-right')];
+      document.body.style.setProperty('padding-right', scrollbar + 'px', 'important');
+    }
     html.setAttribute('data-hero-intro-lock', '');
+    html.setAttribute('data-hero-consent-lock', '');
     stopLenis();
     keepTop();
     window.addEventListener('wheel', block, { passive: false });
@@ -78,7 +84,11 @@ function bootHeroLoader(el, T) {
     locked = false;
     clearInterval(poll);
     html.removeAttribute('data-hero-intro-lock');
-    html.style.removeProperty('--hero-intro-scrollbar');
+    if (bodyPadding && document.body) {
+      if (bodyPadding[0]) document.body.style.setProperty('padding-right', bodyPadding[0], bodyPadding[1]);
+      else document.body.style.removeProperty('padding-right');
+      bodyPadding = null;
+    }
     window.removeEventListener('wheel', block);
     window.removeEventListener('touchmove', block);
     window.removeEventListener('keydown', blockKeys);
@@ -124,17 +134,23 @@ function bootHeroLoader(el, T) {
           { opacity: 1, transform: 'translate3d(0, 0, 0)' }
         ];
       }
-      animations.push(node.animate(frames, {
+      node.setAttribute('data-hero-animating', '');
+      var animation = node.animate(frames, {
         duration: fadeOnly ? T.reducedFade : T.contentDuration,
         easing: T.easing,
         fill: 'backwards'
-      }));
+      });
+      var release = function () { node.removeAttribute('data-hero-animating'); };
+      animation.addEventListener('finish', release, { once: true });
+      animation.addEventListener('cancel', release, { once: true });
+      animations.push(animation);
     });
   }
 
   function others() {
     var c = container();
     if (c) c.setAttribute('data-hero-show-rest', '');
+    html.removeAttribute('data-hero-consent-lock');
   }
 
   function allImmediately(animate) {
@@ -162,8 +178,14 @@ function bootHeroLoader(el, T) {
 
   function complete() {
     var c = container();
-    if (c) c.setAttribute('data-hero-sequence', 'complete');
+    if (c) {
+      c.setAttribute('data-hero-sequence', 'complete');
+      c.querySelectorAll('[data-hero-animating]').forEach(function (node) {
+        node.removeAttribute('data-hero-animating');
+      });
+    }
     controller.complete = true;
+    window.dispatchEvent(new Event('hero-intro-complete'));
   }
 
   function runSequence() {
@@ -225,6 +247,10 @@ function bootHeroLoader(el, T) {
     var duration = reduced.matches ? T.reducedExit : T.loaderExit;
     el.style.setProperty('--loader-exit', duration + 'ms');
     el.dataset.reason = reason;
+    // Build the hidden headline before the loader begins to fade, while it is fully opaque.
+    if (!reduced.matches && controller.hydrated && reason === 'ready') {
+      window.dispatchEvent(new Event('hero-loader-prepare'));
+    }
     el.dataset.state = 'leaving';
     later(function () {
       el.dataset.state = 'done';
@@ -385,6 +411,7 @@ function bootHeroLoader(el, T) {
     if (observer) observer.disconnect();
     animations.forEach(function (a) { try { a.cancel(); } catch (_) {} });
     window.removeEventListener('hero-parallax-intro', onIntro);
+    html.removeAttribute('data-hero-consent-lock');
     unlock();
     el.dataset.state = 'done';
     if (window.__heroIntroController === controller) delete window.__heroIntroController;
