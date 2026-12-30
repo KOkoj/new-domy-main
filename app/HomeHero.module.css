@@ -1228,3 +1228,62 @@
   }
   .hero .menuLanguageOption:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 }
+
+/* Mobile homepage navigation: evenly spaced, matching circular controls. */
+@media (max-width: 767px) {
+  .hero[data-testid='hero-section'] .header {
+    gap: 16px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .hero[data-testid='hero-section'] .header .bar {
+    margin-right: 0;
+  }
+  .hero[data-testid='hero-section'] .header .actions {
+    gap: 12px;
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton),
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button'] {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: transparent;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton)::before,
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button']::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 50%;
+    corner-shape: round;
+    background: rgba(14, 21, 46, 0.16);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgba(248, 192, 138, 0.7);
+    pointer-events: none;
+    transition: background-color 250ms ease-in-out;
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton) svg,
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button'] svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.6;
+  }
+  .hero[data-testid='hero-section'] .header .actions > :is(.accountRing, .menuButton)[aria-expanded='true']::before,
+  .hero[data-testid='hero-section'] .header [data-testid='hero-mobile-contact-button'][aria-expanded='true']::before {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
