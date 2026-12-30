@@ -22,6 +22,7 @@
   --space: clamp(8rem, 5.5rem + 8vw, 15rem);
   --following-pad: 3rem; /* top padding of the band that follows this section */
   padding: var(--space) var(--hero-content-pad);
+  padding-top: clamp(4.5rem, 3.5rem + 3.25vw, 7.5rem);
   padding-bottom: calc(var(--space) - var(--following-pad));
   font-family: var(--font-manrope), sans-serif;
 }
@@ -290,10 +291,10 @@
 
   .plateBox {
     margin: 0;
-    width: 100%;
-    /* Leave room for the 80px fixed navigation. */
-    max-width: calc((100vh - 128px) * 1.25);
-    max-width: calc((100svh - 128px) * 1.25);
+    /* 20% smaller than the full column, centred against the text. */
+    width: 80%;
+    max-width: calc(100vh - 128px);
+    max-width: calc(100svh - 128px);
     justify-self: center;
   }
 
