@@ -966,3 +966,38 @@
     .title { top: calc(22svh - 65px); }
   }
 }
+
+/* Portrait phones: a compact 4:5 video beside the subtitle, above full-width actions. */
+@media (max-width: 639px) and (min-height: 481px) {
+  .hero {
+    --cta-h: 54px;
+    --widget-w: 124px;
+    --mobile-video-h: calc(var(--widget-w) * 5 / 4);
+    --mobile-button-w: calc(100vw - 2 * var(--pad));
+  }
+  .copy > div {
+    grid-template-rows: auto minmax(calc(var(--mobile-video-h) + 20px), auto) auto;
+  }
+  .hero .titleSupport {
+    align-self: end;
+    font-size: clamp(15px, 4vw, 16.5px);
+    text-wrap: wrap;
+  }
+  .hero .copy .ctaWrap {
+    grid-template-columns: var(--mobile-button-w);
+    width: var(--mobile-button-w);
+  }
+  .hero .copy .ctaWrap > .ctaSecondary { max-width: 100%; }
+  .hero .copy .ctaLabel,
+  .hero .copy .ctaSecondary { font-size: min(16px, (var(--mobile-button-w) - 32px) / var(--label-em)); }
+}
+
+@media (max-width: 374px) and (min-height: 481px) {
+  .hero { --widget-w: 112px; }
+  .hero .titleSupport { font-size: 14.5px; }
+}
+
+@media (max-width: 359px) and (min-height: 481px) {
+  .hero { --widget-w: 100px; }
+  .hero .titleSupport { font-size: 14px; }
+}

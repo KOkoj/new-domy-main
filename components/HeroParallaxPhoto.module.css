@@ -214,3 +214,19 @@
 @media (max-width: 768px) {
   .titleStage, .titleMask { max-width: none; }
 }
+
+/* When the session loader lifts, show the decoded scene in its initial position.
+   The existing intro then starts moving from exactly this position. */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-loader-ready='true'][data-intro='pending'] > .stack {
+    animation: none;
+    opacity: 1;
+  }
+  .root[data-loader-ready='true'][data-intro='pending'] .intro {
+    transform: translate3d(0, var(--iy), 0) scale(var(--iz));
+  }
+  .root[data-loader-ready='true'][data-intro='running'] > .stack {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1134,7 +1134,7 @@
   }
 }
 
-/* Portrait phones: extend the closed video upward to leave room for the subtitle beside it. */
+/* Portrait phones: compact closed video beside the subtitle. */
 @media (max-width: 639px) and (min-height: 481px) {
   .hoverZone > .widget:not(.expanded):not(.mini),
   .cardSlot {
@@ -1145,7 +1145,25 @@
 @media (max-width: 639px) and (min-height: 481px) {
   .hoverZone > .widget:not(.expanded):not(.mini) {
     --inset: var(--pad, 22px);
-    bottom: var(--mobile-bottom, var(--pad, 22px));
+    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 20px);
   }
-  .cardSlot { bottom: var(--mobile-bottom, var(--pad, 22px)); }
+  .cardSlot {
+    bottom: calc(var(--mobile-bottom, var(--pad, 22px)) + 2 * var(--cta-h, 60px) + 16px + 20px);
+  }
+}
+
+@media (max-width: 639px) and (min-height: 481px) {
+  .hoverZone > .widget:not(.expanded):not(.mini) .video {
+    object-position: 50% 75%;
+  }
+}
+
+@media (max-width: 639px) and (min-height: 481px) {
+  .hoverZone > .widget:not(.expanded):not(.mini) .clip::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(14, 21, 46, 0), rgba(14, 21, 46, 0.62));
+  }
 }

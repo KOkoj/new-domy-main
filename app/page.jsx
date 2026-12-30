@@ -2,6 +2,7 @@ import { getListableProperties } from '@/lib/propertyApi'
 import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/siteConfig'
 import JsonLd from '@/components/seo/JsonLd'
 import HomePageClient from './HomePageClient'
+import HeroLoader from '@/components/HeroLoader'
 import { preparePropertySliderPreview } from '@/lib/propertySliderData'
 
 export const revalidate = 3600
@@ -57,6 +58,7 @@ export default async function HomePage() {
         />
       ))}
       <JsonLd data={buildWebsiteWithSearchJsonLd()} />
+      <HeroLoader />
       <HomePageClient sliderProperties={preparePropertySliderPreview(properties)} />
     </>
   )
