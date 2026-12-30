@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './HeroParallaxPhoto.module.css'
 import { announceHeroIntro, getHeroIntro, onHeroIntro } from '@/lib/heroIntro'
+import useDesktopHeroTitleIntro from './useDesktopHeroTitleIntro'
 
 // The hero photo split into four depth layers, far to near. As the hero scrolls out, the far layers
 // lag and the near ones lead. The shift amounts per breakpoint live in app/HomeHero.module.css.
@@ -75,6 +76,7 @@ function imageReady(img, cleanups) {
 export default function HeroParallaxPhoto() {
   const rootRef = useRef(null)
   const reduced = useReducedMotion()
+  useDesktopHeroTitleIntro(rootRef)
 
   // Entrance: data-intro goes pending -> running -> done. While pending the layers are hidden
   // (CSS shows them anyway after a few seconds, so a failed script never leaves the hero blank).
@@ -198,6 +200,7 @@ export default function HeroParallaxPhoto() {
       stage = null
       update = null
       title.style.removeProperty('top')
+      heroCard.querySelector('[data-testid="hero-video-entry"]')?.style.removeProperty('--entry-title-top')
       delete title.dataset.depthIntro
     }
 
@@ -330,6 +333,8 @@ export default function HeroParallaxPhoto() {
         const desiredTop = edge === null ? initialTop : edge + font * CYPRESS_OVERLAP - baseline
         const currentTop = parseFloat(getComputedStyle(title).top)
         title.style.top = (currentTop + desiredTop - (rect.top - base.top)) + 'px'
+        const entry = heroCard.querySelector('[data-testid="hero-video-entry"]')
+        if (entry) entry.style.setProperty('--entry-title-top', (title.getBoundingClientRect().top - base.top) + 'px')
 
         const next = title.getBoundingClientRect()
         Object.assign(copy.style, {

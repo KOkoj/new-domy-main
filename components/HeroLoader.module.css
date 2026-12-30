@@ -72,3 +72,5 @@
   .progress { transition: none; }
   .loader[data-state='leaving'] { animation-duration: 150ms; }
 }
+
+.loader[data-repeat='true'] .content { visibility: hidden; }

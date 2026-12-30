@@ -865,10 +865,10 @@ export default function HomePageClient({ initialProperties = EMPTY_PROPERTIES, s
             )}
           </header>
 
+          {noVideoPreview && <HeroVideoEntry language={language} />}
           <div className={heroStyles.copy} data-testid="hero-copy">
             <div>
               <HeroTitle language={language} />
-              {noVideoPreview && <HeroVideoEntry language={language} />}
               <HeroCta language={language} />
             </div>
           </div>
