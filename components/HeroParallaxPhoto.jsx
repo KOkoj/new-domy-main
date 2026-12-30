@@ -23,11 +23,6 @@ const LAYERS = [0, 1, 2, 3].map((n) => ({
 const SIZES = '150vw'
 const ALT = 'Mlha a dům v toskánské krajině'
 
-// Normalized upper contour of the far slope, layer 1.
-const FAR_SLOPE = [0.5592, 0.5615, 0.558, 0.5569, 0.5569, 0.5569, 0.5545, 0.5533, 0.5498, 0.5487, 0.5463, 0.5428, 0.5404, 0.5369, 0.5346, 0.5322, 0.5287, 0.5252, 0.5193, 0.5158, 0.51, 0.5041, 0.4982, 0.4959, 0.4924, 0.4889, 0.4842, 0.4807, 0.476, 0.4725, 0.4654, 0.4607, 0.4572, 0.4513, 0.4373, 0.4302, 0.4326, 0.4396, 0.449, 0.4525, 0.4373, 0.4256, 0.4232, 0.4232, 0.422, 0.422, 0.4232, 0.4256, 0.4256, 0.4256, 0.4279, 0.4291, 0.4279, 0.4291, 0.4291, 0.4302, 0.4302, 0.4314, 0.4314, 0.4314, 0.4314, 0.4326, 0.4326, 0.4326, 0.4314]
-// Overlap below the edge, as a fraction of the headline font size.
-const FAR_SLOPE_OVERLAP = 0.12
-
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -173,7 +168,7 @@ export default function HeroParallaxPhoto() {
     }
   }, [])
 
-  // Mobile: keep a visual copy of the headline behind the landscape, during the intro and at rest.
+  // Mobile: keep a visual copy of the headline behind the foreground trees, during the intro and at rest.
   // An inverse mask reproduces the layers' occlusion while keeping the text above the dark overlays.
   useEffect(() => {
     const root = rootRef.current
@@ -247,7 +242,7 @@ export default function HeroParallaxPhoto() {
       mask.style.maskType = 'alpha'
       const group = make('g', { filter: 'url(#' + filterId + ')' })
       const shapes = [...root.querySelectorAll('[data-depth]')]
-        .filter((layer) => layer.dataset.depth !== '0')
+        .filter((layer) => layer.dataset.depth === '3')
         .map((layer) => {
           const img = layer.querySelector('img')
           const shape = make('image', { href: img.currentSrc || img.src, preserveAspectRatio: 'none' })
@@ -281,60 +276,9 @@ export default function HeroParallaxPhoto() {
 
       const placeTitle = () => {
         const base = heroCard.getBoundingClientRect()
-        const rootRect = root.getBoundingClientRect()
-        const slope = shapes.find((item) => item.depth === '1')
-        if (!slope || !base.width || !base.height) return
-        const photoStyle = getComputedStyle(root.parentElement)
-        const fraction = (name, fallback) => {
-          const value = parseFloat(photoStyle.getPropertyValue(name))
-          return Number.isFinite(value) ? value / 100 : fallback
-        }
-        const iw = slope.img.naturalWidth || 1280
-        const ih = slope.img.naturalHeight || 853
-        const w = rootRect.width
-        const h = rootRect.height
-        const cover = Math.max(w / iw, h / ih)
-        const rw = iw * cover
-        const rh = ih * cover
-        const pos = getComputedStyle(slope.img).objectPosition.split(' ').map((v) => parseFloat(v) / 100)
-        const ox = (w - rw) * pos[0]
-        const oy = (h - rh) * pos[1]
-        const scale = parseFloat(photoStyle.getPropertyValue('--photo-scale')) || 1
-        const tx = fraction('--photo-x', 0) * w
-        const ty = fraction('--photo-y', 0) * h
-        // Base framing uses a centered transform origin.
-        const zoomX = w * .5
-        const zoomY = h * .5
-
+        if (!base.width || !base.height) return
+        // Keep the raised position defined by the mobile CSS.
         title.style.removeProperty('top')
-        const rect = title.getBoundingClientRect()
-        const lead = title.firstElementChild
-        const font = parseFloat(getComputedStyle(lead).fontSize)
-        // Find where the far slope crosses the width of the headline, in the resting composition.
-        const edges = []
-        for (let i = 0; i <= 24; i++) {
-          const screenX = rect.left - rootRect.left + rect.width * i / 24
-          const imageX = zoomX + (screenX - tx - zoomX) / scale
-          const nx = Math.min(1, Math.max(0, (imageX - ox) / rw))
-          const index = nx * (FAR_SLOPE.length - 1)
-          const lo = Math.floor(index)
-          const hi = Math.min(FAR_SLOPE.length - 1, lo + 1)
-          const ny = FAR_SLOPE[lo] + (FAR_SLOPE[hi] - FAR_SLOPE[lo]) * (index - lo)
-          const imageY = oy + ny * rh
-          edges.push(rootRect.top - base.top + zoomY + ty + (imageY - zoomY) * scale)
-        }
-        edges.sort((a, b) => a - b)
-        const edge = edges[Math.floor(edges.length * .4)]
-        const marker = document.createElement('span')
-        marker.style.cssText = 'display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline'
-        ;(lead.lastElementChild || lead).appendChild(marker)
-        const baseline = marker.getBoundingClientRect().top - rect.top
-        marker.remove()
-
-        const desiredTop = edge + font * FAR_SLOPE_OVERLAP - baseline
-        const currentTop = parseFloat(getComputedStyle(title).top)
-        title.style.top = (currentTop + desiredTop - (rect.top - base.top)) + 'px'
-
         const next = title.getBoundingClientRect()
         Object.assign(copy.style, {
           left: (next.left - base.left) + 'px',
