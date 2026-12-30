@@ -19,7 +19,7 @@ const LOOP_SECONDS = 8
 const canHoverPlay = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 // Vertical (9:16) story widget in the bottom-right corner of the hero.
-export default function HeroVideoWidget({ language = 'cs' }) {
+export default function HeroVideoWidget({ language = 'cs', compact = false }) {
   const t = LABELS[language] || LABELS.cs
   const rootRef = useRef(null)
   const backdropRef = useRef(null)
@@ -123,6 +123,10 @@ export default function HeroVideoWidget({ language = 'cs' }) {
       return
     }
     if (reset || v.currentTime >= LOOP_SECONDS) v.currentTime = 0
+    if (compact && window.matchMedia('(max-width: 639px)').matches) {
+      v.pause()
+      return
+    }
     v.play().catch(() => {})
   }
 
@@ -422,6 +426,30 @@ export default function HeroVideoWidget({ language = 'cs' }) {
     setExpanded(next)
   }
 
+  // The compact mobile entry opens this same player.
+  const compactTrigger = useRef(null)
+  const compactOpen = useRef(null)
+  compactOpen.current = (trigger) => {
+    if (expanded) return
+    compactTrigger.current = trigger
+    toggleExpanded(true)
+    flipFrom.current = trigger.getBoundingClientRect()
+    const v = videoRef.current
+    if (v) {
+      v.muted = false
+      setMuted(false)
+      v.play().catch(() => {})
+    }
+  }
+  useEffect(() => {
+    if (!compact) return undefined
+    const hero = rootRef.current?.closest('[data-testid="hero-section"]')
+    if (!hero) return undefined
+    const open = (e) => compactOpen.current?.(e.detail.trigger)
+    hero.addEventListener('hero-video-open-compact', open)
+    return () => hero.removeEventListener('hero-video-open-compact', open)
+  }, [compact])
+
   // Grow from the resting or hovered card into the centre of the viewport, and shrink back into the card.
   const previousExpanded = useRef(false)
   useEffect(() => {
@@ -527,7 +555,10 @@ export default function HeroVideoWidget({ language = 'cs' }) {
   }, [expanded])
 
   useEffect(() => {
-    if (moveFocus.current) (expanded ? minimizeRef : openRef).current?.focus({ preventScroll: true })
+    if (moveFocus.current) {
+      const compactFocus = !expanded && compactTrigger.current?.getClientRects().length ? compactTrigger.current : null
+      ;(expanded ? minimizeRef.current : compactFocus || openRef.current)?.focus({ preventScroll: true })
+    }
     moveFocus.current = false
     if (!expanded) return
     const onKey = (e) => {
