@@ -35,12 +35,11 @@ export default function HeroVideoWidget({ language = 'cs', defer = false }) {
   const [muted, setMuted] = useState(true)
   const [hovered, setHovered] = useState(false)
   const hoveredRef = useRef(false)
-  // On desktop the card slides up once the parallax intro is under way, then tucks back after one preview loop.
+  // On desktop the card slides up once the parallax intro is under way, and then stays visible.
   const [revealed, setRevealed] = useState(false)
-  const [tucked, setTucked] = useState(false)
   const revealedRef = useRef(false)
   revealedRef.current = revealed
-  // After the first reveal the preview keeps looping, even when the card has tucked back.
+  // After the first reveal the preview keeps looping.
   const wasRevealedRef = useRef(false)
   if (revealed) wasRevealedRef.current = true
   const sequenceRef = useRef({ enabled: false, played: 0, previous: 0, complete: false, engaged: false, clearSince: 0, deferred: false })
@@ -352,53 +351,6 @@ export default function HeroVideoWidget({ language = 'cs', defer = false }) {
     frame = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(frame)
   }, [expanded])
-
-  // Count actual preview playback, including time spent on a muted hover preview.
-  // Once eight seconds have played, tuck the card away unless the visitor is using it.
-  useEffect(() => {
-    const seq = sequenceRef.current
-    if (!seq.enabled) return undefined
-    let frame = 0
-    seq.previous = videoRef.current?.currentTime || 0
-    const tick = () => {
-      const v = videoRef.current
-      if (v) {
-        const current = v.currentTime
-        if (!seq.complete) {
-          if (current > seq.previous && (revealedRef.current || wasRevealedRef.current)) seq.played += current - seq.previous
-          // A hover restarts the preview; count only the part that was actually played before the reset.
-          if (seq.played >= LOOP_SECONDS - 0.02) seq.complete = true
-        }
-        seq.previous = current
-      }
-
-      if (seq.complete && !seq.engaged && revealedRef.current) {
-        const desktop = window.matchMedia('(min-width: 1024px)').matches
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        const active = document.activeElement
-        const keyboardFocus = Boolean(active && rootRef.current?.contains(active) && active.matches(':focus-visible'))
-        const busy = hoveredRef.current || manualRef.current || expandedRef.current || keyboardFocus || (v && !v.muted)
-        if (manualRef.current || expandedRef.current) {
-          seq.engaged = true
-        } else if (busy || !desktop || reduce) {
-          seq.clearSince = 0
-          seq.deferred = true
-        } else {
-          const now = performance.now()
-          if (!seq.clearSince) seq.clearSince = now
-          if (!seq.deferred || now - seq.clearSince >= 700) {
-            setRevealed(false)
-            setTucked(true)
-            seq.clearSince = 0
-            seq.deferred = false
-          }
-        }
-      }
-      frame = window.requestAnimationFrame(tick)
-    }
-    frame = window.requestAnimationFrame(tick)
-    return () => window.cancelAnimationFrame(frame)
-  }, [])
 
   // Hover preview: restart from the beginning and play muted and continuously.
   const onPointerEnter = (e) => {
@@ -744,7 +696,6 @@ export default function HeroVideoWidget({ language = 'cs', defer = false }) {
       data-mini={mini ? 'true' : 'false'}
       data-previewing={!expanded && playing ? 'true' : 'false'}
       data-revealed={revealed ? 'true' : 'false'}
-      data-tucked={tucked && !revealed ? 'true' : 'false'}
       data-language={language}
       data-episode={current.n}
     >
