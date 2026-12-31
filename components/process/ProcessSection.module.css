@@ -356,3 +356,16 @@
   .tab { padding-block: 0.5625rem; }
   .actions { margin-top: 1rem; }
 }
+
+/* Desktop: use the same content frame as the other homepage sections. */
+@media (min-width: 960px) {
+  .section {
+    max-width: 1800px;
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .section {
+    padding-inline: 10rem;
+  }
+}
