@@ -378,9 +378,19 @@ export default function HeroParallaxPhoto() {
         for (const name of ['--lead', '--room', '--lead-em']) {
           copy.style.setProperty(name, getComputedStyle(title).getPropertyValue(name))
         }
+        // The masked copy only paints the headline, including its downward intro travel.
+        // Mask values outside that box never reach a drawn pixel, so the filter region can stay small.
+        const travel = Math.max(next.height + 130, base.height * .25)
+        const pad = 12
+        const regionX = Math.max(0, next.left - base.left - pad)
+        const regionY = Math.max(0, next.top - base.top - pad)
+        const regionR = Math.min(base.width, next.right - base.left + pad)
+        const regionB = Math.min(base.height, next.bottom - base.top + travel + pad)
         for (const el of [filter, mask]) {
-          el.setAttribute('width', String(base.width))
-          el.setAttribute('height', String(base.height))
+          el.setAttribute('x', regionX.toFixed(2))
+          el.setAttribute('y', regionY.toFixed(2))
+          el.setAttribute('width', Math.max(0, regionR - regionX).toFixed(2))
+          el.setAttribute('height', Math.max(0, regionB - regionY).toFixed(2))
         }
       }
 
@@ -584,6 +594,14 @@ export default function HeroParallaxPhoto() {
         if (!home || home.dataset.heroSequence === 'complete') promote()
       }
     })
+    // Rasterize the layers again before the hero scrolls back into view.
+    const approach = new IntersectionObserver((entries) => {
+      if (!entries[entries.length - 1].isIntersecting || inView) return
+      const home = root.closest('[data-testid="homepage-container"]')
+      if (home && home.dataset.heroSequence !== 'complete') return
+      promoted = true
+      for (const el of [...layers, ...followers]) el.style.willChange = 'transform'
+    }, { rootMargin: '100% 0px' })
     const onIntroComplete = () => promote()
 
     const write = (scroll, moving = false) => {
@@ -644,6 +662,7 @@ export default function HeroParallaxPhoto() {
 
     root.dataset.parallaxDriven = 'true'
     visibility.observe(card)
+    approach.observe(card)
     window.addEventListener('hero-intro-complete', onIntroComplete)
     attachLenis()
     measure()
@@ -656,6 +675,7 @@ export default function HeroParallaxPhoto() {
     return () => {
       delete root.dataset.parallaxDriven
       visibility.disconnect()
+      approach.disconnect()
       window.removeEventListener('hero-intro-complete', onIntroComplete)
       cancelAnimationFrame(raf)
       cancelAnimationFrame(scrollFrame)

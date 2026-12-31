@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './ProcessPlates.module.css'
 
 // "Incisione", one plate per process step. Each plate is its own engraving (plates/plateN.js,
@@ -67,6 +67,19 @@ function ProcessPlates({ step, reduced, active }) {
   const [layers, setLayers] = useState(() => [{ id: 0, plate: step, phase: reduced ? 'still' : 'in', lead: 0, born: performance.now() }])
   const nextId = useRef(1)
   const [, setLoaded] = useState(0)
+  const rootRef = useRef(null)
+
+  // Path animationend events bubble into React's root listener. The layer only needs its own
+  // hold/fade end, so stop the descendant events before they reach React.
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return undefined
+    const stop = (event) => {
+      if (event.target !== event.currentTarget && event.target.parentElement !== event.currentTarget) event.stopPropagation()
+    }
+    root.addEventListener('animationend', stop, true)
+    return () => root.removeEventListener('animationend', stop, true)
+  }, [])
 
   useEffect(() => {
     setLayers((current) => {
@@ -105,7 +118,7 @@ function ProcessPlates({ step, reduced, active }) {
   }
 
   return (
-    <div className={styles.plates} data-active={active ? 'true' : 'false'} aria-hidden="true" data-testid="process-plate">
+    <div ref={rootRef} className={styles.plates} data-active={active ? 'true' : 'false'} aria-hidden="true" data-testid="process-plate">
       {layers.map((layer) => {
         const plate = cache[layer.plate]
         return (

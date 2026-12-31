@@ -65,12 +65,27 @@ export default function Navigation({ appearAfterHero = false }) {
     if (!appearAfterHero) return
 
     const panel = document.querySelector('[data-process-panel]')
+    // Same 80 px boundary as reading the panel on every scroll, without a layout read per frame.
+    let panelTop = 0
+    const measurePanel = () => {
+      panelTop = panel ? panel.getBoundingClientRect().top + window.scrollY : 0
+    }
     const update = () => {
-      setIsPastHero((panel?.getBoundingClientRect().top ?? window.innerHeight) <= 80)
+      const top = panel ? panelTop - window.scrollY : window.innerHeight
+      setIsPastHero(top <= 80)
+    }
+    const remeasure = () => {
+      measurePanel()
+      update()
     }
 
-    update()
-    window.addEventListener('resize', update)
+    remeasure()
+    const panelResize = typeof ResizeObserver === 'function' ? new ResizeObserver(remeasure) : null
+    if (panel && panelResize) {
+      panelResize.observe(panel)
+      panelResize.observe(document.documentElement)
+    }
+    window.addEventListener('resize', remeasure)
     window.addEventListener('scroll', update, { passive: true })
     let frame = 0
     let attempts = 0
@@ -85,7 +100,8 @@ export default function Navigation({ appearAfterHero = false }) {
     }
     attachLenis()
     return () => {
-      window.removeEventListener('resize', update)
+      panelResize?.disconnect()
+      window.removeEventListener('resize', remeasure)
       window.removeEventListener('scroll', update)
       cancelAnimationFrame(frame)
       window.lenis?.off?.('scroll', update)
