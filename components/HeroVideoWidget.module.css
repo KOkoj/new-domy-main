@@ -1124,3 +1124,30 @@
     transition: none;
   }
 }
+
+/* Desktop: the video card has no frame or backing plate. */
+@media (min-width: 1024px) {
+  .hoverZone > .widget:not(.expanded),
+  .hoverZone > .widget:not(.expanded):hover,
+  .hoverZone:hover > .widget:not(.expanded),
+  .hoverZone > .widget.mini:not(.expanded),
+  .hoverZone:hover > .widget.mini:not(.expanded),
+  .hoverZone > .widget.mini:not(.expanded)[data-revealed='true'] {
+    --ring-gap: 0px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 12px;
+  }
+  .hoverZone > .widget:not(.expanded) .clip,
+  .hoverZone > .widget:not(.expanded) .openArea {
+    border-radius: 12px;
+  }
+  .hoverZone > .widget:not(.expanded) .clip {
+    border: 0;
+    outline: none;
+    box-shadow: none;
+  }
+}
