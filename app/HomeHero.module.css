@@ -1344,3 +1344,35 @@
     height: 64px;
   }
 }
+
+/* While the process panel slides over the pinned hero, fade the hero foreground with the same
+   scroll progress as the darkening overlay. The landscape and its parallax stay. The site nav is outside the hero. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero .header,
+    .hero .copy,
+    .hero :global([data-testid='hero-title-intro']),
+    .hero :global([data-testid='hero-title-desktop-intro']),
+    .hero :global([data-testid='hero-video-hover-zone']) {
+      animation: fadeHeroFront linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    .hero .videoEntry {
+      animation: fadeHeroFrontFilter linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes fadeHeroFront {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeHeroFrontFilter {
+  from { filter: opacity(1); }
+  to { filter: opacity(0); }
+}
