@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import styles from './ProcessSection.module.css'
@@ -17,8 +17,6 @@ const COPY = {
   cs: {
     title: 'Čtyři kroky od prvního hovoru k předání klíčů.',
     more: 'Celý proces',
-    pause: 'Pozastavit',
-    play: 'Přehrát',
     steps: 'Kroky procesu',
     items: [
       ['Zadání & nabídka', 'Sepíšeme, co hledáte, a řekneme, jestli to v Itálii dává smysl.'],
@@ -30,8 +28,6 @@ const COPY = {
   en: {
     title: 'Four steps from the first call to handing over the keys.',
     more: 'Full process',
-    pause: 'Pause',
-    play: 'Play',
     steps: 'Process steps',
     items: [
       ['Brief & Proposal', 'We write down what you want and tell you whether it makes sense in Italy.'],
@@ -43,8 +39,6 @@ const COPY = {
   it: {
     title: 'Quattro passi dalla prima chiamata alla consegna delle chiavi.',
     more: 'Processo completo',
-    pause: 'Pausa',
-    play: 'Riproduci',
     steps: 'Passi del processo',
     items: [
       ['Esigenze & proposta', 'Mettiamo per iscritto cosa cercate e vi diciamo se ha senso in Italia.'],
@@ -69,7 +63,6 @@ export default function ProcessSection({ language = 'cs' }) {
   const [inView, setInView] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  const [userPaused, setUserPaused] = useState(false)
   const [pageHidden, setPageHidden] = useState(false)
   const [reduced, setReduced] = useState(false)
 
@@ -88,22 +81,33 @@ export default function ProcessSection({ language = 'cs' }) {
 
   useEffect(() => {
     const root = rootRef.current
-    const stage = stageRef.current
-    if (!root || !stage) return undefined
-    // Fetch and mount the plates a viewport ahead; run the steps only while the plate is seen.
+    if (!root) return undefined
+    // Fetch and mount the plates a viewport ahead; run the steps only while the section is seen.
     const nearIo = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setNear(true); nearIo.disconnect() }
     }, { rootMargin: '100% 0px' })
-    const viewIo = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting)
-      if (entry.isIntersecting) setStarted(true)
-    }, { threshold: 0.35 })
+    let first = true
+    const viewIo = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1]
+      // A section taller than the viewport also counts once it fills 40% of the screen.
+      const tall = entry.boundingClientRect.height > window.innerHeight
+      const visible = entry.isIntersecting && (
+        entry.intersectionRatio >= 0.4 ||
+        (tall && entry.intersectionRect.height >= window.innerHeight * 0.4)
+      )
+      setInView(visible)
+      if (visible && first) {
+        first = false
+        setStep(0)
+        setStarted(true)
+      }
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) })
     nearIo.observe(root)
-    viewIo.observe(stage)
+    viewIo.observe(root)
     return () => { nearIo.disconnect(); viewIo.disconnect() }
   }, [])
 
-  const playing = started && inView && !hovered && !focused && !userPaused && !pageHidden && !reduced
+  const playing = started && inView && !hovered && !focused && !pageHidden && !reduced
 
   const goTo = useCallback((next) => {
     setStep(((next % 4) + 4) % 4)
@@ -113,7 +117,7 @@ export default function ProcessSection({ language = 'cs' }) {
   // The active step's progress line is a CSS animation; its end advances the plate, and pausing
   // it (off-screen, hover, focus, the pause button) pauses the step with no timer left running.
   const onProgressEnd = (event) => {
-    if (event.target === event.currentTarget) goTo(step + 1)
+    if (event.target === event.currentTarget && playing) goTo(step + 1)
   }
 
   const onKeyDown = (event) => {
@@ -145,6 +149,46 @@ export default function ProcessSection({ language = 'cs' }) {
     const dy = event.clientY - s.y
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(step + (dx < 0 ? 1 : -1))
   }
+
+  // Reserve room for the longest description so switching steps never moves the content below.
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return undefined
+    const desktop = window.matchMedia('(min-width: 960px)')
+    const measure = () => {
+      if (!desktop.matches) {
+        list.style.removeProperty('min-height')
+        return
+      }
+      let base = 0
+      let longest = 0
+      for (const li of list.children) {
+        const text = li.querySelector('[data-process-description]')
+        const box = text?.parentElement?.parentElement
+        if (!text || !box) continue
+        base += li.getBoundingClientRect().height - box.getBoundingClientRect().height - (parseFloat(getComputedStyle(box).marginTop) || 0)
+        longest = Math.max(longest, text.getBoundingClientRect().height + 4)
+      }
+      const total = Math.ceil(base + longest)
+      list.style.minHeight = total + 'px'
+    }
+    let frame = 0
+    const schedule = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(measure)
+    }
+    measure()
+    const observer = new ResizeObserver(schedule)
+    observer.observe(list)
+    list.querySelectorAll('[data-process-description]').forEach((el) => observer.observe(el))
+    desktop.addEventListener('change', schedule)
+    document.fonts?.ready.then(schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      desktop.removeEventListener('change', schedule)
+    }
+  }, [language])
 
   // Reading the steps holds the current one; hovering the plate does not.
   const hoverPause = {
@@ -188,9 +232,9 @@ export default function ProcessSection({ language = 'cs' }) {
                       />
                     )}
                   </span>
-                  <span className={styles.num} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span className={styles.num} aria-hidden="true">{index + 1}</span>
                   <span className={styles.label}>{label}</span>
-                  <span className={styles.desc}>{sub}</span>
+                  <span className={styles.desc}><span className={styles.descClip}><span className={styles.descText} data-process-description="">{sub}</span></span></span>
                 </button>
               </li>
             )
@@ -209,11 +253,6 @@ export default function ProcessSection({ language = 'cs' }) {
         </div>
 
         <div className={styles.actions}>
-          {!reduced && (
-            <button type="button" className={styles.pause} aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)} data-testid="process-pause">
-              {userPaused ? t.play : t.pause}
-            </button>
-          )}
           <Link href="/process" className={styles.more}>{t.more}</Link>
         </div>
       </div>

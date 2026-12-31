@@ -214,18 +214,6 @@
   margin-top: 1.5rem;
 }
 
-.pause {
-  min-height: 2.75rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-decoration-color: rgba(74, 82, 101, 0.35);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
-  transition: color 0.3s, text-decoration-color 0.3s;
-}
-.pause:hover { color: var(--navy); text-decoration-color: currentColor; }
 
 .more {
   display: inline-flex;
@@ -243,7 +231,6 @@
 .more:hover { background: #243056; color: #fff; }
 
 .more:focus-visible,
-.pause:focus-visible,
 .tab:focus-visible {
   outline: 2px solid var(--copper);
   outline-offset: 4px;
@@ -252,8 +239,8 @@
 
 /* the homepage paints a ring on every focused button, mouse clicks included; here only
    keyboard focus is marked, by the outline above */
-.section :is(.tab, .pause, .more):focus { box-shadow: none !important; }
-.section :is(.tab, .pause, .more):focus:not(:focus-visible) { outline: none; }
+.section :is(.tab, .more):focus { box-shadow: none !important; }
+.section :is(.tab, .more):focus:not(:focus-visible) { outline: none; }
 
 /* without motion the active step is marked by a full line */
 @media (prefers-reduced-motion: reduce) {
@@ -314,31 +301,32 @@
 
   /* Only the active step shows its description. */
   .desc {
-    display: block;
-    max-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0fr;
+    max-width: 26rem;
     margin-top: 0;
     overflow: hidden;
     opacity: 0;
     font-size: 1rem;
     line-height: 1.45;
     transition:
-      max-height 0.4s var(--ease),
-      margin-top 0.4s var(--ease),
-      opacity 0.25s ease;
+      grid-template-rows 0.45s var(--ease),
+      margin-top 0.45s var(--ease),
+      opacity 0.45s var(--ease);
   }
 
+  .descClip { display: block; min-height: 0; overflow: hidden; }
+  .descText { display: block; }
+
   .step[data-active] .desc {
-    max-height: 6rem;
+    grid-template-rows: 1fr;
     margin-top: 0.25rem;
     opacity: 1;
   }
 
-  /* the list closes with a hairline of its own (not a button border: the homepage styles those) */
-  .steps::after {
-    content: '';
-    height: 1px;
-    background: rgba(14, 21, 46, 0.16);
-  }
+  /* Keep the invisible progress animation: its end advances the active step. */
+  .track { visibility: hidden; }
 
   .caption { display: none; }
 
@@ -368,4 +356,13 @@
   .section {
     padding-inline: 10rem;
   }
+}
+
+/* Phones: keep the remaining link on the same side as before. */
+@media (max-width: 959px) {
+  .actions { justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section .desc { transition: none; }
 }

@@ -41,16 +41,16 @@
 .svg path.glow { fill: #f3b27a; fill-opacity: 0.35; stroke: none; }
 
 /* weights in plate units (about 0.8 px per unit in the desktop column) */
-.w0 { stroke-width: calc(0.8 * var(--k)); }
-.w1 { stroke-width: calc(1 * var(--k)); }
-.w2 { stroke-width: calc(1.2 * var(--k)); }
-.w3 { stroke-width: calc(1.45 * var(--k)); }
-.w4 { stroke-width: calc(1.8 * var(--k)); }
-.w5 { stroke-width: calc(2.3 * var(--k)); }
-.h0 { stroke-width: calc(0.6 * var(--k)); }
-.h1 { stroke-width: calc(0.7 * var(--k)); }
-.h2 { stroke-width: calc(0.82 * var(--k)); }
-.h3 { stroke-width: calc(0.95 * var(--k)); }
+.w0 { stroke-width: calc(0.8 * var(--k) * var(--ink-weight, 1)); }
+.w1 { stroke-width: calc(1 * var(--k) * var(--ink-weight, 1)); }
+.w2 { stroke-width: calc(1.2 * var(--k) * var(--ink-weight, 1)); }
+.w3 { stroke-width: calc(1.45 * var(--k) * var(--ink-weight, 1)); }
+.w4 { stroke-width: calc(1.8 * var(--k) * var(--ink-weight, 1)); }
+.w5 { stroke-width: calc(2.3 * var(--k) * var(--ink-weight, 1)); }
+.h0 { stroke-width: calc(0.6 * var(--k) * var(--ink-weight, 1)); }
+.h1 { stroke-width: calc(0.7 * var(--k) * var(--ink-weight, 1)); }
+.h2 { stroke-width: calc(0.82 * var(--k) * var(--ink-weight, 1)); }
+.h3 { stroke-width: calc(0.95 * var(--k) * var(--ink-weight, 1)); }
 
 @media (max-width: 959px) {
   .plates { --k: 1.3; }
@@ -135,3 +135,9 @@
 @media (prefers-reduced-motion: reduce) {
   .plates[data-static='true'] .layer { animation: none !important; }
 }
+
+/* Balance the ink weight between the four illustrations. */
+.layer[data-plate="1"] { --ink-weight: 1.0; }
+.layer[data-plate="2"] { --ink-weight: 0.72; }
+.layer[data-plate="3"] { --ink-weight: 1.3; }
+.layer[data-plate="4"] { --ink-weight: 0.86; }

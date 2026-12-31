@@ -6,7 +6,7 @@ import styles from './ProcessPlates.module.css'
 const WIDE = '(min-width: 960px)'
 
 function source(index, wide = window.matchMedia(WIDE).matches) {
-  return '/process-plates/plate-' + (index + 1) + (wide ? '-wide' : '') + '.svg'
+  return '/process-plates/plate-' + (index + 1) + (wide ? '-wide' : '') + '.svg?v=2'
 }
 
 const preloaded = new Set()
