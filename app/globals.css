@@ -1122,7 +1122,7 @@ body[data-contact-bar='true'] .dvi-consent {
 [data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-buttons]) [data-testid="hero-section"] div:has(> [data-testid="hero-cta"]),
 [data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-nav]) [data-testid="hero-section"] > div > header,
 [data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-video]) [data-testid="hero-section"] :is([data-testid="hero-video-hover-zone"], [data-testid="hero-video-entry"]),
-[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-rest]) > :not([data-testid="hero-section"]),
+[data-testid="homepage-container"][data-hero-sequence]:not([data-hero-show-rest]) > :not([data-testid="hero-section"]):not([data-hero-track]),
 html[data-hero-consent-lock] .dvi-consent {
   opacity: 0 !important;
   pointer-events: none !important;
