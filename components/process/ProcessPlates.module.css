@@ -114,3 +114,24 @@
 @media (prefers-reduced-motion: reduce) {
   .layer, .layer path { animation: none !important; }
 }
+
+/* Phones and touch devices: fully drawn illustrations with a short crossfade. */
+.plates[data-static='true'] .layer[data-phase='static-in'] {
+  animation: staticPlateIn 0.22s ease both;
+}
+.plates[data-static='true'] .layer[data-phase='static-out'] {
+  animation: staticPlateOut 0.22s ease both;
+}
+
+@keyframes staticPlateIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes staticPlateOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plates[data-static='true'] .layer { animation: none !important; }
+}

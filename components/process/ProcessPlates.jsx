@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './ProcessPlates.module.css'
+import StaticProcessPlates from './StaticProcessPlates'
 
 // "Incisione", one plate per process step. Each plate is its own engraving (plates/plateN.js,
 // generated offline). On a step change the old plate is lifted off the paper (contours rewind
@@ -137,4 +138,19 @@ function ProcessPlates({ step, reduced, active }) {
   )
 }
 
-export default memo(ProcessPlates)
+const AnimatedProcessPlates = memo(ProcessPlates)
+const STATIC_QUERY = '(max-width: 899.98px), (pointer: coarse)'
+
+function ResponsiveProcessPlates(props) {
+  const [isStatic, setIsStatic] = useState(() => typeof window !== 'undefined' && window.matchMedia(STATIC_QUERY).matches)
+  useEffect(() => {
+    const query = window.matchMedia(STATIC_QUERY)
+    const sync = () => setIsStatic(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+  return isStatic ? <StaticProcessPlates {...props} /> : <AnimatedProcessPlates {...props} />
+}
+
+export default memo(ResponsiveProcessPlates)

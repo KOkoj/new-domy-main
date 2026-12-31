@@ -28,6 +28,7 @@ const ALT = 'Mlha a dům v toskánské krajině'
 const CYPRESS_TIPS = [[0.52266, 0.3857], [0.55234, 0.37163], [0.62187, 0.41735], [0.74297, 0.3939], [0.79844, 0.41852]]
 const CYPRESS_OVERLAP = 0.18
 
+const STATIC_SCROLL = '(max-width: 899.98px), (pointer: coarse)'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -481,7 +482,9 @@ export default function HeroParallaxPhoto() {
       requestUpdate()
     }
 
+    const staticScroll = window.matchMedia(STATIC_SCROLL)
     const onScroll = () => {
+      if (staticScroll.matches) return
       // Lenis updates both the background and its matching headline mask in the same frame.
       const current = window.lenis
       if (current && root.dataset.parallaxDriven === 'true') return
@@ -525,7 +528,12 @@ export default function HeroParallaxPhoto() {
     }
     images.forEach((img) => img.addEventListener('load', onImage))
     document.fonts?.ready.then(onImage)
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const syncScroll = () => {
+      window.removeEventListener('scroll', onScroll)
+      if (!staticScroll.matches) window.addEventListener('scroll', onScroll, { passive: true })
+    }
+    syncScroll()
+    staticScroll.addEventListener('change', syncScroll)
     window.addEventListener('resize', onResize)
     reduce.addEventListener('change', onPreference)
     mobile.addEventListener('change', onResize)
@@ -541,6 +549,7 @@ export default function HeroParallaxPhoto() {
       window.cancelAnimationFrame(resizeFrame)
       images.forEach((img) => img.removeEventListener('load', onImage))
       images.forEach((img) => img.removeEventListener('load', onImage))
+      staticScroll.removeEventListener('change', syncScroll)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
       reduce.removeEventListener('change', onPreference)
@@ -551,8 +560,17 @@ export default function HeroParallaxPhoto() {
   // Scroll: progress 0 while the hero top is at or below the viewport top, 1 once its bottom reaches it.
   // Lenis emits its scroll event right after it moves the page inside its own animation frame, so the
   // layers are written in that same frame. Without Lenis (or before it exists) native scroll events drive it.
+  const [staticScroll, setStaticScroll] = useState(() => typeof window !== 'undefined' && window.matchMedia(STATIC_SCROLL).matches)
   useEffect(() => {
-    if (reduced) return undefined
+    const query = window.matchMedia(STATIC_SCROLL)
+    const sync = () => setStaticScroll(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+
+  useEffect(() => {
+    if (reduced || staticScroll) return undefined
     const root = rootRef.current
     // The photo frame holds the per-breakpoint shift amounts; the card is what scrolls out.
     const frame = root?.parentElement
@@ -686,8 +704,10 @@ export default function HeroParallaxPhoto() {
       window.removeEventListener('scroll', onNativeScroll)
       window.removeEventListener('resize', measure)
       for (const el of [...layers, ...followers]) el.style.transform = ''
+      const mask = card.querySelector('[data-testid="hero-title-intro"]')
+      if (window.matchMedia(STATIC_SCROLL).matches) window.requestAnimationFrame(() => mask?.__requestUpdate?.())
     }
-  }, [reduced])
+  }, [reduced, staticScroll])
 
   return (
     <div ref={rootRef} className={`${styles.root} ${reduced ? '' : styles.live}`} data-testid="hero-parallax" data-intro="pending" suppressHydrationWarning>
