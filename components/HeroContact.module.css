@@ -219,3 +219,18 @@
     outline-offset: 2px;
   }
 }
+
+/* Desktop: borderless WhatsApp icon. */
+@media (min-width: 768px) {
+  .contact .whatsapp::before,
+  .contact .whatsapp:hover::before {
+    content: none;
+  }
+  .contact .whatsapp svg {
+    width: 22px;
+    height: 22px;
+  }
+  @media (hover: hover) {
+    .contact .whatsapp:hover { color: var(--peach-hover); }
+  }
+}

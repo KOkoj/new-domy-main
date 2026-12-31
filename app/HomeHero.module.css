@@ -1376,3 +1376,16 @@
   from { filter: opacity(1); }
   to { filter: opacity(0); }
 }
+
+/* Desktop: borderless account and login icons. */
+@media (min-width: 768px) {
+  .hero .actions > .accountRing,
+  .hero .actions > .accountRing:hover {
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .hero .actions > .accountRing svg {
+    width: 24.5px;
+    height: 24.5px;
+  }
+}

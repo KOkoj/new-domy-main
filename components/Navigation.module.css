@@ -117,3 +117,16 @@
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav * { transition: none; }
 }
+
+/* Desktop: borderless contact and login icons. */
+@media (min-width: 768px) {
+  .nav .circle:is([data-testid='nav-contact-button'], [data-testid='login-button']) {
+    border: 0;
+    padding: 1px;
+    box-shadow: none;
+  }
+  .nav .circle:is([data-testid='nav-contact-button'], [data-testid='login-button']) svg {
+    width: 24.5px;
+    height: 24.5px;
+  }
+}
